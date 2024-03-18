@@ -1,0 +1,23 @@
+{
+  "Version": 1,
+  "Hash": "pt6zIUhlR5QwjPPQYtMqv9rTsyhzVwWHOvL4K3nRBfk=",
+  "Source": "Kinoro.Server",
+  "BasePath": "_content/Kinoro.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "C:\\Users\\Acer\\source\\repos\\kinoro\\Kinoro\\kinoro.client\\kinoro.client.esproj",
+      "Version": 2,
+      "Source": "kinoro.client",
+      "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
