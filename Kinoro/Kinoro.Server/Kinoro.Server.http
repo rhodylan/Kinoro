@@ -1,0 +1,6 @@
+@Kinoro.Server_HostAddress = http://localhost:5152
+
+GET {{Kinoro.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
