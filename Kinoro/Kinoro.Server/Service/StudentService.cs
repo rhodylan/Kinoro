@@ -1,4 +1,5 @@
 ﻿using Kinoro.Server.Model;
+using Kinoro.Server.Model.DatabaseSettings;
 using MongoDB.Driver;
 
 namespace Kinoro.Server.Service

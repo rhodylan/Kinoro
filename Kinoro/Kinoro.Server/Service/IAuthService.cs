@@ -1,0 +1,14 @@
+﻿using Kinoro.Server.Model;
+
+namespace Kinoro.Server.Service
+{
+    public interface IAuthService
+    {
+        List<Auth> Get(); //list of all users
+        Auth Get(string id); //get user by id
+        Auth Create(Auth auth); //create a new user
+        void Update(string id, Auth authIn); //update user by id
+        void Remove(string id); //remove user by id
+
+    }
+}

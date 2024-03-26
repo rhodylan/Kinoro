@@ -16,16 +16,7 @@ namespace Kinoro.Server.Model
         [BsonElement("email")]
         public string Email { get; set; } = String.Empty;
 
-        [BsonElement("graduated")]
-        public bool IsGraduated { get; set; }
-
-        [BsonElement("courses")]
-        public string[]? Courses { get; set; }
-
-        [BsonElement("gender")]
-        public string Gender { get; set; } = String.Empty;
-
-        [BsonElement("age")]
-        public int Age { get; set; }
+        [BsonElement("password")]
+        public string Password { get; set; } = String.Empty;
     }
 }

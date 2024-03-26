@@ -34,3 +34,16 @@ C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\refint\K
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\Kinoro.Server.pdb
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\Kinoro.Server.genruntimeconfig.cache
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\ref\Kinoro.Server.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\AWSSDK.Core.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\AWSSDK.SecurityToken.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\DnsClient.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MongoDB.Bson.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MongoDB.Driver.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MongoDB.Driver.Core.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MongoDB.Libmongocrypt.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\SharpCompress.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\Snappier.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\ZstdSharp.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\runtimes\linux\native\libmongocrypt.so
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\runtimes\osx\native\libmongocrypt.dylib
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\runtimes\win\native\mongocrypt.dll

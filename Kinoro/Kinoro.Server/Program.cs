@@ -1,7 +1,8 @@
-using Kinoro.Server.Model;
+using Kinoro.Server.Model.DatabaseSettings;
 using Kinoro.Server.Service;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using MongoDatabaseSettings = Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,22 @@ builder.Services.Configure<StudentStoreDatabaseSettings>(builder.Configuration.G
 builder.Services.AddSingleton<IStudentStoreDatabaseSettings>(sp => sp.GetRequiredService<IOptions<StudentStoreDatabaseSettings>>().Value);
 builder.Services.AddSingleton<IMongoClient>(s => new MongoClient(builder.Configuration.GetValue<string>("StudentStoreDatabaseSettings:ConnectionString")));
 builder.Services.AddScoped<IStudentService, StudentService>();
+
+builder.Services.Configure<MongoDatabaseSettings>(builder.Configuration.GetSection("MongoDatabaseSettings"));
+builder.Services.AddSingleton<IMongoDatabaseSettings>(sp => sp.GetRequiredService<IOptions<MongoDatabaseSettings>>().Value);
+builder.Services.AddSingleton<IMongoClient>(s => new MongoClient(builder.Configuration.GetValue<string>("MongoDatabaseSettings:ConnectionString")));
+
+builder.Services.Configure<AuthCollectionSettings>(builder.Configuration.GetSection(nameof(AuthCollectionSettings)));
+builder.Services.AddSingleton<IAuthCollectionSettings>(sp => sp.GetRequiredService<IOptions<AuthCollectionSettings>>().Value);
+builder.Services.AddScoped<IAuthService, AuthService>();
+
+builder.Services.Configure<OrganizationCollectionSettings>(builder.Configuration.GetSection(nameof(OrganizationCollectionSettings)));
+builder.Services.AddSingleton<IOrganizationCollectionSettings>(sp => sp.GetRequiredService<IOptions<OrganizationCollectionSettings>>().Value);
+builder.Services.AddScoped<IOrganizationService, OrganizationService>();
+
+builder.Services.Configure<PlantingMemberCollectionSettings>(builder.Configuration.GetSection(nameof(PlantingMemberCollectionSettings)));
+builder.Services.AddSingleton<IPlantingMemberCollectionSettings>(sp => sp.GetRequiredService<IOptions<PlantingMemberCollectionSettings>>().Value);
+builder.Services.AddScoped<IPlantingMemberService, PlantingMemberService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
