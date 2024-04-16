@@ -47,7 +47,13 @@ namespace Kinoro.Server.Controllers
                 return Unauthorized(new { message = "Incorrect password." });
             }
 
-            return Ok(new { message = "Authentication successful." });
+            Auth response = new Auth
+            {
+                UserId = auth.UserId,
+                Role = auth.Role,
+            };
+
+            return Ok(new { message = "Authentication successful." , response});
         }
 
         [HttpPost("recovery")]
@@ -57,7 +63,7 @@ namespace Kinoro.Server.Controllers
 
             if (auth == null)
             {
-                return NotFound(new { message = "Email not found." });
+                return NotFound(new { message = "User not found." });
             }
 
             authService.EmailUser(auth.Email);

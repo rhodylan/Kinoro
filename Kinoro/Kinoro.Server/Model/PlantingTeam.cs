@@ -7,16 +7,19 @@ namespace Kinoro.Server.Model
     public class PlantingTeam
     {
         [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
+        [BsonElement("teamID")]
         public string TeamId { get; set; } = string.Empty;
 
-        [BsonElement("organization")]
-        public Organization Organization { get; set; } = new Organization();
+        [BsonElement("orgID")] //would rather save only the orgID
+        public string OrgId { get; set; } = String.Empty;
 
         [BsonElement("teamName")]
         public string TeamName { get; set; } = string.Empty;
 
         [BsonElement("teamDesc")]
         public string TeamDesc { get; set; } = string.Empty;
+
+        [BsonElement("plantingMember")]
+        public List<PlantingMember> PlantingMember { get; set; } = new List<PlantingMember>();
     }
 }

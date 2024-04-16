@@ -7,19 +7,33 @@ import Recovery from './Components/recovery/Recovery';
 import Register from './Components/register/Register';
 import Dashboard from './Components/dashboard/Dashboard';
 import { Navbar } from './Components';
+import OrgRegister from './Components/register/OrgRegister';
+import PlantRegister from './Components/register/PlantRegister';
+import OrgDashboard from './Components/dashboard/OrgDashboard';
+import PlantDashboard from './Components/dashboard/PlantDashboard';
+import Referral from './Components/organization/Referral';
+import UnassignedVolunteer from './Components/organization/UnassignedVolunteer';
+import ConfigureTeam from './Components/organization/ConfigureTeam';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   return (
     <>
-      <Navbar isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} />
+      <Navbar isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} user={localStorage.getItem("user")}/>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login setIsAuthenticated={setIsAuthenticated} />} />
         <Route path="/recovery" element={<Recovery />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<Dashboard isAuthenticated={isAuthenticated}/>}/>
+        <Route path="/dashboard" element={<Dashboard isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} user={localStorage.getItem("user")}/>}/>
+        <Route path="/register-organization" element={<OrgRegister isAuthenticated={isAuthenticated} user={localStorage.getItem("user")} />} />
+        <Route path="/register-plant" element={<PlantRegister isAuthenticated={isAuthenticated} user={localStorage.getItem("user")} />} />
+        <Route path="/dashboard/organization" element={<OrgDashboard/>}/>
+        <Route path="/dashboard/plant" element={<PlantDashboard/>}/>
+        <Route path="/organization/referral" element={<Referral isAuthenticated={isAuthenticated} user={localStorage.getItem("user")}/>}/>
+        <Route path="/organization/unassigned-volunteer" element={<UnassignedVolunteer isAuthenticated={isAuthenticated} user={localStorage.getItem("user")}/>}/>
+        <Route path="/organization/configure-team" element={<ConfigureTeam isAuthenticated={isAuthenticated} user={localStorage.getItem("user")}/>}/>
       </Routes>
     </>
   );

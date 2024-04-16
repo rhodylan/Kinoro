@@ -33,6 +33,8 @@ const Login = ({setIsAuthenticated}) => {
           } else {
             Cookies.remove("rememberedEmail");
           }
+          //store userId in localStorage
+          localStorage.setItem("user", JSON.stringify(data.response));
           setIsAuthenticated(true);
           authSuccess();
         } else {

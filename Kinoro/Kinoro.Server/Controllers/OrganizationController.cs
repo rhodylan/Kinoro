@@ -9,9 +9,12 @@ namespace Kinoro.Server.Controllers
     public class OrganizationController : ControllerBase
     {
         private readonly IOrganizationService organizationService;
-        public OrganizationController(IOrganizationService organizationService)
+        private readonly IAuthService authService;
+
+        public OrganizationController(IOrganizationService organizationService, IAuthService authService)
         {
             this.organizationService = organizationService;
+            this.authService = authService;
         }
 
         [HttpGet]
@@ -23,7 +26,8 @@ namespace Kinoro.Server.Controllers
         [HttpGet("{id}")]
         public ActionResult<Organization> Get(string id)
         {
-            var organization = organizationService.GetOrganization(id);
+            // var organization = organizationService.GetOrganization(id);
+            var organization = organizationService.GetOrganizationByUserId(id);
 
             if (organization == null)
             {
@@ -34,11 +38,37 @@ namespace Kinoro.Server.Controllers
         }
 
         [HttpPost]
-        public ActionResult<Organization> Post([FromBody] Organization organization)
+        public ActionResult<Organization> Post([FromBody] Organization organization, [FromQuery] string userId)
         {
+            //equalize the current user to the organization user
+            var user = authService.Get(userId);
+
+            //change the user role to organization
+            user.Role = "organization";
+            authService.Update(userId, user);
+            
+            organization.User = user;
+            
+            //set the date created
+            organization.OrgDateCreated = DateTime.Now.ToString("dd-MM-yyyy");
+
+            //set org date updated to no value
+            organization.OrgDateUpdated = "";
+
+            //set org referral to empty
+            organization.OrgReferral = "";
+
+            //logic to generate sequential organization ID
+            var lastOrg = organizationService.GetOrganizations().LastOrDefault();
+            string numericPart = new string(lastOrg?.OrgId.Where(char.IsDigit).ToArray());
+            var lastId = lastOrg == null ? 0 : int.Parse(numericPart);
+            string newId = "ORG" + (lastId + 1).ToString("000");
+
+            organization.OrgId = newId;
+
             organizationService.CreateOrganization(organization);
 
-            return CreatedAtRoute(nameof(Get), new { id = organization.OrgId }, organization);
+            return Ok(new { message = "Organization successfully created" });
         }
 
         [HttpPut("{id}")]
@@ -51,9 +81,12 @@ namespace Kinoro.Server.Controllers
                 return NotFound($"Organization with Id = {id} not found");
             }
 
+            // Update only the fields that are allowed to be modified
+            existingOrganization.OrgReferral = organization.OrgReferral;
+
             organizationService.UpdateOrganization(id, organization);
 
-            return NoContent();
+            return Ok(new { message = "Organization successfully updated" });
         }
 
         [HttpDelete("{id}")]

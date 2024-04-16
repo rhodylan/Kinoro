@@ -1,7 +1,6 @@
 import React, {useState} from 'react'
 import { useNavigate } from 'react-router-dom'
 import Plant from '../../assets/plant.jpg'
-import { Navbar } from '../../Components'
 import { FaEyeSlash, FaEye } from 'react-icons/fa'
 
 const Register = () => {

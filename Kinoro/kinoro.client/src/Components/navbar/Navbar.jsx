@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {RiMenu3Line, RiCloseLine} from 'react-icons/ri';
 import {useNavigate} from 'react-router-dom';
 import logo from '../../assets/logo.svg';
@@ -8,7 +8,7 @@ const GeneralMenu = () => (
   <>
     <p><a href="/">Home</a></p>
     <p><a href="#wkinoro">What is kinoro?</a></p>
-    <p><a href="#possibility">Open AI</a></p>
+    <p><a href="#possibility">Let's plant tree</a></p>
     <p><a href="#features">Case Studies</a></p>
     <p><a href="#blog">Library</a></p>
   </>
@@ -29,12 +29,45 @@ const LogReg = () => (
   </>
 )
 
-const Navbar = ({isAuthenticated, setIsAuthenticated}) => {
+const OrgMenu = ({}) => (
+  <>
+    <p><a href="/dashboard/organization">Dashboard</a></p>
+    <p><a href="/organization/referral">Referral Code</a></p>
+    <p><a href="/organization/unassigned-volunteer">Pending Volunteers</a></p>
+    <p><a href="/organization/configure-team">Planting Team</a></p>
+    <p><a href="#profile">Create Packages</a></p>
+  </>
+)
+
+const PlantMenu = ({}) => (
+  <>
+    <p><a href="#profile">Order List</a></p>
+  </>
+)
+
+const AdminMenu = ({}) => (
+  <>
+    <p><a href="#profile">User Management</a></p>
+    <p><a href="#settings">Organization Management</a></p>
+  </>
+)
+
+const Navbar = ({isAuthenticated, setIsAuthenticated, user}) => {
   const [toggleMenu, setToggleMenu] = useState(false);
   const usenavigate = useNavigate();
+  var userData = JSON.parse(user);
+  var userId = userData?.userId;
+  var userRole = userData?.role;
+
+  useEffect(() => {
+    if(userData){
+      setIsAuthenticated(true);
+    }
+  }, [setIsAuthenticated])
 
   //logout logic
   const handleLogout = () => {
+    localStorage.removeItem('user');
     setIsAuthenticated(false);
     usenavigate('/');
   }
@@ -51,7 +84,9 @@ const Navbar = ({isAuthenticated, setIsAuthenticated}) => {
         </div>
       </div>
       <div className="kinoro__navbar-sign">
-        {isAuthenticated ? <UserMenu onLogout={handleLogout}/> : <LogReg />}
+        {isAuthenticated && userRole === 'organization' ? <OrgMenu /> : null}
+        {isAuthenticated && userRole === 'planting' ? <PlantMenu /> : null}
+        {isAuthenticated ? <UserMenu onLogout={handleLogout} /> : <LogReg />}
       </div>
       <div className="kinoro__navbar-menu">
         {toggleMenu ? (
@@ -73,6 +108,8 @@ const Navbar = ({isAuthenticated, setIsAuthenticated}) => {
               {isAuthenticated ? <></> : <GeneralMenu />}
             </div>
             <div className="kinoro__navbar-menu_container-links-sign">
+              {isAuthenticated && userRole === 'organization' ? <OrgMenu /> : null}
+              {isAuthenticated && userRole === 'planting' ? <PlantMenu /> : null}
               {isAuthenticated ? <UserMenu onLogout={handleLogout} /> : <LogReg />}
             </div>
           </div>
