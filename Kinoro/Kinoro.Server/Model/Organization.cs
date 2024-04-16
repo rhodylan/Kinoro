@@ -7,7 +7,6 @@ namespace Kinoro.Server.Model
     public class Organization
     {
         [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
         [BsonElement("orgID")]
         public string OrgId { get; set; } = String.Empty;
 
@@ -20,7 +19,7 @@ namespace Kinoro.Server.Model
         [BsonElement("orgEmail")]
         public string OrgEmail { get; set; } = String.Empty;
 
-        [BsonElement("orgReferral")]
+        [BsonElement("orgReferral")] //this need to be randomly generated
         public string OrgReferral { get; set; } = String.Empty;
 
         [BsonElement("orgContact")]
@@ -28,6 +27,9 @@ namespace Kinoro.Server.Model
 
         [BsonElement("orgDesc")]
         public string OrgDesc { get; set; } = String.Empty;
+
+        [BsonElement("plantingTeam")]
+        public List<PlantingTeam> PlantingTeam { get; set; } = new List<PlantingTeam>();
 
         [BsonElement("orgDateCreated")]
         public string OrgDateCreated { get; set; } = String.Empty;

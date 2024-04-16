@@ -8,6 +8,7 @@ namespace Kinoro.Server.Service
         PlantingMember GetPlantingMember(string id);
         PlantingMember CreatePlantingMember(PlantingMember plantingMember);
         void UpdatePlantingMember(string id, PlantingMember plantingMemberIn);
+        void EmailUser(string recipientEmail, string subject, string body);
         void RemovePlantingMember(string id);
     }
 }

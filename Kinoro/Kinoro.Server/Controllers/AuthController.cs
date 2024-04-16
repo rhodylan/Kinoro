@@ -33,12 +33,67 @@ namespace Kinoro.Server.Controllers
             return auth;
         }
 
+        [HttpPost("login")]
+        public ActionResult<Auth> GetUserByEmailPassword([FromBody] Auth auths)
+        {
+            var auth = authService.GetByEmail(auths.Email);
+
+            if (auth == null)
+            {
+                return Unauthorized(new { message = "Email is not registered. Please sign up." });
+            }
+            else if (auth.Password != auths.Password)
+            {
+                return Unauthorized(new { message = "Incorrect password." });
+            }
+
+            Auth response = new Auth
+            {
+                UserId = auth.UserId,
+                Role = auth.Role,
+            };
+
+            return Ok(new { message = "Authentication successful." , response});
+        }
+
+        [HttpPost("recovery")]
+        public ActionResult<Auth> GetUserByEmail([FromBody] Auth auths)
+        {
+            var auth = authService.GetByEmail(auths.Email);
+
+            if (auth == null)
+            {
+                return NotFound(new { message = "User not found." });
+            }
+
+            authService.EmailUser(auth.Email);
+
+            return Ok(new { message = "Recovery email sent." });
+        }
+
         [HttpPost]
         public ActionResult<Auth> Post([FromBody] Auth auth)
         {
+            var existingAuths = authService.Get();
+
+            foreach (var currentUser in existingAuths){
+                if (currentUser.Username == auth.Username)
+                    return Conflict(new { message = "Username already exists." });
+                if (currentUser.Email == auth.Email)
+                    return Conflict(new { message = "Email already exists." });
+            }
+
+            //logic to generate sequential user ID
+            var lastAuth = authService.Get().LastOrDefault();
+            string numericPart = new string(lastAuth!.UserId.Where(char.IsDigit).ToArray());
+            var lastId = lastAuth == null ? 0 : int.Parse(numericPart);
+            string newId = "USR" + (lastId + 1).ToString("000");
+
+            auth.UserId = newId;
+
             authService.Create(auth);
 
-            return CreatedAtRoute(nameof(GetAuthId), new { id = auth.UserId }, auth);
+            return Ok(new { message = "User successfully created" });
         }
 
         [HttpPut("{id}")]

@@ -7,7 +7,8 @@ namespace Kinoro.Server.Service
         List<Organization> GetOrganizations();
         Organization GetOrganization(string id);
         Organization CreateOrganization(Organization organization);
-        void UpdateOrganization(string id, Organization organizationIn);
+        Organization GetOrganizationByUserId(string id);
+        Organization UpdateOrganization(string id, Organization organizationIn);
         void RemoveOrganization(string id);
     }
 }
