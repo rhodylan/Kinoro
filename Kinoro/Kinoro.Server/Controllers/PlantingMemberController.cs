@@ -9,12 +9,14 @@ namespace Kinoro.Server.Controllers
     public class PlantingMemberController : ControllerBase
     {
         private readonly IPlantingMemberService plantingMemberService;
+        private readonly IPlantingTeamService plantingTeamService;
         private readonly IOrganizationService organizationService;
         private readonly IAuthService authService;
         
-        public PlantingMemberController(IPlantingMemberService plantingMemberService, IOrganizationService organizationService, IAuthService authService)
+        public PlantingMemberController(IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService, IOrganizationService organizationService, IAuthService authService)
         {
             this.plantingMemberService = plantingMemberService;
+            this.plantingTeamService = plantingTeamService;
             this.organizationService = organizationService;
             this.authService = authService;
         }
@@ -30,7 +32,7 @@ namespace Kinoro.Server.Controllers
         string orgId)
         {
             //return only planting members that are not yet assigned to a team but request to join the organization
-            return plantingMemberService.GetPlantingMembers().FindAll(pm => pm.OrgId == orgId && pm.TeamId == string.Empty);
+            return plantingMemberService.GetPlantingMembers().FindAll(pm => pm.OrgId == orgId && pm.TeamId == string.Empty && pm.Status == "pending");
         }
 
         [HttpGet("{id}")]
@@ -88,13 +90,27 @@ namespace Kinoro.Server.Controllers
         public ActionResult Put(string id, [FromBody] PlantingMember plantingMember)
         {
             var existingPlantingMember = plantingMemberService.GetPlantingMember(id);
+            
+            string subject = "Planting Member Request Approved";
+            string body = "Dear user, you have been approved to become the planting member by your organization. Please contact your organization for more information. You may now join the organization's team. Thank you.";
 
             if (existingPlantingMember == null)
             {
                 return NotFound($"PlantingMember with Id = {id} not found");
             }
 
+            //send email to user
+            plantingMemberService.EmailUser(existingPlantingMember.User.Email, subject, body);
+
             plantingMemberService.UpdatePlantingMember(id, plantingMember);
+            
+            var latestPlantingMember = plantingMemberService.GetPlantingMember(id);
+            
+            //add the planting member to planting team
+            var plantingTeam = plantingTeamService.GetPlantingTeam(plantingMember.TeamId);
+            plantingTeam.PlantingMember.Add(latestPlantingMember);
+            
+            plantingTeamService.UpdatePlantingTeam(plantingMember.TeamId, plantingTeam);
 
             return NoContent();
         }
@@ -112,6 +128,7 @@ namespace Kinoro.Server.Controllers
                 return NotFound($"PlantingMember with Id = {memberId} not found");
             }
 
+            //send email to user
             plantingMemberService.EmailUser(plantingMember.User.Email, subject, body);
 
             plantingMemberService.RemovePlantingMember(memberId);

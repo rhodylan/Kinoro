@@ -28,8 +28,8 @@ namespace Kinoro.Server.Model
         [BsonElement("orgDesc")]
         public string OrgDesc { get; set; } = String.Empty;
 
-        [BsonElement("plantingTeam")]
-        public List<PlantingTeam> PlantingTeam { get; set; } = new List<PlantingTeam>();
+        [BsonElement("plantingTeamIds")]
+        public List<string> PlantingTeamIds { get; set; } = new List<string>();
 
         [BsonElement("orgDateCreated")]
         public string OrgDateCreated { get; set; } = String.Empty;
