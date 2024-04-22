@@ -29,16 +29,6 @@ const LogReg = () => (
   </>
 )
 
-const OrgMenu = ({}) => (
-  <>
-    <p><a href="/dashboard/organization">Dashboard</a></p>
-    <p><a href="/organization/referral">Referral Code</a></p>
-    <p><a href="/organization/unassigned-volunteer">Pending Volunteers</a></p>
-    <p><a href="/organization/configure-team">Planting Team</a></p>
-    <p><a href="#profile">Create Packages</a></p>
-  </>
-)
-
 const PlantMenu = ({}) => (
   <>
     <p><a href="#profile">Order List</a></p>
@@ -84,7 +74,6 @@ const Navbar = ({isAuthenticated, setIsAuthenticated, user}) => {
         </div>
       </div>
       <div className="kinoro__navbar-sign">
-        {isAuthenticated && userRole === 'organization' ? <OrgMenu /> : null}
         {isAuthenticated && userRole === 'planting' ? <PlantMenu /> : null}
         {isAuthenticated ? <UserMenu onLogout={handleLogout} /> : <LogReg />}
       </div>
@@ -108,7 +97,6 @@ const Navbar = ({isAuthenticated, setIsAuthenticated, user}) => {
               {isAuthenticated ? <></> : <GeneralMenu />}
             </div>
             <div className="kinoro__navbar-menu_container-links-sign">
-              {isAuthenticated && userRole === 'organization' ? <OrgMenu /> : null}
               {isAuthenticated && userRole === 'planting' ? <PlantMenu /> : null}
               {isAuthenticated ? <UserMenu onLogout={handleLogout} /> : <LogReg />}
             </div>

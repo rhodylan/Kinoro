@@ -1,6 +1,7 @@
 ﻿using Kinoro.Server.Model;
 using Kinoro.Server.Service;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics.Contracts;
 
 namespace Kinoro.Server.Controllers
 {
@@ -39,6 +40,10 @@ namespace Kinoro.Server.Controllers
         [HttpPost]
         public ActionResult<PlantingTeam> Post([FromBody] PlantingTeam plantingTeam, [FromQuery] string orgId)
         {
+            //pre-conditions
+            Contract.Requires(plantingTeam != null);
+            Contract.Requires(orgId != null);
+
             //logic to generate sequential team ID
             var lastPlantingTeam = plantingTeamService.GetPlantingTeams(orgId).LastOrDefault();
             string numericPart = new string(lastPlantingTeam?.TeamId.Where(char.IsDigit).ToArray());
@@ -54,6 +59,10 @@ namespace Kinoro.Server.Controllers
             organizationService.UpdateOrganization(orgId, organization);
 
             plantingTeamService.CreatePlantingTeam(plantingTeam);
+
+            //post-conditions
+            Contract.Ensures(plantingTeam.TeamId == newId);
+            Contract.Assert(organization.PlantingTeamIds.Contains(newId));
 
             return Ok(new { message = "Planting Team created successfully.", plantingTeam });
         }
