@@ -63,6 +63,24 @@ namespace Kinoro.Server.Service
                 _organizations.UpdateOne(filter, update);
             }
 
+            // add planting team if any
+            if (organizationIn.PlantingTeamIds.Count > 0)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("plantingTeamIds", organizationIn.PlantingTeamIds);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            //remove planting team if any
+            if (organizationIn.PlantingTeamIds.Count == 0)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Unset("plantingTeamIds");
+
+                _organizations.UpdateOne(filter, update);
+            }
+
             return organizationIn;
 
             // _organizations.ReplaceOne(organization => organization.OrgId == id, organizationIn);

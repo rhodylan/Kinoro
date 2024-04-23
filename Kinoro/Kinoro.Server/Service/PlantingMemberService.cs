@@ -3,6 +3,7 @@ using Kinoro.Server.Model.DatabaseSettings;
 using MailKit.Net.Smtp;
 using MimeKit;
 using MongoDB.Driver;
+using System.Diagnostics.Contracts;
 
 namespace Kinoro.Server.Service
 {
@@ -43,7 +44,35 @@ namespace Kinoro.Server.Service
 
         public void UpdatePlantingMember(string id, PlantingMember plantingMemberIn)
         {
-            _plantingMembers.ReplaceOne(plantingMember => plantingMember.MemberId == id, plantingMemberIn);
+            //pre-conditions
+            Contract.Requires(plantingMemberIn != null);
+            Contract.Assert(plantingMemberIn.MemberId == id);
+
+            var existingPlantingMember = _plantingMembers.Find<PlantingMember>(plantingMember => plantingMember.MemberId == id).FirstOrDefault();
+
+            //check if there the teamId is different
+            if (existingPlantingMember.TeamId != plantingMemberIn.TeamId)
+            {
+                var filter = Builders<PlantingMember>.Filter.Eq("_id", id);
+                var teamIdUpdate = Builders<PlantingMember>.Update.Set("teamID", plantingMemberIn.TeamId);
+
+                _plantingMembers.UpdateOne(filter, teamIdUpdate);
+            }
+
+            //check the status of the planting member
+            if (existingPlantingMember.Status != plantingMemberIn.Status)
+            {
+                var filter = Builders<PlantingMember>.Filter.Eq("_id", id);
+                var statusUpdate = Builders<PlantingMember>.Update.Set("status", plantingMemberIn.Status);
+
+                _plantingMembers.UpdateOne(filter, statusUpdate);
+            }
+
+            // _plantingMembers.ReplaceOne(plantingMember => plantingMember.MemberId == id, plantingMemberIn);
+
+            //post-conditions
+            Contract.Ensures(plantingMemberIn.TeamId == existingPlantingMember.TeamId);
+            Contract.Ensures(plantingMemberIn.Status == existingPlantingMember.Status);
         }
 
         public void EmailUser(string recipientEmail, string subject, string body)

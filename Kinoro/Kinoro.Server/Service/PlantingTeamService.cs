@@ -1,0 +1,84 @@
+﻿using Kinoro.Server.Model;
+using Kinoro.Server.Model.DatabaseSettings;
+using MongoDB.Driver;
+
+namespace Kinoro.Server.Service
+{
+    public class PlantingTeamService : IPlantingTeamService
+    {
+        private readonly IMongoCollection<PlantingTeam> _plantingTeams;
+
+        public PlantingTeamService(IPlantingTeamCollectionSettings settings, IMongoDatabaseSettings db, IMongoClient mongoClient)
+        {
+            var database = mongoClient.GetDatabase(db.DatabaseName);
+            _plantingTeams = database.GetCollection<PlantingTeam>(settings.PlantingTeamCollectionName);
+        }
+
+        public PlantingTeam CreatePlantingTeam(PlantingTeam plantingTeam)
+        {
+            _plantingTeams.InsertOne(plantingTeam);
+
+            return plantingTeam;
+        }
+
+        public PlantingTeam GetPlantingTeam(string id)
+        {
+            var getPlantingTeam = _plantingTeams.Find<PlantingTeam>(plantingTeam => plantingTeam.TeamId == id).FirstOrDefault();
+
+            return getPlantingTeam;
+        }
+
+        public List<PlantingTeam> GetPlantingTeams(string orgId)
+        {
+            var listPlantingTeams = _plantingTeams.Find(plantingTeam => plantingTeam.OrgId == orgId).ToList();
+
+            return listPlantingTeams;
+        }
+
+        public void RemovePlantingTeam(string id)
+        {
+            _plantingTeams.DeleteOne(plantingTeam => plantingTeam.TeamId == id);
+        }
+
+        public void UpdatePlantingTeam(string id, PlantingTeam plantingTeamIn)
+        {
+            var existingPlantingTeam = _plantingTeams.Find<PlantingTeam>(plantingTeam => plantingTeam.TeamId == id).FirstOrDefault();
+
+            //check if the input is the same as the existing
+            if (existingPlantingTeam.TeamName != plantingTeamIn.TeamName)
+            {
+                var filter = Builders<PlantingTeam>.Filter.Eq("_id", id);
+                var teamNameUpdate = Builders<PlantingTeam>.Update.Set("teamName", plantingTeamIn.TeamName);
+
+                _plantingTeams.UpdateOne(filter, teamNameUpdate);
+            }
+
+            if (existingPlantingTeam.TeamDesc != plantingTeamIn.TeamDesc)
+            {
+                var filter = Builders<PlantingTeam>.Filter.Eq("_id", id);
+                var teamDescUpdate = Builders<PlantingTeam>.Update.Set("teamDesc", plantingTeamIn.TeamDesc);
+
+                _plantingTeams.UpdateOne(filter, teamDescUpdate);
+            }
+
+            //add planting member to the team if any
+            if (plantingTeamIn.PlantingMember.Count > 0)
+            {
+                var filter = Builders<PlantingTeam>.Filter.Eq("_id", id);
+                var plantingMemberUpdate = Builders<PlantingTeam>.Update.Set("plantingMember", plantingTeamIn.PlantingMember);
+
+                _plantingTeams.UpdateOne(filter, plantingMemberUpdate);
+            }
+
+            //remove planting member from the team if any
+            if (plantingTeamIn.PlantingMember.Count == 0)
+            {
+                var filter = Builders<PlantingTeam>.Filter.Eq("_id", id);
+                var plantingMemberUpdate = Builders<PlantingTeam>.Update.Set("plantingMember", plantingTeamIn.PlantingMember);
+
+                _plantingTeams.UpdateOne(filter, plantingMemberUpdate);
+            }
+        }
+
+    }
+}

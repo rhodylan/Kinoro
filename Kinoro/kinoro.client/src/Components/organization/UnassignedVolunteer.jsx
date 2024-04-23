@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react'
-import { Navigate } from 'react-router-dom'
 
 import {Table, Container, Button, Modal, Dropdown, DropdownButton} from 'react-bootstrap'
 
-const UnassignedVolunteerContent = ({ unassignedList }) => {
+const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
   const [showModal, setShowModal] = useState(false);
   const [selectedVolunteer, setSelectedVolunteer] = useState(null);
   const [selectedTeam, setSelectedTeam] = useState(null);
@@ -17,7 +16,36 @@ const UnassignedVolunteerContent = ({ unassignedList }) => {
     setSelectedTeam(team);
   };
 
-  const assignTeam = (e) => {}
+  const assignTeam = () => {
+
+    fetch(
+      `https://localhost:7027/api/PlantingMember/${selectedVolunteer.memberId}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          status: "approved",
+          teamId: selectedTeam,
+        }),
+      }
+    )
+      .then((response) => {
+        if (response.ok) {
+          alert("Volunteer has been assigned to the team");
+          window.location.reload();
+        } else {
+          response.json().then((data) => {
+            alert(data.message);
+          });
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        alert("An error occurred. Please try again");
+      });
+  };
 
   const rejectMember = (e) => {
     e.preventDefault();
@@ -45,35 +73,40 @@ const UnassignedVolunteerContent = ({ unassignedList }) => {
   return (
     <Container className="mt-5">
       <h1>List of unassigned volunteers</h1>
-      <Table>
-        <thead>
-          <tr>
-            <th>No.</th>
-            <th>Full name</th>
-            <th>Email</th>
-            <th>Phone number</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {unassignedList.map((volunteer, index) => (
-            <tr key={volunteer.memberId}>
-              <td>{index + 1}</td>
-              <td>{volunteer.user.fullname}</td>
-              <td>{volunteer.user.email}</td>
-              <td>{volunteer.user.contactNum}</td>
-              <td>
-                <Button
-                  variant="primary"
-                  onClick={() => handleModifyClick(volunteer)}
-                >
-                  Modify
-                </Button>
-              </td>
+
+      {unassignedList.length > 0 ? (
+        <Table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Full name</th>
+              <th>Email</th>
+              <th>Phone number</th>
+              <th>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </Table>
+          </thead>
+          <tbody>
+            {unassignedList.map((volunteer, index) => (
+              <tr key={volunteer.memberId}>
+                <td>{index + 1}</td>
+                <td>{volunteer.user.fullname}</td>
+                <td>{volunteer.user.email}</td>
+                <td>{volunteer.user.contactNum}</td>
+                <td>
+                  <Button
+                    variant="primary"
+                    onClick={() => handleModifyClick(volunteer)}
+                  >
+                    Modify
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      ) : (
+        <p>No unassigned or pending planting member for this organization.</p>
+      )}
 
       <Modal show={showModal} onHide={() => setShowModal(false)}>
         <Modal.Header closeButton>
@@ -91,12 +124,20 @@ const UnassignedVolunteerContent = ({ unassignedList }) => {
                   title="Select Planting Team"
                   onSelect={handleTeamSelect}
                 >
-                  {/* Populate dropdown options with planting teams */}
-                  <Dropdown.Item eventKey="team1">Team 1</Dropdown.Item>
-                  <Dropdown.Item eventKey="team2">Team 2</Dropdown.Item>
-                  {/* Add more teams as needed */}
+                  {listPlantingTeam.map((team) => (
+                    <Dropdown.Item key={team.teamId} eventKey={team.teamId}>
+                      {team.teamName}
+                    </Dropdown.Item>
+                  ))}
                 </DropdownButton>
-                <Button variant="danger" onClick={rejectMember} className='mx-3'>
+                <Button
+                  variant="primary"
+                  onClick={() => assignTeam(selectedTeam)}
+                  className="mx-3"
+                >
+                  Assign Team
+                </Button>
+                <Button variant="danger" onClick={rejectMember}>
                   Reject
                 </Button>
               </div>
@@ -111,6 +152,7 @@ const UnassignedVolunteerContent = ({ unassignedList }) => {
 const UnassignedVolunteer = ({ isAuthenticated, user }) => {
   const [unassignedList, setUnassignedList] = useState([]);
   const [orgId, setOrgId] = useState(null); //state to store orgId
+  const [listPlantingTeam, setListPlantingTeam] = useState([]); //state to store planting team list
   var userData = JSON.parse(user);
   var userId = userData?.userId;
   var userRole = userData?.role;
@@ -129,7 +171,6 @@ const UnassignedVolunteer = ({ isAuthenticated, user }) => {
         );
 
         const data = await response.json();
-
         if (response.ok) {
           setOrgId(data.orgId);
         } else {
@@ -163,17 +204,14 @@ const UnassignedVolunteer = ({ isAuthenticated, user }) => {
 
           const data = await response.json();
 
-          console.log(data);
-
           if (response.ok) {
             setUnassignedList(data);
           } else {
             alert(data.message);
           }
-
         } catch (error) {
           console.error("Error:", error);
-          alert("An error occurred. Please try again");
+          alert("Fail to get the page. Please try again");
         }
       };
 
@@ -181,10 +219,42 @@ const UnassignedVolunteer = ({ isAuthenticated, user }) => {
     }
   }, [orgId]);
 
+  useEffect(() => {
+    //fetch related planting team based on the orgId
+    const fetchPlantingTeam = async () => {
+      try {
+        const response = await fetch(
+          `https://localhost:7027/api/PlantingTeam?orgId=${orgId}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        const data = await response.json();
+        if (response.ok) {
+          //set organization info
+          setListPlantingTeam(data);
+        } else {
+          alert(data.message);
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        alert("An error occurred. Please try again");
+      }
+    };
+
+    if (orgId) {
+      fetchPlantingTeam();
+    }
+  }, [orgId]);
+
   return (
     <div>
       {isAuthenticated && userRole === "organization" ? (
-        <UnassignedVolunteerContent unassignedList={unassignedList}/>
+        <UnassignedVolunteerContent unassignedList={unassignedList} listPlantingTeam={listPlantingTeam}/>
       ) : null}
     </div>
   );

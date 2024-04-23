@@ -28,6 +28,10 @@ builder.Services.Configure<PlantingMemberCollectionSettings>(builder.Configurati
 builder.Services.AddSingleton<IPlantingMemberCollectionSettings>(sp => sp.GetRequiredService<IOptions<PlantingMemberCollectionSettings>>().Value);
 builder.Services.AddScoped<IPlantingMemberService, PlantingMemberService>();
 
+builder.Services.Configure<PlantingTeamCollectionSettings>(builder.Configuration.GetSection(nameof(PlantingTeamCollectionSettings)));
+builder.Services.AddSingleton<IPlantingTeamCollectionSettings>(sp => sp.GetRequiredService<IOptions<PlantingTeamCollectionSettings>>().Value);
+builder.Services.AddScoped<IPlantingTeamService, PlantingTeamService>();
+
 //add cors
 builder.Services.AddCors(options =>
 {
