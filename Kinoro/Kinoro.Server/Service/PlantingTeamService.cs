@@ -45,7 +45,7 @@ namespace Kinoro.Server.Service
             var existingPlantingTeam = _plantingTeams.Find<PlantingTeam>(plantingTeam => plantingTeam.TeamId == id).FirstOrDefault();
 
             //check if the input is the same as the existing
-            if (existingPlantingTeam.TeamName != plantingTeamIn.TeamName)
+            if (existingPlantingTeam.TeamName != plantingTeamIn.TeamName && plantingTeamIn.TeamName != null)
             {
                 var filter = Builders<PlantingTeam>.Filter.Eq("_id", id);
                 var teamNameUpdate = Builders<PlantingTeam>.Update.Set("teamName", plantingTeamIn.TeamName);
@@ -53,14 +53,14 @@ namespace Kinoro.Server.Service
                 _plantingTeams.UpdateOne(filter, teamNameUpdate);
             }
 
-            if (existingPlantingTeam.TeamDesc != plantingTeamIn.TeamDesc)
+            if (existingPlantingTeam.TeamDesc != plantingTeamIn.TeamDesc && plantingTeamIn.TeamDesc != null)
             {
                 var filter = Builders<PlantingTeam>.Filter.Eq("_id", id);
                 var teamDescUpdate = Builders<PlantingTeam>.Update.Set("teamDesc", plantingTeamIn.TeamDesc);
 
                 _plantingTeams.UpdateOne(filter, teamDescUpdate);
             }
-
+            
             //add planting member to the team if any
             if (plantingTeamIn.PlantingMember.Count > 0)
             {

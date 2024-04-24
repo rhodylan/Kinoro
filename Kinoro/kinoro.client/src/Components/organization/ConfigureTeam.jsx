@@ -3,8 +3,6 @@ import React, {useEffect, useState} from 'react'
 import { Container, Button, Table, Modal, Form } from 'react-bootstrap'
 import { BsPlus } from 'react-icons/bs'
 
-//NOTE PLS CHANGE THE USER AUTH TO RECEIVE ONLY THE ID
-
 const ConfigureTeamContent = ({listPlantingTeam, orgInfo}) => {
   const [showAddModal, setAddShowModal] = useState(false);
   const [showEditModal, setEditShowModal] = useState(false);
@@ -126,7 +124,7 @@ const ConfigureTeamContent = ({listPlantingTeam, orgInfo}) => {
 
   return (
     <Container className="mt-5">
-      <h2>Configure Planting Team</h2>
+      <h2>Planting Team</h2>
       <div className="my-3">
         <Button variant="primary" onClick={handleAddTeam}>
           <BsPlus /> Add Planting Team

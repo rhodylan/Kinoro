@@ -77,6 +77,8 @@ namespace Kinoro.Server.Controllers
                 return NotFound($"Planting Team with Id = {teamId} not found");
             }
 
+            plantingTeamService.UpdatePlantingTeam(teamId, plantingTeam);
+
             return Ok(new { message = "Planting Team updated successfully."});
         }
 

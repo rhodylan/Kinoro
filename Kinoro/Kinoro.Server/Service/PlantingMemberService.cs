@@ -46,7 +46,7 @@ namespace Kinoro.Server.Service
         {
             //pre-conditions
             Contract.Requires(plantingMemberIn != null);
-            Contract.Assert(plantingMemberIn.MemberId == id);
+            Contract.Assert(plantingMemberIn?.MemberId == id);
 
             var existingPlantingMember = _plantingMembers.Find<PlantingMember>(plantingMember => plantingMember.MemberId == id).FirstOrDefault();
 

@@ -7,17 +7,17 @@ namespace Kinoro.Server.Model
     public class Package
     {
         [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
-        public string PackId { get; set; } = string.Empty;
+        [BsonElement("packId")]
+        public string PackId { get; set; } = String.Empty;
 
         [BsonElement("orgId")]
-        public Organization Organization { get; set; } = new Organization();
+        public string OrgId { get; set; } = String.Empty;
 
         [BsonElement("packName")]
-        public string PackName { get; set; } = string.Empty;
+        public string PackName { get; set; } = String.Empty;
 
         [BsonElement("packDesc")]
-        public string PackDesc { get; set; } = string.Empty;
+        public string PackDesc { get; set; } = String.Empty;
 
         [BsonElement("packPrice")]
         public double PackPrice { get; set; }

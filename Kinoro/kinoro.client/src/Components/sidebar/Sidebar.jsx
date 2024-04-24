@@ -1,8 +1,8 @@
 import React from 'react';
-import { Nav, Accordion, NavItem, NavLink, Container } from 'react-bootstrap';
+import { Nav, Accordion, NavItem, NavLink } from 'react-bootstrap';
 
 const OrgMenu = () => (
-  <Nav defaultActiveKey="/dashboard/organization" className="flex-column bg-light rounded">
+  <Nav defaultActiveKey="/dashboard/organization" className="flex-column bg-light rounded text-dark">
     <NavItem>
       <NavLink href="/dashboard/organization">Dashboard</NavLink>
     </NavItem>
@@ -10,15 +10,10 @@ const OrgMenu = () => (
       <NavLink href="/organization/referral">Referral Code</NavLink>
     </NavItem>
     <NavItem>
-      <NavLink href="/organization/unassigned-volunteer">
-        Pending Volunteers
-      </NavLink>
-    </NavItem>
-    <NavItem>
       <NavLink href="/organization/configure-team">Planting Team</NavLink>
     </NavItem>
     <NavItem>
-      <NavLink href="#profile">Create Packages</NavLink>
+      <NavLink href="/organization/manage-package">Manage Packages</NavLink>
     </NavItem>
     <Accordion defaultActiveKey="manage-volunteer">
       <Accordion.Item>
