@@ -15,6 +15,7 @@ import Referral from './Components/organization/Referral';
 import UnassignedVolunteer from './Components/organization/UnassignedVolunteer';
 import ConfigureTeam from './Components/organization/ConfigureTeam';
 import Sidebar from './Components/sidebar/Sidebar';
+import ManagePackage from './Components/organization/ManagePackage';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -100,6 +101,15 @@ const App = () => {
               path="/organization/configure-team"
               element={
                 <ConfigureTeam
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path="/organization/manage-package"
+              element={
+                <ManagePackage
                   isAuthenticated={isAuthenticated}
                   user={localStorage.getItem("user")}
                 />

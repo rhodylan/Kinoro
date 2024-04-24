@@ -32,6 +32,10 @@ builder.Services.Configure<PlantingTeamCollectionSettings>(builder.Configuration
 builder.Services.AddSingleton<IPlantingTeamCollectionSettings>(sp => sp.GetRequiredService<IOptions<PlantingTeamCollectionSettings>>().Value);
 builder.Services.AddScoped<IPlantingTeamService, PlantingTeamService>();
 
+builder.Services.Configure<PackageCollectionSettings>(builder.Configuration.GetSection(nameof(PackageCollectionSettings)));
+builder.Services.AddSingleton<IPackageCollectionSettings>(sp => sp.GetRequiredService<IOptions<PackageCollectionSettings>>().Value);
+builder.Services.AddScoped<IPackageService, PackageService>();
+
 //add cors
 builder.Services.AddCors(options =>
 {
