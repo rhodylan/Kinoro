@@ -6,6 +6,7 @@ namespace Kinoro.Server.Service
     {
         List<PlantingMember> GetPlantingMembers();
         PlantingMember GetPlantingMember(string id);
+        PlantingMember GetPlantingMemberByUserId(string userId);
         PlantingMember CreatePlantingMember(PlantingMember plantingMember);
         void UpdatePlantingMember(string id, PlantingMember plantingMemberIn);
         void EmailUser(string recipientEmail, string subject, string body);

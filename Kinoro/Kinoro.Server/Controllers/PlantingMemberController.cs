@@ -38,7 +38,7 @@ namespace Kinoro.Server.Controllers
         [HttpGet("{id}")]
         public ActionResult<PlantingMember> Get(string id)
         {
-            var plantingMember = plantingMemberService.GetPlantingMember(id);
+            var plantingMember = plantingMemberService.GetPlantingMemberByUserId(id);
 
             if (plantingMember == null)
             {
@@ -68,7 +68,6 @@ namespace Kinoro.Server.Controllers
             //equalize the current user to the planting member user
             var user = authService.Get(userId);
             plantingMember.User = user;
-            //plantingMember.UserId = userId;
 
             //set status to pending
             plantingMember.Status = "pending";
@@ -90,6 +89,7 @@ namespace Kinoro.Server.Controllers
         public ActionResult Put(string id, [FromBody] PlantingMember plantingMember)
         {
             var existingPlantingMember = plantingMemberService.GetPlantingMember(id);
+            var user = authService.Get(existingPlantingMember.User.UserId);
             
             string subject = "Planting Member Request Approved";
             string body = "Dear user, you have been approved to become the planting member by your organization. Please contact your organization for more information. You may now join the organization's team. Thank you.";
@@ -102,6 +102,12 @@ namespace Kinoro.Server.Controllers
             //send email to user
             plantingMemberService.EmailUser(existingPlantingMember.User.Email, subject, body);
 
+            //change user role to planting
+            user.Role = "planting";
+            authService.Update(user.UserId, user);
+
+            plantingMember.User = user;
+
             plantingMemberService.UpdatePlantingMember(id, plantingMember);
             
             var latestPlantingMember = plantingMemberService.GetPlantingMember(id);
@@ -111,6 +117,21 @@ namespace Kinoro.Server.Controllers
             plantingTeam.PlantingMember.Add(latestPlantingMember);
             
             plantingTeamService.UpdatePlantingTeam(plantingMember.TeamId, plantingTeam);
+
+            return NoContent();
+        }
+
+        [HttpPatch("{id}")]
+        public ActionResult Patch(string id, [FromBody] PlantingMember plantingMember)
+        {
+            var existingPlantingMember = plantingMemberService.GetPlantingMember(id);
+
+            if (existingPlantingMember == null)
+            {
+                return NotFound($"PlantingMember with Id = {id} not found");
+            }
+
+            plantingMemberService.UpdatePlantingMember(id, plantingMember);
 
             return NoContent();
         }

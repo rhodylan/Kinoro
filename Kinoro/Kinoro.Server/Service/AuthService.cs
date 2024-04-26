@@ -71,7 +71,67 @@ namespace Kinoro.Server.Service
 
         public void Update(string id, Auth authIn)
         {
-            _auths.ReplaceOne(auth => auth.UserId == id, authIn);
+            var existingAuth = _auths.Find<Auth>(auth => auth.UserId == id).FirstOrDefault();
+
+            if (existingAuth == null)
+            {
+                _auths.InsertOne(authIn);
+            }
+
+            // Check if the role value is different
+            if (existingAuth!.Role != authIn.Role)
+            {
+                var filter = Builders<Auth>.Filter.Eq("_id", id);
+                var update = Builders<Auth>.Update.Set("role", authIn.Role);
+
+                _auths.UpdateOne(filter, update);
+            }
+
+            // Check if the fullname value is different
+            if (existingAuth!.Fullname != authIn.Fullname)
+            {
+                var filter = Builders<Auth>.Filter.Eq("_id", id);
+                var update = Builders<Auth>.Update.Set("fullname", authIn.Fullname);
+
+                _auths.UpdateOne(filter, update);
+            }
+
+            // Check if the email value is different
+            if (existingAuth!.Email != authIn.Email)
+            {
+                var filter = Builders<Auth>.Filter.Eq("_id", id);
+                var update = Builders<Auth>.Update.Set("email", authIn.Email);
+
+                _auths.UpdateOne(filter, update);
+            }
+
+            // Check if the contactNum value is different
+            if (existingAuth!.ContactNum != authIn.ContactNum)
+            {
+                var filter = Builders<Auth>.Filter.Eq("_id", id);
+                var update = Builders<Auth>.Update.Set("contactNum", authIn.ContactNum);
+
+                _auths.UpdateOne(filter, update);
+            }
+
+            // Check if username value is different
+            if (existingAuth!.Username != authIn.Username)
+            {
+                var filter = Builders<Auth>.Filter.Eq("_id", id);
+                var update = Builders<Auth>.Update.Set("username", authIn.Username);
+
+                _auths.UpdateOne(filter, update);
+            }
+
+            // Check if the password value is different
+            // if (existingAuth!.Password != authIn.Password)
+            // {
+            //     var filter = Builders<Auth>.Filter.Eq("_id", id);
+            //     var update = Builders<Auth>.Update.Set("password", authIn.Password);
+
+            //     _auths.UpdateOne(filter, update);
+            // }
+
         }
     }
 }

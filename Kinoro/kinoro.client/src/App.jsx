@@ -16,6 +16,7 @@ import UnassignedVolunteer from './Components/organization/UnassignedVolunteer';
 import ConfigureTeam from './Components/organization/ConfigureTeam';
 import Sidebar from './Components/sidebar/Sidebar';
 import ManagePackage from './Components/organization/ManagePackage';
+import Profile from './Components/profile/Profile';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -32,8 +33,7 @@ const App = () => {
         {/* Return sidebar only if user is authenticated and userRole is organization or planting member */}
         {isAuthenticated &&
         (JSON.parse(localStorage.getItem("user")).role === "organization" ||
-          JSON.parse(localStorage.getItem("user")).role ===
-            "planting member") ? (
+          JSON.parse(localStorage.getItem("user")).role === "planting") ? (
           <Sidebar
             isAuthenticated={isAuthenticated}
             setIsAuthenticated={setIsAuthenticated}
@@ -114,6 +114,10 @@ const App = () => {
                   user={localStorage.getItem("user")}
                 />
               }
+            />
+            <Route
+              path="/profile"
+              element={<Profile user={localStorage.getItem("user")} />}
             />
           </Routes>
         </div>

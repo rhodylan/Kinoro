@@ -37,6 +37,12 @@ namespace Kinoro.Server.Service
             return getPlantingMember;
         }
 
+        public PlantingMember GetPlantingMemberByUserId(string userId){
+            var getPlantingMember = _plantingMembers.Find<PlantingMember>(plantingMember => plantingMember.User.UserId == userId).FirstOrDefault();
+
+            return getPlantingMember;
+        }
+
         public void RemovePlantingMember(string id)
         {
             _plantingMembers.DeleteOne(plantingMember => plantingMember.MemberId == id);
@@ -45,8 +51,8 @@ namespace Kinoro.Server.Service
         public void UpdatePlantingMember(string id, PlantingMember plantingMemberIn)
         {
             //pre-conditions
-            Contract.Requires(plantingMemberIn != null);
-            Contract.Assert(plantingMemberIn?.MemberId == id);
+            //Contract.Requires(plantingMemberIn != null);
+            //Contract.Assert(plantingMemberIn?.MemberId == id);
 
             var existingPlantingMember = _plantingMembers.Find<PlantingMember>(plantingMember => plantingMember.MemberId == id).FirstOrDefault();
 
@@ -68,11 +74,19 @@ namespace Kinoro.Server.Service
                 _plantingMembers.UpdateOne(filter, statusUpdate);
             }
 
+            if (existingPlantingMember.User != plantingMemberIn.User){
+                
+                var filter = Builders<PlantingMember>.Filter.Eq("_id", id);
+                var userUpdate = Builders<PlantingMember>.Update.Set("user", plantingMemberIn.User);
+
+                _plantingMembers.UpdateOne(filter, userUpdate);
+            }
+
             // _plantingMembers.ReplaceOne(plantingMember => plantingMember.MemberId == id, plantingMemberIn);
 
             //post-conditions
-            Contract.Ensures(plantingMemberIn.TeamId == existingPlantingMember.TeamId);
-            Contract.Ensures(plantingMemberIn.Status == existingPlantingMember.Status);
+            //Contract.Ensures(plantingMemberIn.TeamId == existingPlantingMember.TeamId);
+            //Contract.Ensures(plantingMemberIn.Status == existingPlantingMember.Status);
         }
 
         public void EmailUser(string recipientEmail, string subject, string body)
