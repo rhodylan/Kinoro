@@ -16,7 +16,7 @@ const GeneralMenu = () => (
 
 const UserMenu = ({onLogout}) => (
   <>
-    <p><a href="#profile">Profile</a></p>
+    <p><a href="/profile">Profile</a></p>
     <p><a href="#settings">Settings</a></p>
     <p onClick={onLogout}>Logout</p>
   </>
@@ -26,12 +26,6 @@ const LogReg = () => (
   <> 
     <p><a href='/login'>Sign in</a></p>
     <button type="button"><a href='/register'>Sign up</a></button>
-  </>
-)
-
-const PlantMenu = ({}) => (
-  <>
-    <p><a href="#profile">Order List</a></p>
   </>
 )
 
@@ -74,7 +68,6 @@ const Navbar = ({isAuthenticated, setIsAuthenticated, user}) => {
         </div>
       </div>
       <div className="kinoro__navbar-sign">
-        {isAuthenticated && userRole === 'planting' ? <PlantMenu /> : null}
         {isAuthenticated ? <UserMenu onLogout={handleLogout} /> : <LogReg />}
       </div>
       <div className="kinoro__navbar-menu">
@@ -97,7 +90,6 @@ const Navbar = ({isAuthenticated, setIsAuthenticated, user}) => {
               {isAuthenticated ? <></> : <GeneralMenu />}
             </div>
             <div className="kinoro__navbar-menu_container-links-sign">
-              {isAuthenticated && userRole === 'planting' ? <PlantMenu /> : null}
               {isAuthenticated ? <UserMenu onLogout={handleLogout} /> : <LogReg />}
             </div>
           </div>

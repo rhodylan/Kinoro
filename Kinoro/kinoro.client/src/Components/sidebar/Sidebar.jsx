@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Nav, Accordion, NavItem, NavLink } from 'react-bootstrap';
 
 const OrgMenu = () => (
@@ -38,6 +38,23 @@ const OrgMenu = () => (
   </Nav>
 );
 
+const PlantMenu = () => (
+  <Nav
+    defaultActiveKey="/dashboard/plant"
+    className="flex-column bg-light rounded text-dark"
+  >
+    <NavItem>
+      <NavLink href="/dashboard/plant">Dashboard</NavLink>
+    </NavItem>
+    <NavItem>
+      <NavLink href="/plant/view-member">View Planting Member</NavLink>
+    </NavItem>
+    <NavItem>
+      <NavLink href="/plant/order-assigned">Assigned order list</NavLink>
+    </NavItem>
+  </Nav>
+);
+
 const Sidebar = ({ isAuthenticated, setIsAuthenticated, user }) => {
   var userData = JSON.parse(user);
   var userId = userData?.userId;
@@ -53,7 +70,8 @@ const Sidebar = ({ isAuthenticated, setIsAuthenticated, user }) => {
         overflowY: "auto",
       }}
     >
-      <OrgMenu />
+      {userRole === 'planting' ? <PlantMenu /> : null}
+      {userRole === 'organization' ? <OrgMenu /> : null}
     </div>
   );
 };

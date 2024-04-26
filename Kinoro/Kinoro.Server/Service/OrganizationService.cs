@@ -45,7 +45,7 @@ namespace Kinoro.Server.Service
             _organizations.DeleteOne(organization => organization.OrgId == id);
         }
 
-        public Organization UpdateOrganization(string id, Organization organizationIn)
+        public Organization CreateReferralCode(string id, Organization organizationIn)
         {
             var existingOrganization = _organizations.Find<Organization>(organization => organization.OrgId == id).FirstOrDefault();
 
@@ -55,7 +55,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if the orgReferral value is different
-            if (existingOrganization!.OrgReferral != organizationIn.OrgReferral)
+            if ((existingOrganization!.OrgReferral != organizationIn.OrgReferral) && organizationIn.OrgReferral != null)
             {
                 var filter = Builders<Organization>.Filter.Eq("_id", id);
                 var update = Builders<Organization>.Update.Set("orgReferral", organizationIn.OrgReferral);
@@ -63,7 +63,78 @@ namespace Kinoro.Server.Service
                 _organizations.UpdateOne(filter, update);
             }
 
-            // add planting team if any
+            return organizationIn;
+        }
+
+        public Organization UpdateOrganization(string id, Organization organizationIn)
+        {
+            var existingOrganization = _organizations.Find<Organization>(organization => organization.OrgId == id).FirstOrDefault();
+
+            if (existingOrganization == null)
+            {
+                _organizations.InsertOne(organizationIn);
+            }
+
+            //Check if the orgName value is different
+            if ((existingOrganization!.OrgName != organizationIn.OrgName) && organizationIn.OrgName != null)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("orgName", organizationIn.OrgName);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            // Check if the orgDesc value is different
+            if (existingOrganization!.OrgDesc != organizationIn.OrgDesc)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("orgDesc", organizationIn.OrgDesc);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            // Check if the orgContact value is different
+            if ((existingOrganization!.OrgContact != organizationIn.OrgContact) && organizationIn.OrgContact != null)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("orgContact", organizationIn.OrgContact);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            // Check if the orgEmail value is different
+            if ((existingOrganization!.OrgEmail != organizationIn.OrgEmail) && organizationIn.OrgEmail != null)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("orgEmail", organizationIn.OrgEmail);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            // update organization updated date
+            if (existingOrganization!.OrgDateUpdated != organizationIn.OrgDateUpdated)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("orgDateUpdated", organizationIn.OrgDateUpdated);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            return organizationIn;
+
+            // _organizations.ReplaceOne(organization => organization.OrgId == id, organizationIn);
+        }
+
+        public void UpdatePlantingTeamInOrganization(string id, Organization organizationIn)
+        {
+            var existingOrganization = _organizations.Find<Organization>(organization => organization.OrgId == id).FirstOrDefault();
+
+            if (existingOrganization == null)
+            {
+                _organizations.InsertOne(organizationIn);
+            }
+
+            //add planting team if any
             if (organizationIn.PlantingTeamIds.Count > 0)
             {
                 var filter = Builders<Organization>.Filter.Eq("_id", id);
@@ -73,17 +144,13 @@ namespace Kinoro.Server.Service
             }
 
             //remove planting team if any
-            if (organizationIn.PlantingTeamIds.Count == 0)
+            if (organizationIn.PlantingTeamIds.Count == 0 && organizationIn.PlantingTeamIds != null)
             {
                 var filter = Builders<Organization>.Filter.Eq("_id", id);
                 var update = Builders<Organization>.Update.Unset("plantingTeamIds");
 
                 _organizations.UpdateOne(filter, update);
             }
-
-            return organizationIn;
-
-            // _organizations.ReplaceOne(organization => organization.OrgId == id, organizationIn);
         }
     }
 }

@@ -9,9 +9,14 @@ namespace Kinoro.Server.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService authService;
-        public AuthController(IAuthService authService)
+        private readonly IPlantingMemberService plantingMemberService;
+        private readonly IPlantingTeamService plantingTeamService;
+
+        public AuthController(IAuthService authService, IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService)
         {
             this.authService = authService;
+            this.plantingMemberService = plantingMemberService;
+            this.plantingTeamService = plantingTeamService;
         }
 
         [HttpGet]
@@ -107,6 +112,42 @@ namespace Kinoro.Server.Controllers
             }
 
             authService.Update(id, auth);
+
+            return NoContent();
+        }
+
+        [HttpPatch("{userId}")]
+        public ActionResult Patch(string userId, [FromBody] Auth auth, [FromQuery] string memberId, [FromQuery] string teamId)
+        {
+            var existingAuth = authService.Get(userId);
+
+            if (existingAuth == null)
+            {
+                return NotFound($"Auth with Id = {userId} not found");
+            }
+
+            authService.Update(userId, auth);
+
+            //get the latest auth
+            var latestAuth = authService.Get(userId);
+
+            //update planting member
+            var plantingMember = plantingMemberService.GetPlantingMember(memberId);
+            plantingMember.User = latestAuth;
+            plantingMemberService.UpdatePlantingMember(memberId, plantingMember);
+
+            //update planting team
+            var plantingTeam = plantingTeamService.GetPlantingTeam(teamId);
+
+            //in planting team, check which planting member has the same memberId
+            foreach (var member in plantingTeam.PlantingMember)
+            {
+                if (member.MemberId == memberId)
+                {
+                    member.User = latestAuth;
+                }
+            }
+            plantingTeamService.UpdatePlantingTeam(teamId, plantingTeam);
 
             return NoContent();
         }

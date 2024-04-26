@@ -84,7 +84,27 @@ namespace Kinoro.Server.Controllers
             // Update only the fields that are allowed to be modified
             existingOrganization.OrgReferral = organization.OrgReferral;
 
-            organizationService.UpdateOrganization(id, organization);
+            organizationService.CreateReferralCode(id, organization);
+
+            return Ok(new { message = "Organization successfully updated" });
+        }
+
+        [HttpPatch("{orgId}")]
+        public ActionResult Patch(string orgId, [FromBody] Organization organization){
+            var existingOrganization = organizationService.GetOrganization(orgId);
+
+            if (existingOrganization == null)
+            {
+                return NotFound($"Organization with Id = {orgId} not found");
+            }
+
+            // Update only the fields that are allowed to be modified
+            existingOrganization.PlantingTeamIds = organization.PlantingTeamIds;
+
+            //update the org date
+            organization.OrgDateUpdated = DateTime.Now.ToString("dd-MM-yyyy");
+
+            organizationService.UpdateOrganization(orgId, organization);
 
             return Ok(new { message = "Organization successfully updated" });
         }
