@@ -357,7 +357,7 @@ const PlantProfile = ({ userId }) => {
   );
 };
 
-const Profile = ({ user }) => {
+const Profile = ({ isAuthenticated, user }) => {
   var userData = JSON.parse(user);
   var userId = userData?.userId;
   var userRole = userData?.role;
@@ -365,8 +365,8 @@ const Profile = ({ user }) => {
   return (
     <Container className="mt-5">
       <h1>Profile</h1>
-      {userRole === "organization" ? <OrgProfile userId={userId} /> : null}
-      {userRole === "planting" ? <PlantProfile userId={userId} /> : null}
+      {isAuthenticated && userRole === "organization" ? <OrgProfile userId={userId} /> : null}
+      {isAuthenticated && userRole === "planting" ? <PlantProfile userId={userId} /> : null}
     </Container>
   );
 };
