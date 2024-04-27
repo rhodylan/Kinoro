@@ -2,7 +2,10 @@ import React, { useEffect } from 'react';
 import { Nav, Accordion, NavItem, NavLink } from 'react-bootstrap';
 
 const OrgMenu = () => (
-  <Nav defaultActiveKey="/dashboard/organization" className="flex-column bg-light rounded text-dark">
+  <Nav
+    defaultActiveKey="/dashboard/organization"
+    className="flex-column bg-light rounded text-dark"
+  >
     <NavItem>
       <NavLink href="/dashboard/organization">Dashboard</NavLink>
     </NavItem>
@@ -29,7 +32,9 @@ const OrgMenu = () => (
               </NavLink>
             </NavItem>
             <NavItem>
-              <NavLink href="#">Manage Assigned Volunteer</NavLink>
+              <NavLink href="/organization/assigned-volunteer">
+                Manage Assigned Volunteer
+              </NavLink>
             </NavItem>
           </Nav>
         </Accordion.Body>

@@ -72,7 +72,7 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
 
   return (
     <Container className="mt-5">
-      <h1>List of unassigned volunteers</h1>
+      <h3>List of unassigned volunteers</h3>
 
       {unassignedList.length > 0 ? (
         <Table>

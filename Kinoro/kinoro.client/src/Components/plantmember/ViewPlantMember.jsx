@@ -39,6 +39,12 @@ const ViewPlantMember = ({ user }) => {
   }, [userId]);
 
   useEffect(() => {
+    //check if teamId is not null, if null, return
+    if (!plantInfo.teamId) {
+      alert("You are not assigned to any planting team yet.");
+      return;
+    }
+    
     const fetchPlantingMemberInPlantingTeam = async () => {
       try {
         const response = await fetch(
@@ -50,8 +56,8 @@ const ViewPlantMember = ({ user }) => {
             },
           }
         );
+        
         const data = await response.json();
-        console.log(data);
 
         if (response.ok) {
           setMemberList(data);
@@ -99,7 +105,7 @@ const ViewPlantMember = ({ user }) => {
           </tbody>
         </Table>
       ) : (
-        <p>No member found</p>
+        <p>No member found.</p>
       )}
     </Container>
   );

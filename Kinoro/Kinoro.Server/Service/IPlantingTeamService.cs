@@ -8,6 +8,7 @@ namespace Kinoro.Server.Service
         PlantingTeam GetPlantingTeam(string id);
         PlantingTeam CreatePlantingTeam(PlantingTeam plantingTeam);
         void UpdatePlantingTeam(string id, PlantingTeam plantingTeamIn);
+        void UpdateIsLeaderPlantingMemberInPlantingTeam(string teamId, string memberId, bool isLeader);
         void RemovePlantingTeam(string id);
 
     }

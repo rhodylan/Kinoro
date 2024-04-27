@@ -18,6 +18,7 @@ import Sidebar from './Components/sidebar/Sidebar';
 import ManagePackage from './Components/organization/ManagePackage';
 import Profile from './Components/profile/Profile';
 import ViewPlantMember from './Components/plantmember/ViewPlantMember';
+import AssignedVolunteer from './Components/organization/AssignedVolunteer';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -93,6 +94,15 @@ const App = () => {
               path="/organization/unassigned-volunteer"
               element={
                 <UnassignedVolunteer
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path='/organization/assigned-volunteer'
+              element={
+                <AssignedVolunteer
                   isAuthenticated={isAuthenticated}
                   user={localStorage.getItem("user")}
                 />

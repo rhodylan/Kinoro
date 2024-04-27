@@ -80,5 +80,23 @@ namespace Kinoro.Server.Service
             }
         }
 
+        public void UpdateIsLeaderPlantingMemberInPlantingTeam(string teamId, string memberId, bool isLeader)
+        {
+            //get team
+            var existingPlantingTeam = _plantingTeams.Find<PlantingTeam>(plantingTeam => plantingTeam.TeamId == teamId).FirstOrDefault();
+
+            //get planting member in team
+            var plantingMember = existingPlantingTeam.PlantingMember.Find(member => member.MemberId == memberId);
+
+            //update isLeader
+            plantingMember!.isLeader = isLeader;
+
+            //update isLeader planting member
+            var filter = Builders<PlantingTeam>.Filter.Eq("_id", teamId);
+            var plantingMemberUpdate = Builders<PlantingTeam>.Update.Set("plantingMember", existingPlantingTeam.PlantingMember);
+
+            _plantingTeams.UpdateOne(filter, plantingMemberUpdate);
+        }
+
     }
 }

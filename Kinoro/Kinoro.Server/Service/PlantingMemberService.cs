@@ -89,6 +89,33 @@ namespace Kinoro.Server.Service
             //Contract.Ensures(plantingMemberIn.Status == existingPlantingMember.Status);
         }
 
+        public void UpdateLeaderOrMember(string memberId, PlantingMember plantingMemberIn) {
+            var existingPlantingMember = _plantingMembers.Find<PlantingMember>(plantingMember => plantingMember.MemberId == memberId).FirstOrDefault();
+
+            //check if the input is the same as the existing
+            if (existingPlantingMember.isLeader != plantingMemberIn.isLeader)
+            {
+                var filter = Builders<PlantingMember>.Filter.Eq("_id", memberId);
+                var isLeaderUpdate = Builders<PlantingMember>.Update.Set("isLeader", plantingMemberIn.isLeader);
+
+                _plantingMembers.UpdateOne(filter, isLeaderUpdate);
+            }
+        }
+
+        public void UpdateTeamIdPlantingMember(string memberId, PlantingMember plantingMemberIn)
+        {
+            var existingPlantingMember = _plantingMembers.Find<PlantingMember>(plantingMember => plantingMember.MemberId == memberId).FirstOrDefault();
+
+            //check if the input is the same as the existing
+            if (existingPlantingMember.TeamId != plantingMemberIn.TeamId)
+            {
+                var filter = Builders<PlantingMember>.Filter.Eq("_id", memberId);
+                var teamIdUpdate = Builders<PlantingMember>.Update.Set("teamID", plantingMemberIn.TeamId);
+
+                _plantingMembers.UpdateOne(filter, teamIdUpdate);
+            }
+        }
+
         public void EmailUser(string recipientEmail, string subject, string body)
         {
             var message = new MimeMessage();
