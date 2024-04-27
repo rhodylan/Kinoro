@@ -1,0 +1,108 @@
+import React, { useEffect, useState } from "react";
+
+import { Container, Table } from "react-bootstrap";
+
+const ViewPlantMember = ({ user }) => {
+  const [memberList, setMemberList] = useState([]);
+  const [plantInfo, setPlantInfo] = useState([]);
+  var userData = JSON.parse(user);
+  var userId = userData?.userId;
+  var userRole = userData?.role;
+
+  useEffect(() => {
+    const fetchPlantData = async () => {
+      try {
+        const response = await fetch(
+          `https://localhost:7027/api/PlantingMember/${userId}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        const data = await response.json();
+
+        if (response.ok) {
+          setPlantInfo(data);
+        } else {
+          alert(data.message);
+        }
+      } catch (err) {
+        console.log("Error:", err);
+        alert("An error occured, please try again");
+      }
+    };
+
+    fetchPlantData();
+  }, [userId]);
+
+  useEffect(() => {
+    const fetchPlantingMemberInPlantingTeam = async () => {
+      try {
+        const response = await fetch(
+          `https://localhost:7027/api/PlantingMember/team/${plantInfo.teamId}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        const data = await response.json();
+        console.log(data);
+
+        if (response.ok) {
+          setMemberList(data);
+        } else {
+          alert(data.message);
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Failed to fetch planting member in planting team");
+      }
+    };
+
+    if (plantInfo) {
+      fetchPlantingMemberInPlantingTeam();
+    }
+  }, [plantInfo]);
+
+  return (
+    <Container className="mt-5">
+      <h2>Planting Member</h2>
+      <p>
+        This page previews your team member. You may reach them out to know each
+        other.
+      </p>
+
+      {memberList.length > 0 ? (
+        <Table striped bordered hover>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Contact number</th>
+            </tr>
+          </thead>
+          <tbody>
+            {memberList.map((member, index) => (
+              <tr key={member.memberId}>
+                <td>{index + 1}</td>
+                <td>{member.user.fullname}</td>
+                <td>{member.user.email}</td>
+                <td>{member.user.contactNum}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      ) : (
+        <p>No member found</p>
+      )}
+    </Container>
+  );
+};
+
+export default ViewPlantMember;

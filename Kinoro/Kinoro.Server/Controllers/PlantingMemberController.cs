@@ -35,6 +35,12 @@ namespace Kinoro.Server.Controllers
             return plantingMemberService.GetPlantingMembers().FindAll(pm => pm.OrgId == orgId && pm.TeamId == string.Empty && pm.Status == "pending");
         }
 
+        [HttpGet("team/{teamId}")]
+        public ActionResult<List<PlantingMember>> GetPlantingMembersByTeamId(string teamId)
+        {
+            return plantingMemberService.GetPlantingMembers().FindAll(pm => pm.TeamId == teamId && pm.Status == "approved");
+        }
+
         [HttpGet("{id}")]
         public ActionResult<PlantingMember> Get(string id)
         {

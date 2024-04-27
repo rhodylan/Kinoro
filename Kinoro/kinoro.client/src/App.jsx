@@ -17,6 +17,7 @@ import ConfigureTeam from './Components/organization/ConfigureTeam';
 import Sidebar from './Components/sidebar/Sidebar';
 import ManagePackage from './Components/organization/ManagePackage';
 import Profile from './Components/profile/Profile';
+import ViewPlantMember from './Components/plantmember/ViewPlantMember';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -117,7 +118,21 @@ const App = () => {
             />
             <Route
               path="/profile"
-              element={<Profile user={localStorage.getItem("user")} />}
+              element={
+                <Profile
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path="/plant/view-member"
+              element={
+                <ViewPlantMember
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
             />
           </Routes>
         </div>
