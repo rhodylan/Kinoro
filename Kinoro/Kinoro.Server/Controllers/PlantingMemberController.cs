@@ -12,13 +12,15 @@ namespace Kinoro.Server.Controllers
         private readonly IPlantingTeamService plantingTeamService;
         private readonly IOrganizationService organizationService;
         private readonly IAuthService authService;
+        private readonly IEmailService emailService;
         
-        public PlantingMemberController(IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService, IOrganizationService organizationService, IAuthService authService)
+        public PlantingMemberController(IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService, IOrganizationService organizationService, IAuthService authService, IEmailService emailService)
         {
             this.plantingMemberService = plantingMemberService;
             this.plantingTeamService = plantingTeamService;
             this.organizationService = organizationService;
             this.authService = authService;
+            this.emailService = emailService;
         }
 
         [HttpGet]
@@ -32,7 +34,7 @@ namespace Kinoro.Server.Controllers
         string orgId)
         {
             //return only planting members that are not yet assigned to a team but request to join the organization
-            return plantingMemberService.GetPlantingMembers().FindAll(pm => pm.OrgId == orgId && pm.TeamId == string.Empty && pm.Status == "pending");
+            return plantingMemberService.GetPlantingMembers().FindAll(pm => pm.OrgId == orgId && pm.TeamId == string.Empty || pm.Status == "pending");
         }
 
         [HttpGet("team/{teamId}")]
@@ -106,7 +108,7 @@ namespace Kinoro.Server.Controllers
             }
 
             //send email to user
-            plantingMemberService.EmailUser(existingPlantingMember.User.Email, subject, body);
+            emailService.EmailUser(existingPlantingMember.User.Email, subject, body);
 
             //change user role to planting
             user.Role = "planting";
@@ -142,6 +144,46 @@ namespace Kinoro.Server.Controllers
             return NoContent();
         }
 
+        [HttpPatch("leader/{memberId}")]
+        public ActionResult PatchLeader(string memberId, [FromBody] PlantingMember plantingMember)
+        {
+            var existingPlantingMember = plantingMemberService.GetPlantingMember(memberId);
+
+            if (existingPlantingMember == null)
+            {
+                return NotFound($"PlantingMember with Id = {memberId} not found");
+            }
+
+            plantingMemberService.UpdateLeaderOrMember(memberId, plantingMember);
+
+            //update planting member isLeader in planting team
+            plantingTeamService.UpdateIsLeaderPlantingMemberInPlantingTeam(existingPlantingMember.TeamId, memberId, plantingMember.isLeader);
+
+            return NoContent();
+        }
+
+        [HttpPatch("remove/{memberId}")]
+        public ActionResult RemovePlantingMemberFromPlantingTeam(string memberId){
+            var plantingMember = plantingMemberService.GetPlantingMember(memberId);
+
+            if (plantingMember == null)
+            {
+                return NotFound($"PlantingMember with Id = {memberId} not found");
+            }
+
+            //remove planting member from planting team
+            var plantingTeam = plantingTeamService.GetPlantingTeam(plantingMember.TeamId);
+            plantingTeam.PlantingMember.RemoveAll(pm => pm.MemberId == memberId);
+
+            plantingTeamService.UpdatePlantingTeam(plantingMember.TeamId, plantingTeam);
+
+            //remove teamId in planting member
+            plantingMember.TeamId = string.Empty;
+            plantingMemberService.UpdatePlantingMember(memberId, plantingMember);
+
+            return NoContent();
+        }
+
         [HttpDelete]
         public ActionResult Delete([FromQuery] string memberId)
         {
@@ -156,7 +198,12 @@ namespace Kinoro.Server.Controllers
             }
 
             //send email to user
-            plantingMemberService.EmailUser(plantingMember.User.Email, subject, body);
+            emailService.EmailUser(plantingMember.User.Email, subject, body);
+
+            // update user role to user
+            var user = authService.Get(plantingMember.User.UserId);
+            user.Role = "user";
+            authService.Update(user.UserId, user);
 
             plantingMemberService.RemovePlantingMember(memberId);
 

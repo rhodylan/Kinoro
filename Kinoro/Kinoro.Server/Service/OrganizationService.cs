@@ -120,6 +120,42 @@ namespace Kinoro.Server.Service
                 _organizations.UpdateOne(filter, update);
             }
 
+            // update user fullname in organization
+            if (existingOrganization!.User.Fullname != organizationIn.User.Fullname)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("user.fullname", organizationIn.User.Fullname);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            // update user username in organization
+            if (existingOrganization.User.Username != organizationIn.User.Username)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("user.username", organizationIn.User.Username);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            // update user email in organization
+            if (existingOrganization.User.Email != organizationIn.User.Email)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("user.email", organizationIn.User.Email);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
+            // update user contact num in organization
+            if (existingOrganization.User.ContactNum != organizationIn.User.ContactNum)
+            {
+                var filter = Builders<Organization>.Filter.Eq("_id", id);
+                var update = Builders<Organization>.Update.Set("user.contactNum", organizationIn.User.ContactNum);
+
+                _organizations.UpdateOne(filter, update);
+            }
+
             return organizationIn;
 
             // _organizations.ReplaceOne(organization => organization.OrgId == id, organizationIn);

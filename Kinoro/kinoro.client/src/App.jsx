@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ChakraProvider } from '@chakra-ui/react';
 import './App.css';
 import { Routes, Route} from 'react-router-dom';
 import Landing from './Components/Landing';
@@ -18,6 +19,7 @@ import Sidebar from './Components/sidebar/Sidebar';
 import ManagePackage from './Components/organization/ManagePackage';
 import Profile from './Components/profile/Profile';
 import ViewPlantMember from './Components/plantmember/ViewPlantMember';
+import AssignedVolunteer from './Components/organization/AssignedVolunteer';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -43,23 +45,27 @@ const App = () => {
         ) : null}
         <div className="content">
           <Routes>
-            <Route path="/" element={<Landing />} />
+            {/*if authentication is true, skip landing page and go dashboard*/}
+            <Route
+              path="/"
+              element={
+                isAuthenticated ? (
+                  <Dashboard
+                    isAuthenticated={isAuthenticated}
+                    setIsAuthenticated={setIsAuthenticated}
+                    user={localStorage.getItem("user")}
+                  />
+                ) : (
+                  <Landing />
+                )
+              }
+            />
             <Route
               path="/login"
               element={<Login setIsAuthenticated={setIsAuthenticated} />}
             />
             <Route path="/recovery" element={<Recovery />} />
             <Route path="/register" element={<Register />} />
-            <Route
-              path="/dashboard"
-              element={
-                <Dashboard
-                  isAuthenticated={isAuthenticated}
-                  setIsAuthenticated={setIsAuthenticated}
-                  user={localStorage.getItem("user")}
-                />
-              }
-            />
             <Route
               path="/register-organization"
               element={
@@ -78,6 +84,7 @@ const App = () => {
                 />
               }
             />
+            <Route path="/dashboard" element={<Dashboard isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} user={localStorage.getItem("user")} />} />
             <Route path="/dashboard/organization" element={<OrgDashboard />} />
             <Route path="/dashboard/plant" element={<PlantDashboard />} />
             <Route
@@ -93,6 +100,15 @@ const App = () => {
               path="/organization/unassigned-volunteer"
               element={
                 <UnassignedVolunteer
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path='/organization/assigned-volunteer'
+              element={
+                <AssignedVolunteer
                   isAuthenticated={isAuthenticated}
                   user={localStorage.getItem("user")}
                 />

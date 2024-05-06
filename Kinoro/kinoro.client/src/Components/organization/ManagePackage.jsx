@@ -223,7 +223,7 @@ const ManagePackage = ({ isAuthenticated, user }) => {
         <Table striped bordered hover>
           <thead>
             <tr>
-              <th>#</th>
+              <th>No.</th>
               <th>Package Name</th>
               <th>Package Description</th>
               <th>Package Price</th>

@@ -27,8 +27,8 @@ const OrgRegisterContent = ({userId}) => {
         })
           .then((response) => {
             if (response.ok) {
-              alert("Organization registration successful");
-              usenavigate('/dashboard/organization');
+              alert("Organization registration successful. Please relogin to access feature!");
+              usenavigate('/login');
             } else {
               response.json().then((data) => {
                 alert(data.message);

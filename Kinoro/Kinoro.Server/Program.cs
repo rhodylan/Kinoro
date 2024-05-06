@@ -36,6 +36,8 @@ builder.Services.Configure<PackageCollectionSettings>(builder.Configuration.GetS
 builder.Services.AddSingleton<IPackageCollectionSettings>(sp => sp.GetRequiredService<IOptions<PackageCollectionSettings>>().Value);
 builder.Services.AddScoped<IPackageService, PackageService>();
 
+builder.Services.AddScoped<IEmailService, EmailService>();
+
 //add cors
 builder.Services.AddCors(options =>
 {

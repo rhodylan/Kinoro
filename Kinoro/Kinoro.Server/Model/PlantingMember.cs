@@ -27,7 +27,7 @@ namespace Kinoro.Server.Model
         [BsonElement("status")] //status as a leader of the team (i think result pending, approved, rejected, etc.)
         public string Status { get; set; } = String.Empty;
 
-        [BsonElement("verifyResult")] //not sure what this is for (check if code correct or not?)
-        public string VerifyResult { get; set; } = String.Empty;
+        [BsonElement("isLeader")] //not sure what this is for (check if code correct or not?)
+        public bool isLeader { get; set; } = false;
     }
 }

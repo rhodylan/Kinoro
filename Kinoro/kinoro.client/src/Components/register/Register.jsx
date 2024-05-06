@@ -1,6 +1,8 @@
 import React, {useState} from 'react'
 import { useNavigate } from 'react-router-dom'
 import Plant from '../../assets/plant.jpg'
+
+import { Container, Row, Col, Form, Button, InputGroup, Card} from 'react-bootstrap'
 import { FaEyeSlash, FaEye } from 'react-icons/fa'
 
 const Register = () => {
@@ -45,156 +47,138 @@ const Register = () => {
   }
 
   return (
-    <div className="register-container">
-      <section className="container d-flex justify-content-center align-items-center vh-100 mb-2">
-        <div className="box bg-white rounded shadow-sm w-100">
-          <div className="row">
-            <div className="col-md-6">
-              <img
-                src={Plant}
-                alt="People plant tree"
-                className="img-fluid rounded"
-              />
-            </div>
-            <div className="col-md-6 py-3 px-5">
+    <Container className="register-container my-2">
+      <Row className="justify-content-center align-items-center vh-100 mb-2">
+        {/* <Col md={6}>
+          <img
+            src={Plant}
+            alt="People plant tree"
+            className="img-fluid rounded"
+          />
+        </Col> */}
+        <Col md={8} py={3} px={5} xs={12}>
+          <Card className='rounded shadow-sm'>
+            <Card.Body>
               <header className="display-5 fw-bold text-center">
-                <h2>Sign Up</h2>
-              </header>
-              <p className="text-center mb-4">
-                Already have an account? <a href="/login">Sign in</a>
-              </p>
-              <form onSubmit={register}>
-                <div className="row">
-                  <div className="col-md-6">
-                    <div className="mb-3">
-                      <label htmlFor="fullname" className="form-label">
-                        Full Name
-                      </label>
-                      <input
-                        type="text"
-                        value={fullname}
-                        onChange={(e) => setFullname(e.target.value)}
-                        className="form-control"
-                        name="fullname"
-                        id="fullname"
-                        placeholder="John Doe"
-                        required
-                      />
-                      <div className="form-text">
-                        Full name as per identification.
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-md-6">
-                    <div className="mb-3">
-                      <label htmlFor="fullname" className="form-label">
-                        Username
-                      </label>
-                      <input
-                        type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        className="form-control"
-                        name="username"
-                        id="username"
-                        placeholder="johndoe23"
-                        required
-                      />
-                      <div className="form-text">Username must be unique.</div>
-                    </div>
-                  </div>
-                  <div className="mb-3">
-                    <label htmlFor="email" className="form-label">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="form-control"
-                      name="email"
-                      id="email"
-                      placeholder="johndoe@example.com"
+            <h2>Sign Up</h2>
+          </header>
+          <p className="text-center mb-4">
+            Already have an account? <a href="/login">Sign in</a>
+          </p>
+          <Form onSubmit={register}>
+            <Row>
+              <Col md={6} className="mb-3">
+                <Form.Group controlId="fullname">
+                  <Form.Label>Full Name</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={fullname}
+                    onChange={(e) => setFullname(e.target.value)}
+                    placeholder="John Doe"
+                    required
+                  />
+                  <Form.Text>Full name as per identification.</Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md={6}>
+                <Form.Group controlId="username" className="mb-3">
+                  <Form.Label>Username</Form.Label>
+                  <Form.Control
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="johndoe23"
+                    required
+                  />
+                  <Form.Text>Username must be unique.</Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md={12}>
+                <Form.Group controlId="email">
+                  <Form.Label>Email Address</Form.Label>
+                  <Form.Control
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="johndoe@example.com"
+                    required
+                  />
+                </Form.Group>
+              </Col>
+              <Col md={12} className="my-3">
+                <Form.Group controlId="password" className="position-relative">
+                  <Form.Label>Password</Form.Label>
+                  <InputGroup>
+                    <Form.Control
+                      type={showpassword ? "text" : "password"}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="*********"
                       required
                     />
-                  </div>
-                  <div className="mb-3 position-relative">
-                    <label htmlFor="password" className="form-label">
-                      Password
-                    </label>
-                    <div className="input-group">
-                      <input
-                        type={showpassword ? "text" : "password"}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="form-control"
-                        name="password"
-                        id="password"
-                        placeholder="*********"
-                        required
-                      />
-                      <span
-                        className="input-group-text bg-transparent border-0 position-absolute top-0 end-0 mt-2 me-2"
-                        style={{ cursor: "pointer" }}
-                        onClick={handleTogglePassword}
-                      >
-                        {showpassword ? <FaEyeSlash /> : <FaEye />}
+                    <Button
+                      variant="outline-light"
+                      onClick={handleTogglePassword}
+                      aria-label={
+                        showpassword ? "Hide password" : "Show password"
+                      }
+                      className="bg-dark border-0"
+                      style={{ color: "white" }}
+                    >
+                      {showpassword ? <FaEyeSlash /> : <FaEye />}
+                    </Button>
+                  </InputGroup>
+                  <Form.Text>
+                    Your password must be at least 8 characters long.
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md={12} className="mb-3">
+                <Form.Group controlId="contactnum">
+                  <Form.Label>Contact number</Form.Label>
+                  <Form.Control
+                    type="number"
+                    value={contactnum}
+                    onChange={(e) => setContactnum(e.target.value)}
+                    placeholder="012122234"
+                    required
+                  />
+                </Form.Group>
+              </Col>
+              <Col md={12} className="mb-2">
+                <Form.Group controlId="agreeTerms">
+                  <Form.Check
+                    type="checkbox"
+                    label={
+                      <span>
+                        I agree to the{" "}
+                        <a href="/terms" target="_blank">
+                          terms and conditions
+                        </a>
+                        .
                       </span>
-                    </div>
-                    <div className="form-text">
-                      Your password must be at least 8 characters long.
-                    </div>
-                  </div>
-                  <div className="mb-3">
-                    <label htmlFor="contactnum" className="form-label">
-                      Contact number
-                    </label>
-                    <input
-                      type="number"
-                      value={contactnum}
-                      onChange={(e) => setContactnum(e.target.value)}
-                      className="form-control"
-                      name="contactnum"
-                      id="contactnum"
-                      placeholder="012122234"
-                      required
-                    />
-                  </div>
-                  <div className="mb-3">
-                    <input
-                      type="checkbox"
-                      className="form-check-input"
-                      id="agreeTerms"
-                      required
-                    />
-                    <label
-                      className="form-check-label px-2"
-                      htmlFor="agreeTerms"
-                    >
-                      I agree to the{" "}
-                      <a href="/terms" target="_blank">
-                        terms and conditions
-                      </a>
-                      .
-                    </label>
-                  </div>
-                </div>
-                <div className="col-12">
-                  <div className="d-grid">
-                    <button
-                      className="btn btn-lg btn-dark rounded fs-6"
-                      type="submit"
-                    >
-                      Register
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+                    }
+                    required
+                  />
+                </Form.Group>
+              </Col>
+              <Col md={12}>
+                <Button
+                  variant="dark"
+                  type="submit"
+                  className="btn-lg rounded fs-6 w-100"
+                >
+                  Register
+                </Button>
+              </Col>
+            </Row>
+          </Form>
+            </Card.Body>
+          </Card>
+          
+        </Col>
+      </Row>
+    </Container>
   );
 }
 
