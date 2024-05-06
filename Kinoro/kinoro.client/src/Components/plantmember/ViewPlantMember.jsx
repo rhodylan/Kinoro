@@ -5,12 +5,14 @@ import { Container, Table } from "react-bootstrap";
 const ViewPlantMember = ({ user }) => {
   const [memberList, setMemberList] = useState([]);
   const [plantInfo, setPlantInfo] = useState([]);
+  const [loading, setLoading] = useState(true);
   var userData = JSON.parse(user);
   var userId = userData?.userId;
   var userRole = userData?.role;
 
   useEffect(() => {
     const fetchPlantData = async () => {
+      setLoading(true)
       try {
         const response = await fetch(
           `https://localhost:7027/api/PlantingMember/${userId}`,
@@ -33,6 +35,8 @@ const ViewPlantMember = ({ user }) => {
         console.log("Error:", err);
         alert("An error occured, please try again");
       }
+
+      setLoading(false)
     };
 
     fetchPlantData();
@@ -40,6 +44,9 @@ const ViewPlantMember = ({ user }) => {
 
   useEffect(() => {
     //check if teamId is not null, if null, return
+    if (loading)
+      return;
+
     if (!plantInfo.teamId) {
       alert("You are not assigned to any planting team yet.");
       return;
@@ -73,7 +80,7 @@ const ViewPlantMember = ({ user }) => {
     if (plantInfo) {
       fetchPlantingMemberInPlantingTeam();
     }
-  }, [plantInfo]);
+  }, [plantInfo, loading]);
 
   return (
     <Container className="mt-5">

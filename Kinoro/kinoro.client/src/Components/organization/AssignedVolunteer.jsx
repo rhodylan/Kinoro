@@ -137,7 +137,7 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
             <Table striped bordered hover responsive>
               <thead>
                 <tr>
-                  <th>#</th>
+                  <th>No</th>
                   <th>Team name</th>
                   <th>Action</th>
                 </tr>

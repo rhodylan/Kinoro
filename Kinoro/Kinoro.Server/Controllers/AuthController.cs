@@ -9,14 +9,16 @@ namespace Kinoro.Server.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService authService;
+        private readonly IEmailService emailService;
         private readonly IPlantingMemberService plantingMemberService;
         private readonly IPlantingTeamService plantingTeamService;
 
-        public AuthController(IAuthService authService, IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService)
+        public AuthController(IAuthService authService, IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService, IEmailService emailService)
         {
             this.authService = authService;
             this.plantingMemberService = plantingMemberService;
             this.plantingTeamService = plantingTeamService;
+            this.emailService = emailService;
         }
 
         [HttpGet]
@@ -66,12 +68,15 @@ namespace Kinoro.Server.Controllers
         {
             var auth = authService.GetByEmail(auths.Email);
 
+            string subject= "Account Recovery";
+            string body = "Dear user, you have requested to recover your account. Please follow the instructions provided in the email.";
+
             if (auth == null)
             {
                 return NotFound(new { message = "User not found." });
             }
 
-            authService.EmailUser(auth.Email);
+            emailService.EmailUser(auth.Email, subject, body);
 
             return Ok(new { message = "Recovery email sent." });
         }
@@ -90,7 +95,7 @@ namespace Kinoro.Server.Controllers
 
             //logic to generate sequential user ID
             var lastAuth = authService.Get().LastOrDefault();
-            string numericPart = new string(lastAuth!.UserId.Where(char.IsDigit).ToArray());
+            string numericPart = new string(lastAuth?.UserId.Where(char.IsDigit).ToArray());
             var lastId = lastAuth == null ? 0 : int.Parse(numericPart);
             string newId = "USR" + (lastId + 1).ToString("000");
 

@@ -12,13 +12,15 @@ namespace Kinoro.Server.Controllers
         private readonly IPlantingTeamService plantingTeamService;
         private readonly IOrganizationService organizationService;
         private readonly IAuthService authService;
+        private readonly IEmailService emailService;
         
-        public PlantingMemberController(IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService, IOrganizationService organizationService, IAuthService authService)
+        public PlantingMemberController(IPlantingMemberService plantingMemberService, IPlantingTeamService plantingTeamService, IOrganizationService organizationService, IAuthService authService, IEmailService emailService)
         {
             this.plantingMemberService = plantingMemberService;
             this.plantingTeamService = plantingTeamService;
             this.organizationService = organizationService;
             this.authService = authService;
+            this.emailService = emailService;
         }
 
         [HttpGet]
@@ -106,7 +108,7 @@ namespace Kinoro.Server.Controllers
             }
 
             //send email to user
-            plantingMemberService.EmailUser(existingPlantingMember.User.Email, subject, body);
+            emailService.EmailUser(existingPlantingMember.User.Email, subject, body);
 
             //change user role to planting
             user.Role = "planting";
@@ -196,7 +198,12 @@ namespace Kinoro.Server.Controllers
             }
 
             //send email to user
-            plantingMemberService.EmailUser(plantingMember.User.Email, subject, body);
+            emailService.EmailUser(plantingMember.User.Email, subject, body);
+
+            // update user role to user
+            var user = authService.Get(plantingMember.User.UserId);
+            user.Role = "user";
+            authService.Update(user.UserId, user);
 
             plantingMemberService.RemovePlantingMember(memberId);
 

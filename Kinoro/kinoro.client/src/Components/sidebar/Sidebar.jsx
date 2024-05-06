@@ -4,19 +4,27 @@ import { Nav, Accordion, NavItem, NavLink } from 'react-bootstrap';
 const OrgMenu = () => (
   <Nav
     defaultActiveKey="/dashboard/organization"
-    className="flex-column bg-light rounded text-dark"
+    className="flex-column bg-light rounded"
   >
     <NavItem>
-      <NavLink href="/dashboard/organization">Dashboard</NavLink>
+      <NavLink href="/dashboard/organization" className="text-dark">
+        Dashboard
+      </NavLink>
     </NavItem>
     <NavItem>
-      <NavLink href="/organization/referral">Referral Code</NavLink>
+      <NavLink href="/organization/referral" className="text-dark">
+        Referral Code
+      </NavLink>
     </NavItem>
     <NavItem>
-      <NavLink href="/organization/configure-team">Planting Team</NavLink>
+      <NavLink href="/organization/configure-team" className="text-dark">
+        Planting Team
+      </NavLink>
     </NavItem>
     <NavItem>
-      <NavLink href="/organization/manage-package">Manage Packages</NavLink>
+      <NavLink href="/organization/manage-package" className="text-dark">
+        Manage Packages
+      </NavLink>
     </NavItem>
     <Accordion defaultActiveKey="manage-volunteer">
       <Accordion.Item>
@@ -27,12 +35,18 @@ const OrgMenu = () => (
             className="flex-column pl-3"
           >
             <NavItem>
-              <NavLink href="/organization/unassigned-volunteer">
+              <NavLink
+                href="/organization/unassigned-volunteer"
+                className="text-dark"
+              >
                 Manage Unassigned Volunteer
               </NavLink>
             </NavItem>
             <NavItem>
-              <NavLink href="/organization/assigned-volunteer">
+              <NavLink
+                href="/organization/assigned-volunteer"
+                className="text-dark"
+              >
                 Manage Assigned Volunteer
               </NavLink>
             </NavItem>
@@ -49,13 +63,13 @@ const PlantMenu = () => (
     className="flex-column bg-light rounded text-dark"
   >
     <NavItem>
-      <NavLink href="/dashboard/plant">Dashboard</NavLink>
+      <NavLink href="/dashboard/plant" className='text-dark'>Dashboard</NavLink>
     </NavItem>
     <NavItem>
-      <NavLink href="/plant/view-member">View Planting Member</NavLink>
+      <NavLink href="/plant/view-member" className='text-dark'>View Planting Member</NavLink>
     </NavItem>
     <NavItem>
-      <NavLink href="/plant/order-assigned">Assigned order list</NavLink>
+      <NavLink href="/plant/order-assigned" className='text-dark'>Assigned order list</NavLink>
     </NavItem>
   </Nav>
 );
@@ -71,7 +85,7 @@ const Sidebar = ({ isAuthenticated, setIsAuthenticated, user }) => {
       style={{
         left: 0,
         width: "300px",
-        height: "calc(100vh - 56px)",
+        height: "calc(100vh)",
         overflowY: "auto",
       }}
     >

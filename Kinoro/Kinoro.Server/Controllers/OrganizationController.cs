@@ -101,6 +101,9 @@ namespace Kinoro.Server.Controllers
             // Update only the fields that are allowed to be modified
             existingOrganization.PlantingTeamIds = organization.PlantingTeamIds;
 
+            //update the auth if user changed value
+            authService.Update(existingOrganization.User.UserId, organization.User);
+
             //update the org date
             organization.OrgDateUpdated = DateTime.Now.ToString("dd-MM-yyyy");
 
