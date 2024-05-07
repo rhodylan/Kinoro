@@ -20,6 +20,9 @@ import ManagePackage from './Components/organization/ManagePackage';
 import Profile from './Components/profile/Profile';
 import ViewPlantMember from './Components/plantmember/ViewPlantMember';
 import AssignedVolunteer from './Components/organization/AssignedVolunteer';
+import AdminDashboard from './Components/dashboard/AdminDashboard';
+import ManageOrg from './Components/admin/ManageOrg';
+import PlaceOrder from './Components/order/PlaceOrder';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -36,7 +39,8 @@ const App = () => {
         {/* Return sidebar only if user is authenticated and userRole is organization or planting member */}
         {isAuthenticated &&
         (JSON.parse(localStorage.getItem("user")).role === "organization" ||
-          JSON.parse(localStorage.getItem("user")).role === "planting") ? (
+          JSON.parse(localStorage.getItem("user")).role === "planting" ||
+          JSON.parse(localStorage.getItem("user")).role === "admin") ? (
           <Sidebar
             isAuthenticated={isAuthenticated}
             setIsAuthenticated={setIsAuthenticated}
@@ -84,9 +88,19 @@ const App = () => {
                 />
               }
             />
-            <Route path="/dashboard" element={<Dashboard isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} user={localStorage.getItem("user")} />} />
+            <Route
+              path="/dashboard"
+              element={
+                <Dashboard
+                  isAuthenticated={isAuthenticated}
+                  setIsAuthenticated={setIsAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
             <Route path="/dashboard/organization" element={<OrgDashboard />} />
             <Route path="/dashboard/plant" element={<PlantDashboard />} />
+            <Route path="/dashboard/admin" element={<AdminDashboard />} />
             <Route
               path="/organization/referral"
               element={
@@ -106,7 +120,7 @@ const App = () => {
               }
             />
             <Route
-              path='/organization/assigned-volunteer'
+              path="/organization/assigned-volunteer"
               element={
                 <AssignedVolunteer
                   isAuthenticated={isAuthenticated}
@@ -150,6 +164,8 @@ const App = () => {
                 />
               }
             />
+            <Route path="/admin/manage-organization" element={<ManageOrg />} />
+            <Route path="/order" element={<PlaceOrder />} />
           </Routes>
         </div>
       </div>

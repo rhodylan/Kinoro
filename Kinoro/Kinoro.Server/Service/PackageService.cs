@@ -19,7 +19,14 @@ namespace Kinoro.Server.Service
             _packages.InsertOne(package);
 
             return package;
-        } 
+        }
+
+        public List<Package> GetAllPackages()
+        {
+            var listPackages = _packages.Find(package => true).ToList();
+
+            return listPackages;
+        }
         
         public List<Package> GetAllPackageByOrgID(string orgId)
         {
@@ -38,6 +45,10 @@ namespace Kinoro.Server.Service
         public void DeletePackageByPackId(string packId)
         {
             _packages.DeleteOne(package => package.PackId == packId);
+        }
+
+        public void DeletePackageByOrgId(string orgId){
+            _packages.DeleteMany(package => package.OrgId == orgId);
         }
 
         public void UpdatePackageByPackId(string packId, Package packageIn)

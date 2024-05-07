@@ -12,7 +12,7 @@ const ViewPlantMember = ({ user }) => {
 
   useEffect(() => {
     const fetchPlantData = async () => {
-      setLoading(true)
+      setLoading(true);
       try {
         const response = await fetch(
           `https://localhost:7027/api/PlantingMember/${userId}`,
@@ -35,11 +35,12 @@ const ViewPlantMember = ({ user }) => {
         console.log("Error:", err);
         alert("An error occured, please try again");
       }
-
-      setLoading(false)
+      setLoading(false);
     };
 
-    fetchPlantData();
+    if (loading) {
+      fetchPlantData();
+    }
   }, [userId]);
 
   useEffect(() => {

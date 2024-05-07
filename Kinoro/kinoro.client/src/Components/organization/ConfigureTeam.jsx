@@ -135,7 +135,7 @@ const ConfigureTeamContent = ({listPlantingTeam, orgInfo}) => {
         <Table striped bordered hover>
           <thead>
             <tr>
-              <th>#</th>
+              <th>No</th>
               <th>Team Name</th>
               <th>Team Description</th>
               <th>Actions</th>

@@ -56,7 +56,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if the role value is different
-            if (authIn.Role != null && existingAuth!.Role != authIn.Role)
+            if (!string.IsNullOrEmpty(authIn.Role) && (existingAuth!.Role != authIn.Role))
             {
                 var filter = Builders<Auth>.Filter.Eq("_id", id);
                 var update = Builders<Auth>.Update.Set("role", authIn.Role);
@@ -65,7 +65,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if the fullname value is different
-            if (authIn.Fullname != null && existingAuth!.Fullname != authIn.Fullname)
+            if (!string.IsNullOrEmpty(authIn.Fullname) && (existingAuth!.Fullname != authIn.Fullname))
             {
                 var filter = Builders<Auth>.Filter.Eq("_id", id);
                 var update = Builders<Auth>.Update.Set("fullname", authIn.Fullname);
@@ -74,7 +74,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if the email value is different
-            if (authIn.Email != null && existingAuth!.Email != authIn.Email)
+            if (!string.IsNullOrEmpty(authIn.Email) && (existingAuth!.Email != authIn.Email))
             {
                 var filter = Builders<Auth>.Filter.Eq("_id", id);
                 var update = Builders<Auth>.Update.Set("email", authIn.Email);
@@ -83,7 +83,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if the contactNum value is different
-            if (authIn.ContactNum != null && existingAuth!.ContactNum != authIn.ContactNum)
+            if (!string.IsNullOrEmpty(authIn.ContactNum) && (existingAuth!.ContactNum != authIn.ContactNum))
             {
                 var filter = Builders<Auth>.Filter.Eq("_id", id);
                 var update = Builders<Auth>.Update.Set("contactNum", authIn.ContactNum);
@@ -92,7 +92,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if username value is different
-            if (authIn.Username != null && existingAuth!.Username != authIn.Username)
+            if (!string.IsNullOrEmpty(authIn.Username) && (existingAuth!.Username != authIn.Username))
             {
                 var filter = Builders<Auth>.Filter.Eq("_id", id);
                 var update = Builders<Auth>.Update.Set("username", authIn.Username);

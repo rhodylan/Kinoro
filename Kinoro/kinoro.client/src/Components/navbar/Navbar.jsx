@@ -1,13 +1,14 @@
 import {useEffect, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 
-import {Navbar as BootstrapNavbar, Nav, NavDropdown, Button} from 'react-bootstrap';
+import {Navbar as BootstrapNavbar, Nav, NavDropdown, Button, Image} from 'react-bootstrap';
+import Kinoro from '../../assets/KINORO.png';
 
 const GeneralMenu = () => (
   <Nav className="me-auto">
     <Nav.Link href="/">Home</Nav.Link>
     <Nav.Link href="#wkinoro">What is kinoro?</Nav.Link>
-    <Nav.Link href="#possibility">Let's plant tree</Nav.Link>
+    <Nav.Link href="/order">Let's plant tree</Nav.Link>
     <Nav.Link href="#features">Case Studies</Nav.Link>
     <Nav.Link href="#blog">Library</Nav.Link>
   </Nav>
@@ -25,13 +26,6 @@ const LogReg = () => (
   <Nav>
     <Nav.Link href="/login">Sign in</Nav.Link>
     <Button variant="primary" href="/register">Sign up</Button>
-  </Nav>
-);
-
-const AdminMenu = () => (
-  <Nav>
-    <Nav.Link href="#profile">User Management</Nav.Link>
-    <Nav.Link href="#settings">Organization Management</Nav.Link>
   </Nav>
 );
 
@@ -58,7 +52,7 @@ const Navbar = ({ isAuthenticated, setIsAuthenticated, user }) => {
   return (
     <BootstrapNavbar bg="dark" variant="dark" expand="lg">
       <BootstrapNavbar.Brand href="/" className="mx-4">
-        Kinoro
+        <Image src={Kinoro} alt='Kinoro' className='logo-image' style={{ width: '150px' }} />
       </BootstrapNavbar.Brand>
       <BootstrapNavbar.Toggle
         aria-controls="basic-navbar-nav"

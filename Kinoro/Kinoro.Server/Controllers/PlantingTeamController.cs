@@ -45,7 +45,7 @@ namespace Kinoro.Server.Controllers
             Contract.Requires(orgId != null);
 
             //logic to generate sequential team ID
-            var lastPlantingTeam = plantingTeamService.GetPlantingTeams(orgId!).LastOrDefault();
+            var lastPlantingTeam = plantingTeamService.GetAllPlantingTeams().LastOrDefault();
             string numericPart = new string(lastPlantingTeam?.TeamId.Where(char.IsDigit).ToArray());
             var lastId = lastPlantingTeam == null ? 0 : int.Parse(numericPart);
             string newId = "PT" + (lastId + 1).ToString("000");

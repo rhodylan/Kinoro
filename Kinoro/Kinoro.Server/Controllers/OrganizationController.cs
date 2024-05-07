@@ -9,12 +9,18 @@ namespace Kinoro.Server.Controllers
     public class OrganizationController : ControllerBase
     {
         private readonly IOrganizationService organizationService;
+        private readonly IPlantingTeamService plantingTeamService;
+        private readonly IPlantingMemberService plantingMemberService;
+        private readonly IPackageService packageService;
         private readonly IAuthService authService;
 
-        public OrganizationController(IOrganizationService organizationService, IAuthService authService)
+        public OrganizationController(IOrganizationService organizationService, IAuthService authService, IPlantingTeamService plantingTeamService, IPlantingMemberService plantingMemberService, IPackageService packageService)
         {
             this.organizationService = organizationService;
             this.authService = authService;
+            this.plantingTeamService = plantingTeamService;
+            this.plantingMemberService = plantingMemberService;
+            this.packageService = packageService;
         }
 
         [HttpGet]
@@ -101,8 +107,11 @@ namespace Kinoro.Server.Controllers
             // Update only the fields that are allowed to be modified
             existingOrganization.PlantingTeamIds = organization.PlantingTeamIds;
 
-            //update the auth if user changed value
-            authService.Update(existingOrganization.User.UserId, organization.User);
+            if (organization.User != null)
+            {
+                //update the auth if user changed value
+                authService.Update(existingOrganization.User.UserId, organization.User);
+            }
 
             //update the org date
             organization.OrgDateUpdated = DateTime.Now.ToString("dd-MM-yyyy");
@@ -121,7 +130,32 @@ namespace Kinoro.Server.Controllers
             {
                 return NotFound($"Organization with Id = {id} not found");
             }
+            
+            //change user role in auth to user
+            var user = authService.Get(organization.User.UserId);
+            user.Role = "user";
+            authService.Update(organization.User.UserId, user);
 
+            //delete package associated with the organization
+            packageService.DeletePackageByOrgId(id);
+            
+            //delete planting member associated with the organization.
+            foreach (var teamId in organization.PlantingTeamIds)
+            {
+                var plantingTeam = plantingTeamService.GetPlantingTeam(teamId);
+                foreach (var member in plantingTeam.PlantingMember)
+                {
+                    plantingMemberService.RemovePlantingMember(member.MemberId);
+                }
+            }
+
+            //delete planting team associated with the organization
+            foreach (var teamId in organization.PlantingTeamIds)
+            {
+                plantingTeamService.RemovePlantingTeam(teamId);
+            }
+
+            //delete organization
             organizationService.RemoveOrganization(id);
 
             return NoContent();

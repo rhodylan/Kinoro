@@ -27,6 +27,14 @@ namespace Kinoro.Server.Service
 
             return getPlantingTeam;
         }
+        
+        //get all planting teams
+        public List<PlantingTeam> GetAllPlantingTeams()
+        {
+            var listPlantingTeams = _plantingTeams.Find(plantingTeam => true).ToList();
+
+            return listPlantingTeams;
+        }
 
         public List<PlantingTeam> GetPlantingTeams(string orgId)
         {
