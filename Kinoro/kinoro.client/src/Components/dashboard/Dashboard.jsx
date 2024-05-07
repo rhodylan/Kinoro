@@ -89,6 +89,7 @@ const Dashboard = ({isAuthenticated, setIsAuthenticated, user}) => {
     <div>
       {isAuthenticated && userRole === 'organization' ? <Navigate to="/dashboard/organization" /> : null}
       {isAuthenticated && userRole === 'planting' ? <Navigate to="/dashboard/plant" /> : null}
+      {isAuthenticated && userRole === 'admin' ? <Navigate to="/dashboard/admin" /> : null}
       {isAuthenticated && userRole === 'user' ? <DashboardContent userInfo={userInfo} /> : null}
     </div>
   );

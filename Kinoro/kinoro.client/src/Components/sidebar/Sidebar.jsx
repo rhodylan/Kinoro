@@ -74,6 +74,21 @@ const PlantMenu = () => (
   </Nav>
 );
 
+const AdminMenu = () => (
+  <Nav
+    defaultActiveKey="/dashboard/admin"
+    className="flex-column bg-light rounded text-dark"
+  >
+    {/* <NavItem>
+      <Nav.Link href="#profile">User Management</Nav.Link>
+    </NavItem> */}
+    <NavItem>
+      <Nav.Link href="/admin/manage-organization" className='text-dark'>Organization Management</Nav.Link>
+    </NavItem>
+    
+  </Nav>
+);
+
 const Sidebar = ({ isAuthenticated, setIsAuthenticated, user }) => {
   var userData = JSON.parse(user);
   var userId = userData?.userId;
@@ -91,6 +106,7 @@ const Sidebar = ({ isAuthenticated, setIsAuthenticated, user }) => {
     >
       {userRole === 'planting' ? <PlantMenu /> : null}
       {userRole === 'organization' ? <OrgMenu /> : null}
+      {userRole === 'admin' ? <AdminMenu /> : null}
     </div>
   );
 };

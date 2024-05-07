@@ -76,7 +76,7 @@ namespace Kinoro.Server.Service
             }
 
             //Check if the orgName value is different
-            if ((existingOrganization!.OrgName != organizationIn.OrgName) && organizationIn.OrgName != null)
+            if ((existingOrganization!.OrgName != organizationIn.OrgName) && !string.IsNullOrEmpty(organizationIn.OrgName))
             {
                 var filter = Builders<Organization>.Filter.Eq("_id", id);
                 var update = Builders<Organization>.Update.Set("orgName", organizationIn.OrgName);
@@ -94,7 +94,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if the orgContact value is different
-            if ((existingOrganization!.OrgContact != organizationIn.OrgContact) && organizationIn.OrgContact != null)
+            if ((existingOrganization!.OrgContact != organizationIn.OrgContact) && !string.IsNullOrEmpty(organizationIn.OrgContact))
             {
                 var filter = Builders<Organization>.Filter.Eq("_id", id);
                 var update = Builders<Organization>.Update.Set("orgContact", organizationIn.OrgContact);
@@ -103,7 +103,7 @@ namespace Kinoro.Server.Service
             }
 
             // Check if the orgEmail value is different
-            if ((existingOrganization!.OrgEmail != organizationIn.OrgEmail) && organizationIn.OrgEmail != null)
+            if ((existingOrganization!.OrgEmail != organizationIn.OrgEmail) && !string.IsNullOrEmpty(organizationIn.OrgEmail))
             {
                 var filter = Builders<Organization>.Filter.Eq("_id", id);
                 var update = Builders<Organization>.Update.Set("orgEmail", organizationIn.OrgEmail);
@@ -120,40 +120,42 @@ namespace Kinoro.Server.Service
                 _organizations.UpdateOne(filter, update);
             }
 
-            // update user fullname in organization
-            if (existingOrganization!.User.Fullname != organizationIn.User.Fullname)
-            {
-                var filter = Builders<Organization>.Filter.Eq("_id", id);
-                var update = Builders<Organization>.Update.Set("user.fullname", organizationIn.User.Fullname);
+            if (organizationIn.User != null){
+                // update user fullname in organization
+                if ((existingOrganization!.User.Fullname != organizationIn.User.Fullname) && !string.IsNullOrEmpty(organizationIn.User.Fullname))
+                {
+                    var filter = Builders<Organization>.Filter.Eq("_id", id);
+                    var update = Builders<Organization>.Update.Set("user.fullname", organizationIn.User.Fullname);
 
-                _organizations.UpdateOne(filter, update);
-            }
+                    _organizations.UpdateOne(filter, update);
+                }
 
-            // update user username in organization
-            if (existingOrganization.User.Username != organizationIn.User.Username)
-            {
-                var filter = Builders<Organization>.Filter.Eq("_id", id);
-                var update = Builders<Organization>.Update.Set("user.username", organizationIn.User.Username);
+                // update user username in organization
+                if ((existingOrganization.User.Username != organizationIn.User.Username) && !string.IsNullOrEmpty(organizationIn.User.Username))
+                {
+                    var filter = Builders<Organization>.Filter.Eq("_id", id);
+                    var update = Builders<Organization>.Update.Set("user.username", organizationIn.User.Username);
 
-                _organizations.UpdateOne(filter, update);
-            }
+                    _organizations.UpdateOne(filter, update);
+                }
 
-            // update user email in organization
-            if (existingOrganization.User.Email != organizationIn.User.Email)
-            {
-                var filter = Builders<Organization>.Filter.Eq("_id", id);
-                var update = Builders<Organization>.Update.Set("user.email", organizationIn.User.Email);
+                // update user email in organization
+                if ((existingOrganization.User.Email != organizationIn.User.Email) && !string.IsNullOrEmpty(organizationIn.User.Email))
+                {
+                    var filter = Builders<Organization>.Filter.Eq("_id", id);
+                    var update = Builders<Organization>.Update.Set("user.email", organizationIn.User.Email);
 
-                _organizations.UpdateOne(filter, update);
-            }
+                    _organizations.UpdateOne(filter, update);
+                }
 
-            // update user contact num in organization
-            if (existingOrganization.User.ContactNum != organizationIn.User.ContactNum)
-            {
-                var filter = Builders<Organization>.Filter.Eq("_id", id);
-                var update = Builders<Organization>.Update.Set("user.contactNum", organizationIn.User.ContactNum);
+                // update user contact num in organization
+                if ((existingOrganization.User.ContactNum != organizationIn.User.ContactNum) && !string.IsNullOrEmpty(organizationIn.User.ContactNum))
+                {
+                    var filter = Builders<Organization>.Filter.Eq("_id", id);
+                    var update = Builders<Organization>.Update.Set("user.contactNum", organizationIn.User.ContactNum);
 
-                _organizations.UpdateOne(filter, update);
+                    _organizations.UpdateOne(filter, update);
+                }
             }
 
             return organizationIn;

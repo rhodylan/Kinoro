@@ -39,7 +39,7 @@ namespace Kinoro.Server.Controllers
         public ActionResult<Package> Post([FromBody] Package package)
         {
             //logic to generate sequential package ID
-            var lastPackage = packageService.GetAllPackageByOrgID(package.OrgId).LastOrDefault();
+            var lastPackage = packageService.GetAllPackages().LastOrDefault();
             string numericPart = new string(lastPackage?.PackId.Where(char.IsDigit).ToArray());
             var lastId = lastPackage == null ? 0 : int.Parse(numericPart);
             string newId = "PK" + (lastId + 1).ToString("000");
