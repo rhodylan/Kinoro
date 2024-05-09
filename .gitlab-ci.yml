@@ -1,49 +1,73 @@
-# This file is a template, and might need editing before it works on your project.
-# This is a sample GitLab CI/CD configuration file that should run without any modifications.
-# It demonstrates a basic 3 stage CI/CD pipeline. Instead of real tests or scripts,
-# it uses echo commands to simulate the pipeline execution.
-#
-# A pipeline is composed of independent jobs that run scripts, grouped into stages.
-# Stages run in sequential order, but jobs within stages run in parallel.
-#
-# For more information, see: https://docs.gitlab.com/ee/ci/yaml/index.html#stages
-#
-# You can copy and paste this template into a new `.gitlab-ci.yml` file.
-# You should not add this template to an existing `.gitlab-ci.yml` file by using the `include:` keyword.
-#
-# To contribute improvements to CI/CD templates, please follow the Development guide at:
-# https://docs.gitlab.com/ee/development/cicd/templates.html
-# This specific template is located at:
-# https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
+image: mcr.microsoft.com/dotnet/sdk:6.0
 
-stages:          # List of stages for jobs, and their order of execution
+stages:
+  - lint
   - build
   - test
-  - deploy
+  - staging
+  - production
 
-build-job:       # This job runs in the build stage, which runs first.
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .nuget/packages/
+
+lint:
+  stage: lint
+  script:
+    - dotnet tool install --global StyleCop.Analyzers.CodeFixes
+    - stylecopEx -proj kinoro.csproj -rules style.ruleset -out stylecop.xml
+    - cat stylecop.xml
+  artifacts:
+    reports:
+      codequality: stylecop.xml
+
+build:
   stage: build
   script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
+    - dotnet restore
+    - dotnet build --no-restore
 
-unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
+test:
+  stage: test
   script:
-    - echo "Running unit tests... This will take about 60 seconds."
-    - sleep 60
-    - echo "Code coverage is 90%"
+    - dotnet test --no-build
 
-# lint-test-job:   # This job also runs in the test stage.
-#   stage: test    # It can run at the same time as unit-test-job (in parallel).
-#   script:
-#     - echo "Linting code... This will take about 10 seconds."
-#     - sleep 10
-#     - echo "No lint issues found."
-
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
-  environment: production
+docker-build:
+  stage: build
   script:
-    - echo "Deploying application..."
-    - echo "Application successfully deployed."
+    - docker build -t $DOCKER_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHA .
+    - docker push $DOCKER_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHA
+
+staging:
+  stage: staging
+  script:
+    - aws ecs update-service --cluster $ECS_STAGING_CLUSTER --service $ECS_STAGING_SERVICE --force-new-deployment
+  only:
+    - main
+  environment:
+    name: staging
+    url: http://$ECS_STAGING_ALB_DNS
+
+production:
+  stage: production
+  script:
+    - aws ecs update-service --cluster $ECS_PROD_CLUSTER --service $ECS_PROD_SERVICE --force-new-deployment
+  only:
+    - main
+  when: manual
+  environment:
+    name: production
+    url: http://$ECS_PROD_ALB_DNS
+
+# Additional configuration for production environment
+production:
+  stage: production
+  script:
+    - aws ecs update-service --cluster $ECS_PROD_CLUSTER --service $ECS_PROD_SERVICE --force-new-deployment
+  only:
+    - main
+  when: manual
+  environment:
+    name: production
+    url: http://$ECS_PROD_ALB_DNS
