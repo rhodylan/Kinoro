@@ -4,8 +4,7 @@ stages:
   - lint
   - build
   - test
-  - staging
-  - production
+  - deploy
 
 cache:
   key: ${CI_COMMIT_REF_SLUG}
@@ -22,16 +21,23 @@ lint:
     reports:
       codequality: stylecop.xml
 
+
 build:
   stage: build
   script:
     - dotnet restore
-    - dotnet build --no-restore
+    - dotnet build --no-restore --configuration Release
+  artifacts:
+    paths:
+      - bin/Release/
 
 test:
   stage: test
   script:
     - dotnet test --no-build
+  needs:
+    - job: build
+      artifacts: true
 
 docker-build:
   stage: build
@@ -39,35 +45,9 @@ docker-build:
     - docker build -t $DOCKER_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHA .
     - docker push $DOCKER_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHA
 
-staging:
-  stage: staging
+deploy:
+  stage: deploy
   script:
-    - aws ecs update-service --cluster $ECS_STAGING_CLUSTER --service $ECS_STAGING_SERVICE --force-new-deployment
+    - aws ecs update-service --cluster $ECS_CLUSTER_NAME --service $ECS_SERVICE_NAME --force-new-deployment
   only:
     - main
-  environment:
-    name: staging
-    url: http://$ECS_STAGING_ALB_DNS
-
-production:
-  stage: production
-  script:
-    - aws ecs update-service --cluster $ECS_PROD_CLUSTER --service $ECS_PROD_SERVICE --force-new-deployment
-  only:
-    - main
-  when: manual
-  environment:
-    name: production
-    url: http://$ECS_PROD_ALB_DNS
-
-# Additional configuration for production environment
-production:
-  stage: production
-  script:
-    - aws ecs update-service --cluster $ECS_PROD_CLUSTER --service $ECS_PROD_SERVICE --force-new-deployment
-  only:
-    - main
-  when: manual
-  environment:
-    name: production
-    url: http://$ECS_PROD_ALB_DNS
