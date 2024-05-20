@@ -8,8 +8,8 @@ const GeneralMenu = () => (
   <Nav className="me-auto">
     <Nav.Link href="/">Home</Nav.Link>
     <Nav.Link href="#wkinoro">What is kinoro?</Nav.Link>
-    <Nav.Link href="/order">Let's plant tree</Nav.Link>
-    <Nav.Link href="#features">Case Studies</Nav.Link>
+    <Nav.Link href="/customer/place-order">Place Order</Nav.Link>
+    <Nav.Link href="/gemini-kinoro">Kinoro-Gemini (Beta)</Nav.Link>
     <Nav.Link href="#blog">Library</Nav.Link>
   </Nav>
 );

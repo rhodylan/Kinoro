@@ -50,3 +50,5 @@ C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\runtimes
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MailKit.dll
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MimeKit.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\ChatAIze.GenerativeCS.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\Microsoft.Extensions.Options.dll

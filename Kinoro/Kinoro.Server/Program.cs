@@ -1,5 +1,9 @@
+using ChatAIze.GenerativeCS.Constants;
+using ChatAIze.GenerativeCS.Extensions;
+using ChatAIze.GenerativeCS.Options.Gemini;
 using Kinoro.Server.Model.DatabaseSettings;
 using Kinoro.Server.Service;
+using Kinoro.Server.Service.GeminiAI;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using MongoDatabaseSettings = Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings;
@@ -37,6 +41,17 @@ builder.Services.AddSingleton<IPackageCollectionSettings>(sp => sp.GetRequiredSe
 builder.Services.AddScoped<IPackageService, PackageService>();
 
 builder.Services.AddScoped<IEmailService, EmailService>();
+
+//GeminiAI service
+builder.Services.AddScoped<IGeminiAIService, GeminiAIService>();
+builder.Services.AddGeminiClient(configure =>
+{
+    configure.ApiKey = builder.Configuration["GeminiAI:ApiKey"];
+    configure.DefaultCompletionOptions = new ChatCompletionOptions()
+    {
+        Model = ChatCompletionModels.Gemini.Gemini15Pro,
+    };
+});
 
 //add cors
 builder.Services.AddCors(options =>
