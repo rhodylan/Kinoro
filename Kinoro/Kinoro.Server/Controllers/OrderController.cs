@@ -2,7 +2,6 @@
 using Kinoro.Server.Service;
 using Kinoro.Server.Service.AzureBlob;
 using Microsoft.AspNetCore.Mvc;
-using MongoDB.Bson;
 
 namespace Kinoro.Server.Controllers
 {
@@ -117,6 +116,37 @@ namespace Kinoro.Server.Controllers
             // order date
             order.OrderDateCreated = DateTime.Now.ToString("dd-MM-yyyy");
 
+            string subject = newId + " Order Created";
+
+            string body = "<p style='margin-bottom: 15px;'>Dear " + order.Customer.CustName + ",</p>";
+            body += "<p style='margin-bottom: 15px;'>Your order with ID " + newId + " has been created. Please find below the details of your order:</p>";
+
+            // Table headers
+            body += "<table border='1' style='border-collapse: collapse; width: 100%; margin-bottom: 15px;'>";
+            body += "<tr><th style='padding: 8px;'>Package Name</th><th style='padding: 8px;'>Quantity</th><th style='padding: 8px;'>Total Price</th></tr>";
+
+            // Iterate through each package detail in the order
+            foreach (var packageDetail in order.PackageDetails)
+            {
+                body += "<tr>";
+                body += "<td style='padding: 8px;'>" + packageDetail.Package.PackName + "</td>";
+                body += "<td style='padding: 8px;'>" + packageDetail.Quantity + "</td>";
+                body += "<td style='padding: 8px;'>RM " + (packageDetail.Package.PackPrice * packageDetail.Quantity) + "</td>";
+                body += "</tr>";
+            }
+
+            body += "</table>";
+
+            // Add total price and total number of trees
+            body += "<p style='margin-bottom: 15px;'>Total Price: RM " + order.TotalPrice + "</p>";
+            body += "<p style='margin-bottom: 15px;'>Total Number of Trees: " + order.TotalTree + "</p>";
+            body += "<p style='margin-bottom: 15px;'>For tracking, your order ID is: " + newId + "</p>";
+            body += "<p style='margin-bottom: 15px;'>Thank you for choosing us!</p>";
+            body += "<p style='margin-bottom: 15px;'>Kinoro</p>";
+            body += "<p style='margin-bottom: 15px;'>This is an automated message. Please do not reply here.</p>";
+
+
+            emailService.EmailUser(order.Customer.CustEmail, subject, body);
             orderService.AddOrder(order);
 
             return Ok(new {message = "Order created successfully.", order });
@@ -169,7 +199,8 @@ namespace Kinoro.Server.Controllers
             }
 
             // Upload the image to Azure Blob Storage
-            var imageUrl = await blobService.UploadFileAsync(imageFile.OpenReadStream(), imageFile.FileName);
+            var fileExtension = Path.GetExtension(imageFile.FileName);
+            var imageUrl = await blobService.UploadFileAsync(imageFile.OpenReadStream(), $"{orderId}-image{fileExtension}");
 
             // Upload the cert to Azure Blob Storage
             var certUrl = await blobService.UploadFileAsync(certFile.OpenReadStream(), $"{orderId}-cert.pdf");

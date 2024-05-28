@@ -19,10 +19,11 @@ namespace Kinoro.Server.Service
             message.From.Add(new MailboxAddress("Kinoro", "kinoro.edu@gmail.com"));
             message.To.Add(new MailboxAddress("", recipientEmail));
             message.Subject = subject;
-            message.Body = new TextPart("plain")
+            var bodyBuilder = new BodyBuilder
             {
-                Text = body
+                HtmlBody = body
             };
+            message.Body = bodyBuilder.ToMessageBody();
 
             using (var client = new SmtpClient())
             {
