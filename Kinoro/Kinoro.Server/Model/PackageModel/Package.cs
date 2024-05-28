@@ -1,7 +1,7 @@
 ﻿using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
-namespace Kinoro.Server.Model
+namespace Kinoro.Server.Model.PackageModel
 {
     [BsonIgnoreExtraElements]
     public class Package

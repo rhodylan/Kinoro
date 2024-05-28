@@ -131,7 +131,7 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
                   ))}
                 </DropdownButton>
                 <Button
-                  variant="primary"
+                  variant="success"
                   onClick={() => assignTeam(selectedTeam)}
                   className="mx-3"
                 >

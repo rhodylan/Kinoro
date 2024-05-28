@@ -7,13 +7,10 @@ namespace Kinoro.Server.Model
     public class Billing
     {
         [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
+        [BsonElement("billId")]
         public string BillId { get; set; } = string.Empty;
 
-        [BsonElement("custName")]
+        [BsonElement("order")]
         public Order Order { get; set; } = new Order();
-
-        [BsonElement("custList")]//array of customer details
-        public Customer[] CustList { get; set; } = Array.Empty<Customer>();
     }
 }

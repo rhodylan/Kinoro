@@ -99,6 +99,7 @@ const ViewPlantMember = ({ user }) => {
               <th>Name</th>
               <th>Email</th>
               <th>Contact number</th>
+              <th>Role</th>
             </tr>
           </thead>
           <tbody>
@@ -108,6 +109,7 @@ const ViewPlantMember = ({ user }) => {
                 <td>{member.user.fullname}</td>
                 <td>{member.user.email}</td>
                 <td>{member.user.contactNum}</td>
+                <td>{member.isLeader ? "Leader" : "Member"}</td>
               </tr>
             ))}
           </tbody>
