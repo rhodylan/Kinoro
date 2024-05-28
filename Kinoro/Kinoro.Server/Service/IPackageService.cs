@@ -1,4 +1,5 @@
 ﻿using Kinoro.Server.Model;
+using Kinoro.Server.Model.PackageModel;
 
 namespace Kinoro.Server.Service
 {

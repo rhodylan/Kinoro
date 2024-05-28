@@ -5,8 +5,9 @@ namespace Kinoro.Server.Model
     [BsonIgnoreExtraElements]
     public class Coordinate
     {
-        [BsonElement("orderId")]
-        public Order OrderId { get; set; } = new Order();
+        [BsonId]
+        [BsonElement("coordId")]
+        public string CoordId { get; set; } = string.Empty;
 
         [BsonElement("latitude")]
         public double Latitude { get; set; }

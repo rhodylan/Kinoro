@@ -24,9 +24,14 @@ import Gemini from './Components/gemini/Gemini';
 import PlaceOrder from './Components/customer/PlaceOrder';
 import AdminDashboard from './Components/dashboard/AdminDashboard';
 import ManageOrg from './Components/admin/ManageOrg';
+import Checkout from './Components/customer/Checkout';
+import ReviewOrder from './Components/organization/order/ReviewOrder';
+import OrderAssignment from './Components/plantmember/OrderAssignment';
+import UploadTreeOrder from './Components/plantmember/UploadTreeOrder';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [cart, setCart] = useState({});
 
   return (
     <div>
@@ -40,7 +45,8 @@ const App = () => {
         {/* Return sidebar only if user is authenticated and userRole is organization or planting member */}
         {isAuthenticated &&
         (JSON.parse(localStorage.getItem("user")).role === "organization" ||
-          JSON.parse(localStorage.getItem("user")).role === "planting" || JSON.parse(localStorage.getItem("user")).role === "admin") ? (
+          JSON.parse(localStorage.getItem("user")).role === "planting" ||
+          JSON.parse(localStorage.getItem("user")).role === "admin") ? (
           <Sidebar
             isAuthenticated={isAuthenticated}
             setIsAuthenticated={setIsAuthenticated}
@@ -64,7 +70,16 @@ const App = () => {
                 )
               }
             />
-            <Route path='/customer/place-order' element={<PlaceOrder/>} />
+            <Route
+              path="/customer/place-order"
+              element={<PlaceOrder cart={cart} setCart={setCart} />}
+            />
+
+            {/* Add condition where the checkout can only appear if there is item in the cart */}
+            <Route
+              path="/customer/checkout"
+              element={<Checkout cart={cart} setCart={setCart} />}
+            />
             <Route
               path="/login"
               element={<Login setIsAuthenticated={setIsAuthenticated} />}
@@ -90,7 +105,16 @@ const App = () => {
                 />
               }
             />
-            <Route path="/dashboard" element={<Dashboard isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} user={localStorage.getItem("user")} />} />
+            <Route
+              path="/dashboard"
+              element={
+                <Dashboard
+                  isAuthenticated={isAuthenticated}
+                  setIsAuthenticated={setIsAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
             <Route path="/dashboard/organization" element={<OrgDashboard />} />
             <Route path="/dashboard/plant" element={<PlantDashboard />} />
             <Route path="/dashboard/admin" element={<AdminDashboard />} />
@@ -113,7 +137,7 @@ const App = () => {
               }
             />
             <Route
-              path='/organization/assigned-volunteer'
+              path="/organization/assigned-volunteer"
               element={
                 <AssignedVolunteer
                   isAuthenticated={isAuthenticated}
@@ -140,9 +164,36 @@ const App = () => {
               }
             />
             <Route
+              path="/organization/review-order"
+              element={
+                <ReviewOrder
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
               path="/profile"
               element={
                 <Profile
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path="/plant/order-assignment"
+              element={
+                <OrderAssignment
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path="/plant/upload-order"
+              element={
+                <UploadTreeOrder
                   isAuthenticated={isAuthenticated}
                   user={localStorage.getItem("user")}
                 />

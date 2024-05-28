@@ -3,8 +3,10 @@ using ChatAIze.GenerativeCS.Extensions;
 using ChatAIze.GenerativeCS.Options.Gemini;
 using Kinoro.Server.Model.DatabaseSettings;
 using Kinoro.Server.Service;
+using Kinoro.Server.Service.AzureBlob;
 using Kinoro.Server.Service.GeminiAI;
 using Microsoft.Extensions.Options;
+using Microsoft.OpenApi.Models;
 using MongoDB.Driver;
 using MongoDatabaseSettings = Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings;
 
@@ -39,6 +41,35 @@ builder.Services.AddScoped<IPlantingTeamService, PlantingTeamService>();
 builder.Services.Configure<PackageCollectionSettings>(builder.Configuration.GetSection(nameof(PackageCollectionSettings)));
 builder.Services.AddSingleton<IPackageCollectionSettings>(sp => sp.GetRequiredService<IOptions<PackageCollectionSettings>>().Value);
 builder.Services.AddScoped<IPackageService, PackageService>();
+
+builder.Services.Configure<OrderCollectionSettings>(builder.Configuration.GetSection(nameof(OrderCollectionSettings)));
+builder.Services.AddSingleton<IOrderCollectionSettings>(sp => sp.GetRequiredService<IOptions<OrderCollectionSettings>>().Value);
+builder.Services.AddScoped<IOrderService, OrderService>();
+
+builder.Services.Configure<CustomerCollectionSettings>(builder.Configuration.GetSection(nameof(CustomerCollectionSettings)));
+builder.Services.AddSingleton<ICustomerCollectionSettings>(sp => sp.GetRequiredService<IOptions<CustomerCollectionSettings>>().Value);
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+
+builder.Services.Configure<BillingCollectionSettings>(builder.Configuration.GetSection(nameof(BillingCollectionSettings)));
+builder.Services.AddSingleton<IBillingCollectionSettings>(sp => sp.GetRequiredService<IOptions<BillingCollectionSettings>>().Value);
+builder.Services.AddScoped<IBillingService, BillingService>();
+
+builder.Services.Configure<CoordinateCollectionSettings>(builder.Configuration.GetSection(nameof(CoordinateCollectionSettings)));
+builder.Services.AddSingleton<ICoordinateCollectionSettings>(sp => sp.GetRequiredService<IOptions<CoordinateCollectionSettings>>().Value);
+builder.Services.AddScoped<ICoordinateService, CoordinateService>();
+
+builder.Services.Configure<CertificatesCollectionSettings>(builder.Configuration.GetSection(nameof(CertificatesCollectionSettings)));
+builder.Services.AddSingleton<ICertificatesCollectionSettings>(sp => sp.GetRequiredService<IOptions<CertificatesCollectionSettings>>().Value);
+builder.Services.AddScoped<ICertificateService, CertificateService>();
+
+// Register BlobService
+builder.Services.AddSingleton<IBlobService, BlobService>(sp =>
+{
+    var configuration = sp.GetRequiredService<IConfiguration>();
+    var connectionString = configuration.GetValue<string>("AzureStorage:ConnectionString");
+    var containerName = configuration.GetValue<string>("AzureStorage:ContainerName");
+    return new BlobService(connectionString, containerName);
+});
 
 builder.Services.AddScoped<IEmailService, EmailService>();
 

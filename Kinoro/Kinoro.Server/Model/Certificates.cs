@@ -7,13 +7,16 @@ namespace Kinoro.Server.Model
     public class Certificates
     {
         [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
+        [BsonElement("certId")]
         public string CertId { get; set; } = string.Empty;
 
         [BsonElement("orderId")]
-        public Order Order { get; set; } = new Order();
+        public string OrderId { get; set; } = string.Empty;
 
         [BsonElement("custName")]
         public string CustName { get; set; } = string.Empty;
+
+        [BsonElement("certImage")]
+        public string CertImage { get; set; } = string.Empty;
     }
 }

@@ -52,3 +52,10 @@ C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MailKit.
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\MimeKit.dll
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\ChatAIze.GenerativeCS.dll
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\Azure.Core.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\Azure.Storage.Blobs.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\Azure.Storage.Common.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\System.ClientModel.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\System.IO.Hashing.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\System.Memory.Data.dll

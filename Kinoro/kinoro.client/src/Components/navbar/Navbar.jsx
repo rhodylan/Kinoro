@@ -10,7 +10,7 @@ const GeneralMenu = () => (
     <Nav.Link href="#wkinoro">What is kinoro?</Nav.Link>
     <Nav.Link href="/customer/place-order">Place Order</Nav.Link>
     <Nav.Link href="/gemini-kinoro">Kinoro-Gemini (Beta)</Nav.Link>
-    <Nav.Link href="#blog">Library</Nav.Link>
+    <Nav.Link href="#blog">Refund Order</Nav.Link>
   </Nav>
 );
 
