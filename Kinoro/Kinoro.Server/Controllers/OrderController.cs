@@ -1,4 +1,5 @@
 ﻿using Kinoro.Server.Model;
+using Kinoro.Server.Model.OrderModel;
 using Kinoro.Server.Service;
 using Kinoro.Server.Service.AzureBlob;
 using Microsoft.AspNetCore.Mvc;
@@ -40,7 +41,7 @@ namespace Kinoro.Server.Controllers
             return orderService.GetAllOrdersByTeamID(teamId);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{orderId}")]
         public ActionResult<Order> GetOrderByOrderId(string orderId)
         {
             var order = orderService.GetOrderByOrderId(orderId);
@@ -116,35 +117,18 @@ namespace Kinoro.Server.Controllers
             // order date
             order.OrderDateCreated = DateTime.Now.ToString("dd-MM-yyyy");
 
+            // add the tracking details
+            var orderTracking = new OrderTracking
+            {
+                TrackDescription = "Order " + newId + " created",
+                TrackDate = order.OrderDateCreated,
+            };
+
+            order.OrderTracking.Add(orderTracking);
+
             string subject = newId + " Order Created";
 
-            string body = "<p style='margin-bottom: 15px;'>Dear " + order.Customer.CustName + ",</p>";
-            body += "<p style='margin-bottom: 15px;'>Your order with ID " + newId + " has been created. Please find below the details of your order:</p>";
-
-            // Table headers
-            body += "<table border='1' style='border-collapse: collapse; width: 100%; margin-bottom: 15px;'>";
-            body += "<tr><th style='padding: 8px;'>Package Name</th><th style='padding: 8px;'>Quantity</th><th style='padding: 8px;'>Total Price</th></tr>";
-
-            // Iterate through each package detail in the order
-            foreach (var packageDetail in order.PackageDetails)
-            {
-                body += "<tr>";
-                body += "<td style='padding: 8px;'>" + packageDetail.Package.PackName + "</td>";
-                body += "<td style='padding: 8px;'>" + packageDetail.Quantity + "</td>";
-                body += "<td style='padding: 8px;'>RM " + (packageDetail.Package.PackPrice * packageDetail.Quantity) + "</td>";
-                body += "</tr>";
-            }
-
-            body += "</table>";
-
-            // Add total price and total number of trees
-            body += "<p style='margin-bottom: 15px;'>Total Price: RM " + order.TotalPrice + "</p>";
-            body += "<p style='margin-bottom: 15px;'>Total Number of Trees: " + order.TotalTree + "</p>";
-            body += "<p style='margin-bottom: 15px;'>For tracking, your order ID is: " + newId + "</p>";
-            body += "<p style='margin-bottom: 15px;'>Thank you for choosing us!</p>";
-            body += "<p style='margin-bottom: 15px;'>Kinoro</p>";
-            body += "<p style='margin-bottom: 15px;'>This is an automated message. Please do not reply here.</p>";
-
+            string body = orderService.EmailOrderCreated(order.Customer.CustName, newId, order.TotalPrice, order.TotalTree, order);
 
             emailService.EmailUser(order.Customer.CustEmail, subject, body);
             orderService.AddOrder(order);
@@ -182,6 +166,15 @@ namespace Kinoro.Server.Controllers
                 OrderId = orderId,
                 TeamId = teamId
             };
+
+            // add order tracking details
+            var orderTracking = new OrderTracking
+            {
+                TrackDescription = "Order " + orderId + " assigned to team " + teamId,
+                TrackDate = DateTime.Now.ToString("dd-MM-yyyy"),
+            };
+
+            existingOrder.OrderTracking.Add(orderTracking);
 
             orderService.AssignTeamToOrder(orderId, teamId);
 
@@ -235,6 +228,15 @@ namespace Kinoro.Server.Controllers
             existingOrder.OrderImage = imageUrl;
             existingOrder.OrderCoords = orderCoords;
             existingOrder.OrderStatus = "completed";
+
+            // add order tracking details
+            var orderTracking = new OrderTracking
+            {
+                TrackDescription = "Order " + orderId + " completed",
+                TrackDate = DateTime.Now.ToString("dd-MM-yyyy"),
+            };
+
+            existingOrder.OrderTracking.Add(orderTracking);
 
             //inform customer that the order is completed
             string subject = orderId + " Order Completed";

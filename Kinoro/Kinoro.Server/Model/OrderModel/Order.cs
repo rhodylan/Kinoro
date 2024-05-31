@@ -2,7 +2,7 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
-namespace Kinoro.Server.Model
+namespace Kinoro.Server.Model.OrderModel
 {
     [BsonIgnoreExtraElements]
     public class Order
@@ -31,7 +31,7 @@ namespace Kinoro.Server.Model
 
         [BsonElement("orderDateCreated")]
         public string OrderDateCreated { get; set; } = string.Empty;
-        
+
         [BsonElement("orderImg")]
         public string OrderImage { get; set; } = string.Empty;
 
@@ -44,6 +44,7 @@ namespace Kinoro.Server.Model
         [BsonElement("teamID")]
         public string TeamId { get; set; } = string.Empty;
 
-        
+        [BsonElement("orderTracking")]
+        public List<OrderTracking> OrderTracking { get; set; } = new List<OrderTracking>();
     }
 }

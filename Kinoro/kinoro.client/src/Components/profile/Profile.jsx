@@ -32,8 +32,6 @@ const OrgProfile = ({ userId, userRole }) => {
 
         const data = await response.json();
 
-        console.log(data);
-
         if (response.ok) {
           setOrgInfo(data);
         } else {
@@ -109,7 +107,7 @@ const OrgProfile = ({ userId, userRole }) => {
       {orgInfo && (
         <Card className="p-4 mt-4">
           {!isEditing ? (
-            <div class>
+            <div>
               {userRole === "organization" ? (
                 <>
                   <div className="d-flex justify-content-between align-items-center">

@@ -14,8 +14,6 @@ const PlaceOrder = ({cart, setCart}) => {
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [packages, setPackages] = useState([]);
 
-  // cart feature
-  // const [cart, setCart] = useState({});
   const [quantities, setQuantities] = useState({});
   const [showCartModal, setCartShowModal] = useState(false);
 

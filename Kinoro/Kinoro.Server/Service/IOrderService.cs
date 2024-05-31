@@ -1,4 +1,4 @@
-﻿using Kinoro.Server.Model;
+﻿using Kinoro.Server.Model.OrderModel;
 
 namespace Kinoro.Server.Service
 {
@@ -14,5 +14,6 @@ namespace Kinoro.Server.Service
         void CompleteOrder(Order orderIn);
         void DeleteOrderByOrgId(string orgId);
         void DeleteOrderByOrderId(string orderId);
+        string EmailOrderCreated(string custName, string id, double totalPrice, int totalTree, Order order);
     }
 }

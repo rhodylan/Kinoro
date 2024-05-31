@@ -237,8 +237,8 @@ const ManagePackage = ({ isAuthenticated, user }) => {
                 <td>{index + 1}</td>
                 <td>{pack.packName}</td>
                 <td>{pack.packDesc}</td>
-                <td>{pack.packPrice}</td>
-                <td>{pack.numOfTree}</td>
+                <td>RM {pack.packPrice}</td>
+                <td>{pack.numOfTree} trees</td>
                 <td>
                   <Button
                     variant="primary"
