@@ -1,4 +1,5 @@
-﻿using MongoDB.Bson;
+﻿using Kinoro.Server.Model.OrderModel;
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace Kinoro.Server.Model

@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { ChakraProvider } from '@chakra-ui/react';
+import { useState } from 'react';
 import './App.css';
 import { Routes, Route} from 'react-router-dom';
 import Landing from './Components/Landing';
@@ -28,6 +27,9 @@ import Checkout from './Components/customer/Checkout';
 import ReviewOrder from './Components/organization/order/ReviewOrder';
 import OrderAssignment from './Components/plantmember/OrderAssignment';
 import UploadTreeOrder from './Components/plantmember/UploadTreeOrder';
+import RefundOrder from './Components/customer/RefundOrder';
+import OrgRefundOrder from './Components/organization/OrgRefundOrder';
+import TrackOrder from './Components/customer/TrackOrder';
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -74,8 +76,8 @@ const App = () => {
               path="/customer/place-order"
               element={<PlaceOrder cart={cart} setCart={setCart} />}
             />
-
-            {/* Add condition where the checkout can only appear if there is item in the cart */}
+            <Route path="/customer/refund-order" element={<RefundOrder />} />
+            <Route path="/customer/track-order" element={<TrackOrder />} />
             <Route
               path="/customer/checkout"
               element={<Checkout cart={cart} setCart={setCart} />}
@@ -173,6 +175,15 @@ const App = () => {
               }
             />
             <Route
+              path="/organization/refund-order"
+              element={
+                <OrgRefundOrder
+                  isAuthenticated={isAuthenticated}
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
               path="/profile"
               element={
                 <Profile
@@ -225,54 +236,3 @@ const App = () => {
 };
 
 export default App;
-
-
-
-
-// import { Footer, Blog, Possibility, Features, Header, WhatGPT3 } from './containers';
-// import { Brand, CTA, Navbar } from './Components';
-// function App() {
-//     const [forecasts, setForecasts] = useState();
-
-//     useEffect(() => {
-//         populateWeatherData();
-//     }, []);
-
-//     const contents = forecasts === undefined
-//         ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
-//         : <table className="table table-striped" aria-labelledby="tabelLabel">
-//             <thead>
-//                 <tr>
-//                     <th>Date</th>
-//                     <th>Temp. (C)</th>
-//                     <th>Temp. (F)</th>
-//                     <th>Summary</th>
-//                 </tr>
-//             </thead>
-//             <tbody>
-//                 {forecasts.map(forecast =>
-//                     <tr key={forecast.date}>
-//                         <td>{forecast.date}</td>
-//                         <td>{forecast.temperatureC}</td>
-//                         <td>{forecast.temperatureF}</td>
-//                         <td>{forecast.summary}</td>
-//                     </tr>
-//                 )}
-//             </tbody>
-//         </table>;
-
-//     return (
-//         <div>
-//             <h1 id="tabelLabel">Weather forecast</h1>
-//             <p>Hello! This component demonstrates fetching data from the server.</p>
-//             {contents}
-//         </div>
-//     );
-    
-//     async function populateWeatherData() {
-//         const response = await fetch('weatherforecast');
-//         const data = await response.json();
-//         setForecasts(data);
-//     }
-// }
-

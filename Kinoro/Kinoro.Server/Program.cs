@@ -6,8 +6,8 @@ using Kinoro.Server.Service;
 using Kinoro.Server.Service.AzureBlob;
 using Kinoro.Server.Service.GeminiAI;
 using Microsoft.Extensions.Options;
-using Microsoft.OpenApi.Models;
 using MongoDB.Driver;
+using Stripe;
 using MongoDatabaseSettings = Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -48,7 +48,7 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 
 builder.Services.Configure<CustomerCollectionSettings>(builder.Configuration.GetSection(nameof(CustomerCollectionSettings)));
 builder.Services.AddSingleton<ICustomerCollectionSettings>(sp => sp.GetRequiredService<IOptions<CustomerCollectionSettings>>().Value);
-builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<ICustomerService, Kinoro.Server.Service.CustomerService>();
 
 builder.Services.Configure<BillingCollectionSettings>(builder.Configuration.GetSection(nameof(BillingCollectionSettings)));
 builder.Services.AddSingleton<IBillingCollectionSettings>(sp => sp.GetRequiredService<IOptions<BillingCollectionSettings>>().Value);
@@ -61,6 +61,10 @@ builder.Services.AddScoped<ICoordinateService, CoordinateService>();
 builder.Services.Configure<CertificatesCollectionSettings>(builder.Configuration.GetSection(nameof(CertificatesCollectionSettings)));
 builder.Services.AddSingleton<ICertificatesCollectionSettings>(sp => sp.GetRequiredService<IOptions<CertificatesCollectionSettings>>().Value);
 builder.Services.AddScoped<ICertificateService, CertificateService>();
+
+builder.Services.Configure<RefundCollectionSettings>(builder.Configuration.GetSection(nameof(RefundCollectionSettings)));
+builder.Services.AddSingleton<IRefundCollectionSettings>(sp => sp.GetRequiredService<IOptions<RefundCollectionSettings>>().Value);
+builder.Services.AddScoped<IRefundService, Kinoro.Server.Service.RefundService>();
 
 // Register BlobService
 builder.Services.AddSingleton<IBlobService, BlobService>(sp =>
@@ -83,6 +87,9 @@ builder.Services.AddGeminiClient(configure =>
         Model = ChatCompletionModels.Gemini.Gemini15Pro,
     };
 });
+
+//Stripe
+StripeConfiguration.ApiKey = builder.Configuration.GetSection("Stripe:SecretKey").Get<string>();
 
 //add cors
 builder.Services.AddCors(options =>

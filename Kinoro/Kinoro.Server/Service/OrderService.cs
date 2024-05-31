@@ -1,5 +1,5 @@
-﻿using Kinoro.Server.Model;
-using Kinoro.Server.Model.DatabaseSettings;
+﻿using Kinoro.Server.Model.DatabaseSettings;
+using Kinoro.Server.Model.OrderModel;
 using MongoDB.Driver;
 
 namespace Kinoro.Server.Service
@@ -106,6 +106,40 @@ namespace Kinoro.Server.Service
                 var update = Builders<Order>.Update.Set("orderCoords", orderIn.OrderCoords);
                 _order.UpdateOne(filter, update);
             }
+        }
+
+        // method to email order created
+        public string EmailOrderCreated(string custName, string id, double totalPrice, int totalTree, Order order)
+        {
+            string body = "<p style='margin-bottom: 15px;'>Dear " + custName + ",</p>";
+            body += "<p style='margin-bottom: 15px;'>Your order with ID " + id + " has been created. Please find below the details of your order:</p>";
+
+            // Table headers
+            body += "<table border='1' style='border-collapse: collapse; width: 100%; margin-bottom: 15px;'>";
+            body += "<tr><th style='padding: 8px;'>Package Name</th><th style='padding: 8px;'>Quantity</th><th style='padding: 8px;'>Total Price</th></tr>";
+
+            // Iterate through each package detail in the order
+            foreach (var packageDetail in order.PackageDetails)
+            {
+                body += "<tr>";
+                body += "<td style='padding: 8px;'>" + packageDetail.Package.PackName + "</td>";
+                body += "<td style='padding: 8px;'>" + packageDetail.Quantity + "</td>";
+                body += "<td style='padding: 8px;'>RM " + (packageDetail.Package.PackPrice * packageDetail.Quantity) + "</td>";
+                body += "</tr>";
+            }
+
+            body += "</table>";
+
+            // Add total price and total number of trees
+            body += "<p style='margin-bottom: 15px;'>Total Price: RM " + totalPrice + "</p>";
+            body += "<p style='margin-bottom: 15px;'>Total Number of Trees: " + totalTree + "</p>";
+            body += "<p style='margin-bottom: 15px;'>For tracking, your order ID is: " + id + "</p>";
+            body += "<p style='margin-bottom: 15px;'>Thank you for choosing us!</p>";
+            body += "<p style='margin-bottom: 15px;'>Kinoro</p>";
+            body += "<p style='margin-bottom: 15px;'>This is an automated message. Please do not reply here.</p>";
+
+            return body;
+
         }
     }
 }

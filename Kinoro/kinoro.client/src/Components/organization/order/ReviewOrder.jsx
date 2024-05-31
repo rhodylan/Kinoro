@@ -1,14 +1,18 @@
 import React, { useEffect, useState } from 'react';
 
-import { Container, Table, Button, Modal, DropdownButton, Dropdown } from "react-bootstrap";
+import { Container, Table, Button, Modal, DropdownButton, Dropdown, OverlayTrigger, Tooltip, Form } from "react-bootstrap";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import { RiRefund2Line } from "react-icons/ri";
 
 const ReviewOrderContent = ({ orgInfo }) => {
   const [orderInfoList, setOrderInfoList] = useState([]);
   const [plantingTeamList, setPlantingTeamList] = useState([]);
+  const [refundList, setRefundList] = useState([]);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [selectedPlantingTeam, setSelectedPlantingTeam] = useState(null);
   const [showOrderModal, setOrderShowModal] = useState(false);
+  const [showRefundForm, setShowRefundForm] = useState(false);
+  const [refundReason, setRefundReason] = useState("");
   const [orderImageUrl, setOrderImageUrl] = useState(null);
   const [filterType, setFilterType] = useState("all");
 
@@ -75,6 +79,38 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   }, [orgInfo])
 
+  useEffect(() => {
+    // get all refund based on orgId
+    const fetchRefund = async () => {
+      try {
+        const response = await fetch(
+          `https://localhost:7027/api/Refund?orgId=${orgInfo.orgId}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        const data = await response.json();
+
+        if (response.ok) {
+          setRefundList(data);
+        } else {
+          alert(data.message);
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        alert("An error occurred. Please try again");
+      }
+    };
+
+    if (orgInfo) {
+      fetchRefund();
+    }
+  }, [orgInfo]);
+
   const handleOrderDetails = async (order) => {
     setSelectedOrder(order);
     setOrderShowModal(true);
@@ -139,13 +175,47 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   }
 
+  const handleSubmitRefund = async (e) => {
+    e.preventDefault();
+
+    try {
+      const refundData = {
+        order: selectedOrder,
+        refundReasons: refundReason,
+      };
+
+      const response = await fetch(`https://localhost:7027/api/Refund`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(refundData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("Refund request submitted successfully.");
+        setRefundReason("");
+        setShowRefundForm(false);
+        window.location.reload();
+      } else {
+        alert(data.message);
+      }
+    } catch (error) {
+      console.error("An unexpected error occurred. Please try again.");
+    }
+  }
+
   const filteredOrders = orderInfoList.filter((order) => {
     if (filterType === "all") {
       return true;
     } else if (filterType === "pending") {
-      return order.orderStatus !== "completed";
+      return order.orderStatus === "pending";
     } else if (filterType === "completed") {
       return order.orderStatus === "completed";
+    } else if (filterType === "refunded") {
+      return order.orderStatus === "refunded";
     }
   });
 
@@ -165,14 +235,21 @@ const ReviewOrderContent = ({ orgInfo }) => {
           onClick={() => setFilterType("pending")}
           className="mx-2"
         >
-          <FaTimesCircle/> Pending orders
+          <FaTimesCircle /> Pending orders
         </Button>
         <Button
           variant={filterType === "completed" ? "success" : "outline-success"}
           onClick={() => setFilterType("completed")}
           className="mx-2"
         >
-          <FaCheckCircle/> Completed orders
+          <FaCheckCircle /> Completed orders
+        </Button>
+        <Button
+          variant={filterType === "refunded" ? "warning" : "outline-warning"}
+          onClick={() => setFilterType("refunded")}
+          className="mx-2"
+        >
+          <RiRefund2Line /> Refunded Orders
         </Button>
       </div>
       {filteredOrders.length > 0 ? (
@@ -197,8 +274,8 @@ const ReviewOrderContent = ({ orgInfo }) => {
                 <td>{order.orderId}</td>
                 <td>{order.customer.custName}</td>
                 <td>{order.customer.custEmail}</td>
-                <td>{order.totalTree}</td>
-                <td>{order.totalPrice}</td>
+                <td>{order.totalTree} trees</td>
+                <td>RM {order.totalPrice}</td>
                 <td>{order.orderDateCreated}</td>
                 <td>{order.orderStatus}</td>
                 <td>
@@ -277,7 +354,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
                   : "No coordinate available yet."}
               </p>
 
-              {selectedOrder.orderStatus === "completed" ? null : (
+              {selectedOrder.orderStatus === "completed" || selectedOrder.orderStatus === "refunded" ? null : (
                 <div className="d-flex align-items-center">
                   <DropdownButton
                     title="Select Planting Team"
@@ -305,9 +382,66 @@ const ReviewOrderContent = ({ orgInfo }) => {
                   >
                     Assign Planting Team
                   </Button>
-                  <Button variant="danger">Refund Order</Button>
+
+                  {refundList.some(
+                    (refund) => refund.order.orderId === selectedOrder.orderId && refund.refundStatus === "pending"
+                  ) ? (
+                    <OverlayTrigger
+                      overlay={
+                        <Tooltip>
+                          Refund request already submitted. Check refund order
+                          page.
+                        </Tooltip>
+                      }
+                    >
+                      <span className="d-inline-block">
+                        <Button
+                          variant="danger"
+                          disabled
+                          style={{ pointerEvents: "none" }}
+                        >
+                          Refund Order
+                        </Button>
+                      </span>
+                    </OverlayTrigger>
+                  ) : (
+                    <Button
+                      variant="warning"
+                      onClick={() => setShowRefundForm(true)}
+                    >
+                      Refund Order
+                    </Button>
+                  )}
                 </div>
               )}
+
+              {showRefundForm ? (
+                <div className="mt-3">
+                  <h5>Refund Order</h5>
+                  <Form >
+                    <Form.Group controlId="refundReason">
+                      <Form.Label>Refund Reason</Form.Label>
+                      <Form.Control
+                        as="textarea"
+                        rows={3}
+                        placeholder="Enter refund reason"
+                        value={refundReason}
+                        onChange={(e) => setRefundReason(e.target.value)}
+                      />
+                    </Form.Group>
+                    <Button variant="primary" className="mt-2" onClick={handleSubmitRefund}>
+                      Submit Refund
+                    </Button>
+                    <Button
+                      variant="danger"
+                      onClick={() => setShowRefundForm(false)}
+                      className="mt-2 mx-2"
+                    >
+                      Cancel
+                    </Button>
+                  </Form>
+                </div>
+              ) : null}
             </>
           ) : (
             <p>Order details is not available. Please try again.</p>
