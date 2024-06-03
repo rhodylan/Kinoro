@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Route, useNavigate} from 'react-router-dom'
 
-import {Container, Row, Card, Col, Button, Form, InputGroup, Modal} from 'react-bootstrap'
+import {Container, Row, Card, Col, Button, Form, InputGroup, Modal, ButtonGroup} from 'react-bootstrap'
 import {FaSearch, FaShoppingCart} from 'react-icons/fa'
 
 const PlaceOrder = ({cart, setCart}) => {
@@ -13,6 +13,7 @@ const PlaceOrder = ({cart, setCart}) => {
   const [showOfferModal, setOfferShowModal] = useState(false);
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [packages, setPackages] = useState([]);
+  const [selectedOrgId, setSelectedOrgId] = useState(null);
 
   const [quantities, setQuantities] = useState({});
   const [showCartModal, setCartShowModal] = useState(false);
@@ -81,6 +82,7 @@ const PlaceOrder = ({cart, setCart}) => {
           [pkg.packageId]: 1 // Initialize each package quantity to 1
         }), {}));
         setOfferShowModal(true);
+        setSelectedOrgId(orgId);
       } else {
         alert(data.message);
       }
@@ -94,25 +96,33 @@ const PlaceOrder = ({cart, setCart}) => {
   const handleQuantityChange = (pkgId, delta) => {
     setQuantities((prev) => ({
       ...prev,
-      [pkgId]: Math.max(1, (prev[pkgId] || 1) + delta),
+      [pkgId]: Math.max(1, (prev[pkgId] || 0) + delta),
     }));
   };
 
   const handleAddToCart = (pkg) => {
     setCart((prevCart) => {
-      const updatedCart = { ...prevCart };
-      const pkgId = pkg.packId;
+      // Check if the cart is empty or if the selected package's organization matches the cart's organization
+      if (
+        Object.keys(prevCart).length === 0 ||
+        Object.values(prevCart).some(item => item.orgId === pkg.orgId)
+      ) {
+        const updatedCart = { ...prevCart };
+        const pkgId = pkg.packId;
   
-      if (updatedCart[pkgId]) {
-        updatedCart[pkgId].quantity += quantities[pkgId];
+        if (updatedCart[pkgId]) {
+          updatedCart[pkgId].quantity += quantities[pkgId];
+        } else {
+          updatedCart[pkgId] = { ...pkg, quantity: quantities[pkgId] };
+        }
+  
+        alert(`${quantities[pkg.packId]} ${pkg.packName}(s) added to cart.`);
+        return updatedCart;
       } else {
-        updatedCart[pkgId] = { ...pkg, quantity: quantities[pkgId] };
+        alert("You can only select packages from one organization.");
+        return prevCart; // No change to the cart
       }
-  
-      return updatedCart;
     });
-  
-    alert(`${quantities[pkg.packId]} ${pkg.packName}(s) added to cart.`);
   };
 
   const handleUpdateCart = (pkgId) => {
@@ -191,12 +201,7 @@ const PlaceOrder = ({cart, setCart}) => {
       {filteredOrgs.length > 0 ? (
         <Row>
           {filteredOrgs.map((org, index) => (
-            <Col
-              key={org.orgId || index}
-              sm={12}
-              md={6}
-              lg={4}
-            >
+            <Col key={org.orgId || index} sm={12} md={6} lg={4}>
               <Card style={{ width: "18rem" }} className="mb-4">
                 <Card.Body>
                   <Card.Title>{org.orgName}</Card.Title>
@@ -257,19 +262,23 @@ const PlaceOrder = ({cart, setCart}) => {
                   <Card.Text>Price: RM {pkg.packPrice}</Card.Text>
                   <Card.Text>Number of Trees: {pkg.numOfTree}</Card.Text>
                   <div className="d-flex align-items-center">
-                    <Button
-                      variant="outline-secondary"
-                      onClick={() => handleQuantityChange(pkg.packId, -1)}
-                    >
-                      -
-                    </Button>
-                    <span className="mx-2">{quantities[pkg.packId]}</span>
-                    <Button
-                      variant="outline-secondary"
-                      onClick={() => handleQuantityChange(pkg.packId, 1)}
-                    >
-                      +
-                    </Button>
+                    <ButtonGroup>
+                      <Button
+                        variant="outline-secondary"
+                        onClick={() => handleQuantityChange(pkg.packId, -1)}
+                      >
+                        -
+                      </Button>
+                      <Button variant="outlined-primary" disabled>
+                        {quantities[pkg.packId] || 0}
+                      </Button>
+                      <Button
+                        variant="outline-secondary"
+                        onClick={() => handleQuantityChange(pkg.packId, 1)}
+                      >
+                        +
+                      </Button>
+                    </ButtonGroup>
                   </div>
                   <Button
                     variant="primary"
@@ -344,7 +353,9 @@ const PlaceOrder = ({cart, setCart}) => {
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="success" onClick={handleProceedToCheckout}>Proceed to checkout</Button>
+          <Button variant="success" onClick={handleProceedToCheckout}>
+            Proceed to checkout
+          </Button>
         </Modal.Footer>
       </Modal>
     </Container>

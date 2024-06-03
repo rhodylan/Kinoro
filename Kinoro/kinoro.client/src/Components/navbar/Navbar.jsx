@@ -1,7 +1,7 @@
-import {useEffect, useState} from 'react';
+import {useEffect} from 'react';
 import {useNavigate} from 'react-router-dom';
 
-import {Navbar as BootstrapNavbar, Nav, NavDropdown, Button, Image} from 'react-bootstrap';
+import {Navbar as BootstrapNavbar, Nav, Button, Image} from 'react-bootstrap';
 import Kinoro from '../../assets/KINORO.png';
 
 const GeneralMenu = () => (
@@ -31,11 +31,8 @@ const LogReg = () => (
 );
 
 const Navbar = ({ isAuthenticated, setIsAuthenticated, user }) => {
-  const [toggleMenu, setToggleMenu] = useState(false);
   const usenavigate = useNavigate();
   const userData = JSON.parse(user);
-  const userId = userData?.userId;
-  const userRole = userData?.role;
 
   useEffect(() => {
     if (userData) {

@@ -48,7 +48,10 @@ const PDFTemplate = ({ order }) => {
             This is to note that {order.customer.custName} has successfully placed the order on {order.orderDateCreated}.
           </Text>
           <Text style={styles.subtext}>
-            Huge gratitude towards your actions on environmental sustainability.
+            <b>Your Description</b>
+          </Text>
+          <Text style={styles.subtext}>
+            {order.orderDesc}
           </Text>
         </View>
       </Page>

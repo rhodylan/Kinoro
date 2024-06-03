@@ -78,12 +78,21 @@ namespace Kinoro.Server.Service
         }
 
         // this method assign the teamID to the order
-        public void AssignTeamToOrder(string orderId, string teamId)
+        public void AssignTeamToOrder(string orderId, string teamId, OrderTracking orderTracking)
         {
             var filter = Builders<Order>.Filter.Eq("_id", orderId);
             var update = Builders<Order>.Update.Set("teamID", teamId);
 
             _order.UpdateOne(filter, update);
+
+            // Add order tracking
+            var existingOrder = _order.Find<Order>(order => order.OrderId == orderId).FirstOrDefault();
+            existingOrder.OrderTracking.Add(orderTracking);
+
+            var filter2 = Builders<Order>.Filter.Eq("_id", orderId);
+            var update2 = Builders<Order>.Update.Set("orderTracking", existingOrder.OrderTracking);
+
+            _order.UpdateOne(filter2, update2);
         }
 
         // this method complete order with image and coordinate
@@ -106,6 +115,14 @@ namespace Kinoro.Server.Service
                 var update = Builders<Order>.Update.Set("orderCoords", orderIn.OrderCoords);
                 _order.UpdateOne(filter, update);
             }
+
+            // add order tracking
+            existingOrder.OrderTracking.Add(orderIn.OrderTracking[0]);
+
+            var filter2 = Builders<Order>.Filter.Eq("_id", orderIn.OrderId);
+            var update2 = Builders<Order>.Update.Set("orderTracking", existingOrder.OrderTracking);
+
+            _order.UpdateOne(filter2, update2);
         }
 
         // method to email order created

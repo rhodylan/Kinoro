@@ -10,7 +10,7 @@ namespace Kinoro.Server.Service
         Order GetOrderByOrderId(string orderId);
         Order AddOrder(Order order);
         void UpdateOrderByOrderId(string orderId, Order orderIn);
-        void AssignTeamToOrder(string orderId, string teamId);
+        void AssignTeamToOrder(string orderId, string teamId, OrderTracking orderTracking);
         void CompleteOrder(Order orderIn);
         void DeleteOrderByOrgId(string orgId);
         void DeleteOrderByOrderId(string orderId);

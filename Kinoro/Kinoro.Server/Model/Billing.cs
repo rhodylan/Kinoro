@@ -11,6 +11,12 @@ namespace Kinoro.Server.Model
         [BsonElement("billId")]
         public string BillId { get; set; } = string.Empty;
 
+        [BsonElement("billStatus")]
+        public string BillStatus { get; set; } = string.Empty;
+
+        [BsonElement("paymentIntentId")]
+        public string PaymentIntentId { get; set; } = string.Empty;
+
         [BsonElement("order")]
         public Order Order { get; set; } = new Order();
     }

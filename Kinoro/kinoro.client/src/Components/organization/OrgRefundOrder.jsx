@@ -6,12 +6,12 @@ import { MdOutlinePending, MdCancel } from "react-icons/md"
 
 const OrgRefundOrder = ({ isAuthenticated, user }) => {
   const [orgInfo, setOrgInfo] = useState({});
+  const [billInfo, setBillInfo] = useState({});
   const [refundList, setRefundList] = useState([]);
   const [filterType, setFilterType] = useState("all");
 
   var userData = JSON.parse(user);
   var userId = userData?.userId;
-  var userRole = userData?.role;
 
   useEffect(() => {
     // fetch orgInfo
@@ -77,6 +77,8 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
     }
   }, [orgInfo]);
 
+  //get
+
   const handleCancelRefund = async (refundId) => {
     const cancelRefundData = {
       refundId: refundId,
@@ -132,13 +134,57 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
 
   // implement stripe to refund order
   const handleRefundOrder = async (refundId) => {
-    const proceedRefundData = {
-      refundId: refundId,
-      order: refundList.find((refund) => refund.refundId === refundId).order,
-      refundStatus: "completed",
-    };
+    try {
+      const proceedRefundData = {
+        refundId: refundId,
+        order: refundList.find((refund) => refund.refundId === refundId).order,
+        refundStatus: "completed",
+      };
 
-    try{
+      // Fetch the associated bill based on the orderId
+      const billResponse = await fetch(
+        `https://localhost:7027/api/Billing/${proceedRefundData.order.orderId}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (!billResponse.ok) {
+        const billData = await billResponse.json();
+        throw new Error(billData.message);
+      }
+
+      const billInfo = await billResponse.json();
+
+      // Prepare data for Stripe refund
+      const stripeRefundData = {
+        paymentIntentId: billInfo.paymentIntentId,
+        amount: proceedRefundData.order.totalPrice * 100,
+      };
+
+      // Call Stripe refund endpoint
+      const stripeResponse = await fetch(
+        `https://localhost:7027/api/StripePayment/refund-payment`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(stripeRefundData),
+        }
+      );
+
+      if (!stripeResponse.ok) {
+        const stripeData = await stripeResponse.json();
+        throw new Error(stripeData.message);
+      }
+
+      alert("Successfully refunded on Stripe.");
+
+      // Update refund status in your backend
       const response = await fetch(
         `https://localhost:7027/api/Refund/${refundId}`,
         {
@@ -150,40 +196,26 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
         }
       );
 
-      // Check if the response body is empty or not
-      const responseText = await response.text();
-      let data;
-      try {
-        data = responseText ? JSON.parse(responseText) : null;
-      } catch (e) {
-        data = null; // Handle invalid JSON response
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message);
       }
 
-      if (response.ok) {
-        if (data && data.message) {
-          alert(data.message);
-        } else {
-          alert("Refund completed.");
-        }
-        setRefundList((prev) =>
-          prev.map((refund) =>
-            refund.refundId === refundId
-              ? { ...refund, refundStatus: "completed" }
-              : refund
-          )
-        );
-      } else {
-        if (data && data.message) {
-          alert(data.message);
-        } else {
-          alert("Failed to refund. Please try again.");
-        }
-      }
+      alert("Refund completed.");
+
+      // Update refund status in your UI
+      setRefundList((prev) =>
+        prev.map((refund) =>
+          refund.refundId === refundId
+            ? { ...refund, refundStatus: "completed" }
+            : refund
+        )
+      );
     } catch (error) {
       console.error("Error:", error);
       alert("An error occurred. Please try again");
     }
-  }
+  };
 
   const handleDeleteRefund = async (refundId) => {
     try {
@@ -196,7 +228,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
           },
         }
       );
-  
+
       // Check if the response body is empty
       const responseText = await response.text();
       let data;
@@ -205,7 +237,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
       } catch (e) {
         data = null; // Handle invalid JSON response
       }
-  
+
       if (response.ok) {
         if (data && data.message) {
           alert(data.message);
@@ -227,7 +259,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
       alert("An error occurred. Please try again");
     }
   };
-  
+
   const filteredRefund = refundList.filter((refund) => {
     if (filterType === "all") {
       return true;
@@ -312,7 +344,11 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
                     >
                       Cancel Refund
                     </Button>
-                    <Button variant="primary" className="mx-2" onClick={() => handleRefundOrder(refund.refundId)}>
+                    <Button
+                      variant="primary"
+                      className="mx-2"
+                      onClick={() => handleRefundOrder(refund.refundId)}
+                    >
                       Refund Order
                     </Button>
                   </td>

@@ -1,5 +1,6 @@
 ﻿using Kinoro.Server.Model;
 using Kinoro.Server.Model.DatabaseSettings;
+using Kinoro.Server.Model.OrderModel;
 using MongoDB.Driver;
 
 namespace Kinoro.Server.Service
@@ -28,12 +29,11 @@ namespace Kinoro.Server.Service
             return listBillings;
         }
 
-        public List<Billing> GetAllBillingsByOrderId(string orderId)
+        public Billing GetBillingByOrderId(string orderId)
         {
-            var filter = Builders<Billing>.Filter.Eq(billing => billing.Order.OrderId, orderId);
-            var listBillings = _billing.Find(filter).ToList();
+            var getBilling = _billing.Find<Billing>(billing => billing.Order.OrderId == orderId).FirstOrDefault();
 
-            return listBillings;
+            return getBilling;
         }
 
         public Billing GetBillingByBillId(string billId)
@@ -41,6 +41,58 @@ namespace Kinoro.Server.Service
             var getBilling = _billing.Find<Billing>(billing => billing.BillId == billId).FirstOrDefault();
 
             return getBilling;
+        }
+
+        public void UpdateBillingOrderStatus(string orderId, Order orderIn)
+        {
+            var filter = Builders<Billing>.Filter.Eq(billing => billing.Order.OrderId, orderId);
+            var update = Builders<Billing>.Update.Set(billing => billing.BillStatus, orderIn.OrderStatus);
+
+            _billing.UpdateOne(filter, update);
+        }
+
+        public void UpdateBillingAssignOrder(string orderId, string teamId, OrderTracking orderTracking)
+        {
+            var filter = Builders<Billing>.Filter.Eq(billing => billing.Order.OrderId, orderId);
+
+            // Update the teamID
+            var update = Builders<Billing>.Update.Set(billing => billing.Order.TeamId, teamId);
+
+            _billing.UpdateOne(filter, update);
+
+            // Add the order tracking
+            update = Builders<Billing>.Update.Push(billing => billing.Order.OrderTracking, orderTracking);
+
+            _billing.UpdateOne(filter, update);
+        }
+
+        public void UpdateBillingCompleteOrder(string orderId, Order orderIn)
+        {
+            var existingBilling = _billing.Find<Billing>(billing => billing.Order.OrderId == orderId).FirstOrDefault();
+
+            // check if the orderImg is different
+            if (existingBilling.Order.OrderImage != orderIn.OrderImage)
+            {
+                var filter = Builders<Billing>.Filter.Eq(billing => billing.Order.OrderId, orderId);
+                var update = Builders<Billing>.Update.Set(billing => billing.Order.OrderImage, orderIn.OrderImage);
+
+                _billing.UpdateOne(filter, update);
+            }
+
+            // check if the orderCoords is different
+            if (existingBilling.Order.OrderCoords != orderIn.OrderCoords)
+            {
+                var filter = Builders<Billing>.Filter.Eq(billing => billing.Order.OrderId, orderId);
+                var update = Builders<Billing>.Update.Set(billing => billing.Order.OrderCoords, orderIn.OrderCoords);
+
+                _billing.UpdateOne(filter, update);
+            }
+
+            // Add order tracking
+            var filter2 = Builders<Billing>.Filter.Eq(billing => billing.Order.OrderId, orderId);
+            var update2 = Builders<Billing>.Update.Push(billing => billing.Order.OrderTracking, orderIn.OrderTracking[0]);
+
+            _billing.UpdateOne(filter2, update2);
         }
 
         public void DeleteBillingByBillingId(string billingId)
