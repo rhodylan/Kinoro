@@ -46,13 +46,16 @@ namespace Kinoro.Server.Service
             var bodyBuilder = new BodyBuilder();
             bodyBuilder.TextBody = body;
 
+            // Image file path
+            var fileExtension = Path.GetExtension(imageFile.FileName);
+
             // Attach the image file
             if (imageFile != null && imageFile.Length > 0)
             {
                 using (var imageStream = imageFile.OpenReadStream())
                 {
                     imageStream.Position = 0; // Reset stream position
-                    bodyBuilder.Attachments.Add(imageFile.FileName, imageStream, ContentType.Parse(imageFile.ContentType));
+                    bodyBuilder.Attachments.Add($"{orderId}-image{fileExtension}", imageStream, ContentType.Parse(imageFile.ContentType));
                 }
             }
 

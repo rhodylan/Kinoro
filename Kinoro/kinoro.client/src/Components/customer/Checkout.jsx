@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { BrowserRouter as Router, Route, useNavigate } from "react-router-dom";
-import { Container, Card, Button, Form, Row, Col } from "react-bootstrap";
+import { Container, Card, Button, Form, Row, Col, Spinner } from "react-bootstrap";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import PaymentForm from "./PaymentForm";
@@ -13,6 +14,8 @@ const Checkout = ({ cart, setCart }) => {
   const [customerDesc, setCustomerDesc] = useState("");
   const [isOrderPlaced, setIsOrderPlaced] = useState(false);
   const [paymentIntent, setPaymentIntent] = useState(null);
+  const [orderInfo, setOrderInfo] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const navigate = useNavigate();
 
@@ -25,6 +28,7 @@ const Checkout = ({ cart, setCart }) => {
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
 
     const orders = {
       packageDetails: Object.values(cart).map((item) => {
@@ -70,6 +74,7 @@ const Checkout = ({ cart, setCart }) => {
       if(response.ok) {
         alert("Order is placed! Proceeding to payment...");
         setIsOrderPlaced(true);
+        setOrderInfo(data);
         setCart({}); //empty the cart
       } else {
         alert(data.message);
@@ -78,8 +83,61 @@ const Checkout = ({ cart, setCart }) => {
     } catch (error) {
       console.error("Error:", error);
       alert("An error occurred. Please try again");
+    } finally {
+      setIsSubmitting(false);
     }
   };
+
+  const handlePaymentSuccess = async (paymentIntentId) => {
+    const billing = {
+      billStatus: "paid",
+      paymentIntentId: paymentIntentId,
+      order: orderInfo,
+    }
+
+    const stripeInvoice = {
+      custName: customerName,
+      custEmail: customerEmail,
+      amount: paymentIntent, // convert to cents (stripe requirement)
+      description: `Invoice for order ${orderInfo.orderId}`
+    }
+
+    try {
+      const response = await fetch(`https://localhost:7027/api/Billing`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(billing),
+      });
+
+      if (response.ok) {
+        alert("Order is paid successfully!");
+
+        // call to send invoice to customer
+        const invoiceResponse = await fetch(`https://localhost:7027/api/StripePayment/send-invoice`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(stripeInvoice),
+        });
+
+        if (invoiceResponse.ok) {
+          alert("Invoice has been sent to your email.");
+        } else {
+          alert("An error occurred while sending invoice.");
+        }
+
+        navigate("/");
+      } else {
+        alert("An error occurred. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("An error occurred. Please try again.");
+    }
+  }
 
   return (
     <Container className="mt-5">
@@ -147,23 +205,38 @@ const Checkout = ({ cart, setCart }) => {
                 onChange={(e) => setCustomerDesc(e.target.value)}
               />
             </Form.Group>
-            <Button type="submit" variant="success" className="my-2">
-              Submit and proceed to payment
+            <Button
+              type="submit"
+              variant="success"
+              className="my-2"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <Spinner
+                    animation="border"
+                    size="sm"
+                    className="me-2"
+                  />
+                  Submitting...
+                </>
+              ) : (
+                "Submit and proceed to payment"
+              )}
             </Button>
           </Form>
         </>
       ) : (
         <div className="my-4">
           <Elements stripe={stripePromise}>
-          <PaymentForm
-            amount={paymentIntent} // convert to cents
-            custName={customerName}
-            custEmail={customerEmail}
-            onSuccess={() => alert("Payment Successful!")}
-          />
-        </Elements>
+            <PaymentForm
+              amount={paymentIntent} // convert to cents
+              custName={customerName}
+              custEmail={customerEmail}
+              onSuccess={handlePaymentSuccess}
+            />
+          </Elements>
         </div>
-        
       )}
     </Container>
   );

@@ -12,18 +12,18 @@ namespace Kinoro.Server.Controllers
     {
         private readonly IOrderService orderService;
         private readonly ICustomerService customerService;
-        private readonly IBillingService billingService;
         private readonly ICoordinateService coordinateService;
+        private readonly IBillingService billingService;
         private readonly IBlobService blobService;
         private readonly IEmailService emailService;
         private readonly ICertificateService certificateService;
         
-        public OrderController(IOrderService orderService, ICustomerService customerService, IBillingService billingService, ICoordinateService coordinateService, IBlobService blobService, IEmailService emailService, ICertificateService certificateService)
+        public OrderController(IOrderService orderService, ICustomerService customerService, ICoordinateService coordinateService, IBillingService billingService, IBlobService blobService, IEmailService emailService, ICertificateService certificateService)
         {
             this.orderService = orderService;
             this.customerService = customerService;
-            this.billingService = billingService;
             this.coordinateService = coordinateService;
+            this.billingService = billingService;
             this.blobService = blobService;
             this.emailService = emailService;
             this.certificateService = certificateService;
@@ -133,7 +133,7 @@ namespace Kinoro.Server.Controllers
             emailService.EmailUser(order.Customer.CustEmail, subject, body);
             orderService.AddOrder(order);
 
-            return Ok(new {message = "Order created successfully.", order });
+            return order;
         }
 
         [HttpPut("{orderId}")]
@@ -174,9 +174,10 @@ namespace Kinoro.Server.Controllers
                 TrackDate = DateTime.Now.ToString("dd-MM-yyyy"),
             };
 
-            existingOrder.OrderTracking.Add(orderTracking);
+            orderService.AssignTeamToOrder(orderId, teamId, orderTracking);
 
-            orderService.AssignTeamToOrder(orderId, teamId);
+            // update on the billing service
+            billingService.UpdateBillingAssignOrder(orderId, teamId, orderTracking);
 
             return Ok(new {message = "Order assigned successfully.", order });
         }
@@ -247,6 +248,10 @@ namespace Kinoro.Server.Controllers
             orderService.CompleteOrder(existingOrder);
             orderService.UpdateOrderByOrderId(orderId, existingOrder);
             coordinateService.AddCoordinate(orderCoords);
+
+            // update on the billing service
+            billingService.UpdateBillingCompleteOrder(orderId, existingOrder);
+            billingService.UpdateBillingOrderStatus(orderId, existingOrder);
 
             return Ok(new { message = "Order completed successfully!" });
         }

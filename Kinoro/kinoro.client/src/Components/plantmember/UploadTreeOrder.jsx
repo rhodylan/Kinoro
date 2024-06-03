@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import axios from 'axios';
-import { Container, Table, Button, Modal, Form } from "react-bootstrap";
+import { Container, Table, Button, Modal, Form, Spinner } from "react-bootstrap";
 import { pdf } from "@react-pdf/renderer";
 import CertTemplate from "./CertTemplate";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import LoadingSpinner from "../../containers/loadingSpinner/LoadingSpinner";
 
 const UploadTreeOrderContent = ({ plantInfo, loading }) => {
   const [orderInfoList, setOrderInfoList] = useState([]);
@@ -12,6 +13,7 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
   const [coordinates, setCoordinates] = useState("");
   const [image, setImage] = useState(null);
   const [filterType, setFilterType] = useState("all");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (loading) return;
@@ -89,6 +91,7 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
 
   const completeTreeOrder = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
 
     const orderCoords = {
       latitude: coordinates.split(",")[0].trim(),
@@ -129,6 +132,9 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
     } catch (error) {
       console.error("Error:", error);
       alert("An error occurred. Please try again.");
+    } finally {
+      setSubmitting(false);
+      setProofModal(false);
     }
   };
 
@@ -160,17 +166,17 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
           onClick={() => setFilterType("pending")}
           className="mx-2"
         >
-          <FaTimesCircle/> Pending orders
+          <FaTimesCircle /> Pending orders
         </Button>
         <Button
           variant={filterType === "completed" ? "success" : "outline-success"}
           onClick={() => setFilterType("completed")}
           className="mx-2"
         >
-          <FaCheckCircle/> Completed orders
+          <FaCheckCircle /> Completed orders
         </Button>
       </div>
-    
+
       {filteredOrders.length > 0 ? (
         <Table striped bordered hover>
           <thead>
@@ -230,8 +236,20 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
               <Button variant="secondary" onClick={getCurrentCoordinates}>
                 Get Current Coordinates
               </Button>
-              <Button variant="primary" type="submit" className="mx-2">
-                Submit
+              <Button
+                variant="primary"
+                type="submit"
+                className="mx-2"
+                disabled={submitting}
+              >
+                {submitting ? (
+                  <>
+                    <Spinner animation="border" size="sm" className="me-2" />
+                    Uploading...
+                  </>
+                ) : (
+                  "Submit"
+                )}
               </Button>
             </div>
           </Form>
@@ -284,7 +302,11 @@ const UploadTreeOrder = ({ user }) => {
 
   return (
     <div>
-      <UploadTreeOrderContent plantInfo={plantInfo} loading={loading} />
+      {loading ? (
+        <LoadingSpinner />
+      ) : (
+        <UploadTreeOrderContent plantInfo={plantInfo} loading={loading} />
+      )}
     </div>
   );
 };

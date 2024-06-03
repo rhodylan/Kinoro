@@ -24,6 +24,7 @@ const PaymentForm = ({ amount, custName, custEmail, onSuccess }) => {
       });
 
       const clientSecret = data.clientSecret;
+      const paymentIntentId = data.paymentIntentId;
       const cardElement = elements.getElement(CardElement);
 
       const paymentResult = await stripe.confirmCardPayment(clientSecret, {
@@ -42,7 +43,7 @@ const PaymentForm = ({ amount, custName, custEmail, onSuccess }) => {
         setError(paymentResult.error.message);
       } else {
         if (paymentResult.paymentIntent.status === "succeeded") {
-          onSuccess();
+          onSuccess(paymentIntentId);
           navigate("/");
         }
       }
