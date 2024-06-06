@@ -1,14 +1,16 @@
 import React, { useState } from 'react'
 
-import { Container, Form, Button } from 'react-bootstrap'
+import { Container, Form, Button, Spinner } from 'react-bootstrap'
 
 const RefundOrder = () => {
   const [orderId, setOrderId] = useState("");
   const [refundReasons, setRefundReasons] = useState("");
   const [orderDetails, setOrderDetails] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmitRefund = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
 
     try {
       //check the order details and if the orderStatus is completed, then return
@@ -50,6 +52,8 @@ const RefundOrder = () => {
       }
     } catch (error) {
       console.error("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -71,7 +75,7 @@ const RefundOrder = () => {
             onChange={(e) => setOrderId(e.target.value)}
           />
         </Form.Group>
-        <Form.Group controlId="refundDesc" className='my-2'>
+        <Form.Group controlId="refundDesc" className="my-2">
           <Form.Label>Refund Description</Form.Label>
           <Form.Control
             as="textarea"
@@ -81,8 +85,15 @@ const RefundOrder = () => {
             onChange={(e) => setRefundReasons(e.target.value)}
           />
         </Form.Group>
-        <Button variant="primary" type="submit">
-          Submit
+        <Button variant="primary" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <Spinner animation="border" size="sm" className="me-2" />
+              Submitting...
+            </>
+          ) : (
+            "Submit"
+          )}
         </Button>
       </Form>
     </Container>

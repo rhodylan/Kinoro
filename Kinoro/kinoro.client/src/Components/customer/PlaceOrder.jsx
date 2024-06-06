@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Route, useNavigate} from 'react-router-dom'
 
 import {Container, Row, Card, Col, Button, Form, InputGroup, Modal, ButtonGroup} from 'react-bootstrap'
-import {FaSearch, FaShoppingCart} from 'react-icons/fa'
+import {FaSearch, FaShoppingCart, FaEdit, FaTrash} from 'react-icons/fa'
 
 const PlaceOrder = ({cart, setCart}) => {
   const [orgList, setOrgList] = useState([{}]);
@@ -305,44 +305,54 @@ const PlaceOrder = ({cart, setCart}) => {
           {cartItemCount > 0 ? (
             Object.values(cart).map((item, index) => (
               <Card key={item._id || index} className="mb-3">
-                <InputGroup>
-                  <Card.Body>
-                    <Card.Title>{item.packName}</Card.Title>
-                    <Card.Text>{item.packDesc}</Card.Text>
-                    <Card.Text>Price: RM {item.packPrice}</Card.Text>
-                    <Card.Text>Quantity: {item.quantity}</Card.Text>
-                    <Card.Text>
-                      Total: RM {item.packPrice * item.quantity}
-                    </Card.Text>
-                    <div className="d-flex align-items-center">
+                <Card.Body>
+                  <Card.Title>{item.packName}</Card.Title>
+                  <Card.Text>{item.packDesc}</Card.Text>
+                  <Card.Text>Price: RM {item.packPrice}</Card.Text>
+                  <Card.Text>Quantity: {item.quantity}</Card.Text>
+                  <Card.Text>
+                    Total: RM {item.packPrice * item.quantity}
+                  </Card.Text>
+                  <div className="d-flex align-items-center">
+                    <ButtonGroup>
                       <Button
                         variant="outline-secondary"
                         onClick={() => handleQuantityChange(item.packId, -1)}
                       >
                         -
                       </Button>
-                      <span className="mx-2">{quantities[item.packId]}</span>
+                      <Button variant="outlined-primary" disabled>
+                        {quantities[item.packId] || 0}
+                      </Button>
                       <Button
                         variant="outline-secondary"
                         onClick={() => handleQuantityChange(item.packId, 1)}
                       >
                         +
                       </Button>
-                    </div>
-                  </Card.Body>
-                  <Button
-                    variant="primary"
+                    </ButtonGroup>
+                  </div>
+                </Card.Body>
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "10px",
+                    right: "10px",
+                    display: "flex",
+                    gap: "10px",
+                  }}
+                >
+                  <FaEdit
+                    size={20}
+                    style={{ cursor: "pointer", color: "blue" }}
                     onClick={() => handleUpdateCart(item.packId)}
-                  >
-                    Update
-                  </Button>
-                  <Button
-                    variant="danger"
+                  />
+                  <FaTrash
+                    size={20}
+                    style={{ cursor: "pointer", color: "red" }}
                     onClick={() => handleRemoveFromCart(item.packId)}
-                  >
-                    Remove
-                  </Button>
-                </InputGroup>
+                  />
+                </div>
               </Card>
             ))
           ) : (

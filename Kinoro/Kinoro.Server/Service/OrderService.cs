@@ -117,7 +117,7 @@ namespace Kinoro.Server.Service
             }
 
             // add order tracking
-            existingOrder.OrderTracking.Add(orderIn.OrderTracking[0]);
+            existingOrder.OrderTracking.Add(orderIn.OrderTracking[2]);
 
             var filter2 = Builders<Order>.Filter.Eq("_id", orderIn.OrderId);
             var update2 = Builders<Order>.Update.Set("orderTracking", existingOrder.OrderTracking);

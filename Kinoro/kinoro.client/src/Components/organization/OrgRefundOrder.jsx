@@ -1,34 +1,28 @@
-import React, { useState, useEffect } from 'react'
-
-import { Container, Table, Button } from 'react-bootstrap'
-import { FaCheckCircle } from "react-icons/fa"
-import { MdOutlinePending, MdCancel } from "react-icons/md"
+import React, { useState, useEffect } from "react";
+import { Container, Table, Button, Spinner } from "react-bootstrap";
+import { FaCheckCircle } from "react-icons/fa";
+import { MdOutlinePending, MdCancel } from "react-icons/md";
 
 const OrgRefundOrder = ({ isAuthenticated, user }) => {
   const [orgInfo, setOrgInfo] = useState({});
-  const [billInfo, setBillInfo] = useState({});
   const [refundList, setRefundList] = useState([]);
   const [filterType, setFilterType] = useState("all");
+  const [loadingStates, setLoadingStates] = useState({});
 
-  var userData = JSON.parse(user);
-  var userId = userData?.userId;
+  const userData = JSON.parse(user);
+  const userId = userData?.userId;
 
   useEffect(() => {
-    // fetch orgInfo
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
           `https://localhost:7027/api/Organization/${userId}`,
           {
             method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-            },
+            headers: { "Content-Type": "application/json" },
           }
         );
-
         const data = await response.json();
-
         if (response.ok) {
           setOrgInfo(data);
         } else {
@@ -39,28 +33,22 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
         alert("An error occurred. Please try again");
       }
     };
-
     if (isAuthenticated) {
       fetchOrgInfo();
     }
   }, [isAuthenticated, userId]);
 
   useEffect(() => {
-    // get all refund based on orgId
     const fetchRefund = async () => {
       try {
         const response = await fetch(
           `https://localhost:7027/api/Refund?orgId=${orgInfo.orgId}`,
           {
             method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-            },
+            headers: { "Content-Type": "application/json" },
           }
         );
-
         const data = await response.json();
-
         if (response.ok) {
           setRefundList(data);
         } else {
@@ -71,47 +59,39 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
         alert("An error occurred. Please try again");
       }
     };
-
-    if (orgInfo) {
+    if (orgInfo.orgId) {
       fetchRefund();
     }
-  }, [orgInfo]);
+  }, [orgInfo.orgId]);
 
-  //get
+  const updateLoadingState = (refundId, key, value) => {
+    setLoadingStates((prev) => ({
+      ...prev,
+      [refundId]: {
+        ...prev[refundId],
+        [key]: value,
+      },
+    }));
+  };
 
   const handleCancelRefund = async (refundId) => {
-    const cancelRefundData = {
-      refundId: refundId,
-      refundStatus: "cancelled",
-    };
-
+    updateLoadingState(refundId, "isCancelSubmitting", true);
+    const cancelRefundData = { refundId, refundStatus: "cancelled" };
     try {
       const response = await fetch(
         `https://localhost:7027/api/Refund/${refundId}`,
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(cancelRefundData),
         }
       );
 
-      // Check if the response body is empty or not
       const responseText = await response.text();
-      let data;
-      try {
-        data = responseText ? JSON.parse(responseText) : null;
-      } catch (e) {
-        data = null; // Handle invalid JSON response
-      }
+      const data = responseText ? JSON.parse(responseText) : null;
 
       if (response.ok) {
-        if (data && data.message) {
-          alert(data.message);
-        } else {
-          alert("Refund cancelled successfully.");
-        }
+        alert(data?.message || "Refund cancelled successfully.");
         setRefundList((prev) =>
           prev.map((refund) =>
             refund.refundId === refundId
@@ -120,35 +100,33 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
           )
         );
       } else {
-        if (data && data.message) {
-          alert(data.message);
-        } else {
-          alert("Failed to cancel the refund. Please try again.");
-        }
+        alert(
+          data?.message || "Failed to cancel the refund. Please try again."
+        );
       }
     } catch (error) {
       console.error("Error:", error);
       alert("An error occurred. Please try again");
+    } finally {
+      updateLoadingState(refundId, "isCancelSubmitting", false);
     }
   };
 
-  // implement stripe to refund order
   const handleRefundOrder = async (refundId) => {
+    updateLoadingState(refundId, "isSubmitting", true);
     try {
+      const refund = refundList.find((refund) => refund.refundId === refundId);
       const proceedRefundData = {
-        refundId: refundId,
-        order: refundList.find((refund) => refund.refundId === refundId).order,
+        refundId,
+        order: refund.order,
         refundStatus: "completed",
       };
 
-      // Fetch the associated bill based on the orderId
       const billResponse = await fetch(
         `https://localhost:7027/api/Billing/${proceedRefundData.order.orderId}`,
         {
           method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
         }
       );
 
@@ -159,20 +137,16 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
 
       const billInfo = await billResponse.json();
 
-      // Prepare data for Stripe refund
       const stripeRefundData = {
         paymentIntentId: billInfo.paymentIntentId,
         amount: proceedRefundData.order.totalPrice * 100,
       };
 
-      // Call Stripe refund endpoint
       const stripeResponse = await fetch(
         `https://localhost:7027/api/StripePayment/refund-payment`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(stripeRefundData),
         }
       );
@@ -184,14 +158,11 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
 
       alert("Successfully refunded on Stripe.");
 
-      // Update refund status in your backend
       const response = await fetch(
         `https://localhost:7027/api/Refund/${refundId}`,
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(proceedRefundData),
         }
       );
@@ -203,7 +174,6 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
 
       alert("Refund completed.");
 
-      // Update refund status in your UI
       setRefundList((prev) =>
         prev.map((refund) =>
           refund.refundId === refundId
@@ -214,49 +184,40 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
     } catch (error) {
       console.error("Error:", error);
       alert("An error occurred. Please try again");
+    } finally {
+      updateLoadingState(refundId, "isSubmitting", false);
     }
   };
 
   const handleDeleteRefund = async (refundId) => {
+    updateLoadingState(refundId, "isDeleteSubmitting", true);
     try {
       const response = await fetch(
         `https://localhost:7027/api/Refund/${refundId}`,
         {
           method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
         }
       );
 
-      // Check if the response body is empty
       const responseText = await response.text();
-      let data;
-      try {
-        data = responseText ? JSON.parse(responseText) : null;
-      } catch (e) {
-        data = null; // Handle invalid JSON response
-      }
+      const data = responseText ? JSON.parse(responseText) : null;
 
       if (response.ok) {
-        if (data && data.message) {
-          alert(data.message);
-        } else {
-          alert("Refund deleted successfully.");
-        }
+        alert(data?.message || "Refund deleted successfully.");
         setRefundList((prev) =>
           prev.filter((refund) => refund.refundId !== refundId)
         );
       } else {
-        if (data && data.message) {
-          alert(data.message);
-        } else {
-          alert("Failed to delete the refund. Please try again.");
-        }
+        alert(
+          data?.message || "Failed to delete the refund. Please try again."
+        );
       }
     } catch (error) {
       console.error("Error:", error);
       alert("An error occurred. Please try again");
+    } finally {
+      updateLoadingState(refundId, "isDeleteSubmitting", false);
     }
   };
 
@@ -341,15 +302,41 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
                     <Button
                       variant="danger"
                       onClick={() => handleCancelRefund(refund.refundId)}
+                      disabled={
+                        loadingStates[refund.refundId]?.isCancelSubmitting
+                      }
                     >
-                      Cancel Refund
+                      {loadingStates[refund.refundId]?.isCancelSubmitting ? (
+                        <>
+                          <Spinner
+                            animation="border"
+                            size="sm"
+                            className="me-2"
+                          />
+                          Cancelling refund...
+                        </>
+                      ) : (
+                        "Cancel refund"
+                      )}
                     </Button>
                     <Button
                       variant="primary"
                       className="mx-2"
                       onClick={() => handleRefundOrder(refund.refundId)}
+                      disabled={loadingStates[refund.refundId]?.isSubmitting}
                     >
-                      Refund Order
+                      {loadingStates[refund.refundId]?.isSubmitting ? (
+                        <>
+                          <Spinner
+                            animation="border"
+                            size="sm"
+                            className="me-2"
+                          />
+                          Refunding order...
+                        </>
+                      ) : (
+                        "Refund Order"
+                      )}
                     </Button>
                   </td>
                 ) : refund.refundStatus === "cancelled" ? (
@@ -357,8 +344,22 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
                     <Button
                       variant="danger"
                       onClick={() => handleDeleteRefund(refund.refundId)}
+                      disabled={
+                        loadingStates[refund.refundId]?.isDeleteSubmitting
+                      }
                     >
-                      Delete Refund
+                      {loadingStates[refund.refundId]?.isDeleteSubmitting ? (
+                        <>
+                          <Spinner
+                            animation="border"
+                            size="sm"
+                            className="me-2"
+                          />
+                          Deleting refund...
+                        </>
+                      ) : (
+                        "Delete Refund"
+                      )}
                     </Button>
                   </td>
                 ) : null}
@@ -371,6 +372,6 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
       )}
     </Container>
   );
-}
+};
 
-export default OrgRefundOrder
+export default OrgRefundOrder;
