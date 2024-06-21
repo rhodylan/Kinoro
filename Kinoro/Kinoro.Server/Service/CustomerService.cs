@@ -6,7 +6,7 @@ namespace Kinoro.Server.Service
 {
     public class CustomerService : ICustomerService
     {
-private readonly IMongoCollection<Customer> _customers;
+        private readonly IMongoCollection<Customer> _customers;
 
         public CustomerService(ICustomerCollectionSettings settings, IMongoDatabaseSettings db, IMongoClient mongoClient)
         {

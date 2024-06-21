@@ -51,7 +51,7 @@ const RefundOrder = () => {
         alert(data.message);
       }
     } catch (error) {
-      console.error("An unexpected error occurred. Please try again.");
+      console.error("Fail to get desired page. Please try again");
     } finally {
       setIsSubmitting(false);
     }

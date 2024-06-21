@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Container, Table, Button, Spinner } from "react-bootstrap";
+import { Container, Table, Button, Spinner, Pagination } from "react-bootstrap";
 import { FaCheckCircle } from "react-icons/fa";
 import { MdOutlinePending, MdCancel } from "react-icons/md";
 
@@ -8,11 +8,14 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
   const [refundList, setRefundList] = useState([]);
   const [filterType, setFilterType] = useState("all");
   const [loadingStates, setLoadingStates] = useState({});
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   const userData = JSON.parse(user);
   const userId = userData?.userId;
 
   useEffect(() => {
+    if (!isAuthenticated) return;
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
@@ -39,6 +42,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
   }, [isAuthenticated, userId]);
 
   useEffect(() => {
+    if (!orgInfo.orgId) return;
     const fetchRefund = async () => {
       try {
         const response = await fetch(
@@ -233,6 +237,13 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
     }
   });
 
+  const totalPages = Math.ceil(filteredRefund.length / itemsPerPage);
+  const displayedRefund = filteredRefund.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+
   return (
     <Container className="mt-5">
       <h3>Refund Order</h3>
@@ -271,102 +282,115 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
         </Button>
       </div>
 
-      {filteredRefund.length > 0 ? (
-        <Table striped bordered hover>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Refund ID</th>
-              <th>Order ID</th>
-              <th>Customer Name</th>
-              <th>Amount</th>
-              <th>Refund Status</th>
-              {filteredRefund.some(
-                (refund) =>
-                  refund.refundStatus === "pending" ||
-                  refund.refundStatus === "cancelled"
-              ) && <th>Action</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {filteredRefund.map((refund, index) => (
-              <tr key={refund.refundId || index}>
-                <td>{index + 1}</td>
-                <td>{refund.refundId}</td>
-                <td>{refund.order.orderId}</td>
-                <td>{refund.order.customer.custName}</td>
-                <td>RM {refund.order.totalPrice}</td>
-                <td>{refund.refundStatus}</td>
-                {refund.refundStatus === "pending" ? (
-                  <td>
-                    <Button
-                      variant="danger"
-                      onClick={() => handleCancelRefund(refund.refundId)}
-                      disabled={
-                        loadingStates[refund.refundId]?.isCancelSubmitting
-                      }
-                    >
-                      {loadingStates[refund.refundId]?.isCancelSubmitting ? (
-                        <>
-                          <Spinner
-                            animation="border"
-                            size="sm"
-                            className="me-2"
-                          />
-                          Cancelling refund...
-                        </>
-                      ) : (
-                        "Cancel refund"
-                      )}
-                    </Button>
-                    <Button
-                      variant="primary"
-                      className="mx-2"
-                      onClick={() => handleRefundOrder(refund.refundId)}
-                      disabled={loadingStates[refund.refundId]?.isSubmitting}
-                    >
-                      {loadingStates[refund.refundId]?.isSubmitting ? (
-                        <>
-                          <Spinner
-                            animation="border"
-                            size="sm"
-                            className="me-2"
-                          />
-                          Refunding order...
-                        </>
-                      ) : (
-                        "Refund Order"
-                      )}
-                    </Button>
-                  </td>
-                ) : refund.refundStatus === "cancelled" ? (
-                  <td>
-                    <Button
-                      variant="danger"
-                      onClick={() => handleDeleteRefund(refund.refundId)}
-                      disabled={
-                        loadingStates[refund.refundId]?.isDeleteSubmitting
-                      }
-                    >
-                      {loadingStates[refund.refundId]?.isDeleteSubmitting ? (
-                        <>
-                          <Spinner
-                            animation="border"
-                            size="sm"
-                            className="me-2"
-                          />
-                          Deleting refund...
-                        </>
-                      ) : (
-                        "Delete Refund"
-                      )}
-                    </Button>
-                  </td>
-                ) : null}
+      {displayedRefund.length > 0 ? (
+        <>
+          <Table striped bordered hover>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Refund ID</th>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Amount</th>
+                <th>Refund Status</th>
+                {displayedRefund.some(
+                  (refund) =>
+                    refund.refundStatus === "pending" ||
+                    refund.refundStatus === "cancelled"
+                ) && <th>Action</th>}
               </tr>
+            </thead>
+            <tbody>
+              {displayedRefund.map((refund, index) => (
+                <tr key={refund.refundId || index}>
+                  <td>{index + 1}</td>
+                  <td>{refund.refundId}</td>
+                  <td>{refund.order.orderId}</td>
+                  <td>{refund.order.customer.custName}</td>
+                  <td>RM {refund.order.totalPrice}</td>
+                  <td>{refund.refundStatus}</td>
+                  {refund.refundStatus === "pending" ? (
+                    <td>
+                      <Button
+                        variant="danger"
+                        onClick={() => handleCancelRefund(refund.refundId)}
+                        disabled={
+                          loadingStates[refund.refundId]?.isCancelSubmitting
+                        }
+                      >
+                        {loadingStates[refund.refundId]?.isCancelSubmitting ? (
+                          <>
+                            <Spinner
+                              animation="border"
+                              size="sm"
+                              className="me-2"
+                            />
+                            Cancelling refund...
+                          </>
+                        ) : (
+                          "Cancel refund"
+                        )}
+                      </Button>
+                      <Button
+                        variant="primary"
+                        className="mx-2"
+                        onClick={() => handleRefundOrder(refund.refundId)}
+                        disabled={loadingStates[refund.refundId]?.isSubmitting}
+                      >
+                        {loadingStates[refund.refundId]?.isSubmitting ? (
+                          <>
+                            <Spinner
+                              animation="border"
+                              size="sm"
+                              className="me-2"
+                            />
+                            Refunding order...
+                          </>
+                        ) : (
+                          "Refund Order"
+                        )}
+                      </Button>
+                    </td>
+                  ) : refund.refundStatus === "cancelled" ? (
+                    <td>
+                      <Button
+                        variant="danger"
+                        onClick={() => handleDeleteRefund(refund.refundId)}
+                        disabled={
+                          loadingStates[refund.refundId]?.isDeleteSubmitting
+                        }
+                      >
+                        {loadingStates[refund.refundId]?.isDeleteSubmitting ? (
+                          <>
+                            <Spinner
+                              animation="border"
+                              size="sm"
+                              className="me-2"
+                            />
+                            Deleting refund...
+                          </>
+                        ) : (
+                          "Delete Refund"
+                        )}
+                      </Button>
+                    </td>
+                  ) : null}
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+          <Pagination className="justify-content-center">
+            {Array.from({ length: totalPages }, (_, index) => (
+              <Pagination.Item
+                key={index + 1}
+                active={index + 1 === currentPage}
+                onClick={() => handlePageChange(index + 1)}
+              >
+                {index + 1}
+              </Pagination.Item>
             ))}
-          </tbody>
-        </Table>
+          </Pagination>
+        </>
       ) : (
         <p>No refund request found</p>
       )}

@@ -27,13 +27,8 @@ const TrackOrder = () => {
 
       const orderData = await orderResponse.json();
 
-      console.log(orderData);
-
-      if (orderResponse.ok) {
+      if (orderResponse.ok)
         setOrderInfo(orderData);
-      } else {
-        alert(orderData.message);
-      }
 
       //get cert details based on the orderId (if order is completed)
       if (orderData.orderStatus === "completed") {
@@ -49,15 +44,13 @@ const TrackOrder = () => {
 
         const certData = await certResponse.json();
 
-        if (certResponse.ok) {
+        if (certResponse.ok)
           setCertInfo(certData);
-        } else {
-          alert(certData.message);
-        }
+
       }
     } catch (error) {
       console.log("Error: ", error);
-      alert("An unexpected error occurred. Please try again.");
+      alert("No related information is found. Please recheck your Order ID or contact us.");
     } finally {
       setLoading(false);
     }

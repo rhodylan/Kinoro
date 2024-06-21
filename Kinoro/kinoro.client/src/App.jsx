@@ -117,9 +117,30 @@ const App = () => {
                 />
               }
             />
-            <Route path="/dashboard/organization" element={<OrgDashboard />} />
-            <Route path="/dashboard/plant" element={<PlantDashboard />} />
-            <Route path="/dashboard/admin" element={<AdminDashboard />} />
+            <Route
+              path="/dashboard/organization"
+              element={
+                <OrgDashboard
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path="/dashboard/plant"
+              element={
+                <PlantDashboard
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
+            <Route
+              path="/dashboard/admin"
+              element={
+                <AdminDashboard
+                  user={localStorage.getItem("user")}
+                />
+              }
+            />
             <Route
               path="/organization/referral"
               element={

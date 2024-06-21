@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { Container, Table, Button, Modal, DropdownButton, Dropdown, OverlayTrigger, Tooltip, Form, Spinner } from "react-bootstrap";
+import { Container, Table, Button, Modal, DropdownButton, Dropdown, OverlayTrigger, Tooltip, Form, Spinner, Pagination } from "react-bootstrap";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 import { RiRefund2Line } from "react-icons/ri";
 
@@ -17,8 +17,12 @@ const ReviewOrderContent = ({ orgInfo }) => {
   const [filterType, setFilterType] = useState("all");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmittingRefund, setIsSubmittingRefund] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   useEffect(() => {
+    if(!orgInfo) return;
+
     const fetchOrderInfo = async () => {
       try {
         const response = await fetch(
@@ -49,8 +53,10 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   }, [orgInfo]);
 
+  //UC011 Assign Planting Team
   useEffect(() => {
     // fetch all planting team
+    if(!orgInfo) return;
     const fetchPlantingTeam = async () => {
       try {
         const response = await fetch(
@@ -81,8 +87,10 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   }, [orgInfo])
 
+  //UC010 Refund order
   useEffect(() => {
     // get all refund based on orgId
+    if(!orgInfo) return;
     const fetchRefund = async () => {
       try {
         const response = await fetch(
@@ -133,7 +141,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
           setOrderImageUrl(imageUrl);
         } else {
           setOrderImageUrl(null);
-          alert("Failed to load order image.");
+          alert("Order details not available. Please try again.");
         }
       } catch (error) {
         console.error("Error:", error);
@@ -227,6 +235,13 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   });
 
+  const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+  const displayedOrders = filteredOrders.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  }
+
   return (
     <Container className="mt-5">
       <h3>Order List</h3>
@@ -260,44 +275,57 @@ const ReviewOrderContent = ({ orgInfo }) => {
           <RiRefund2Line /> Refunded Orders
         </Button>
       </div>
-      {filteredOrders.length > 0 ? (
-        <Table striped bordered hover>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Order ID</th>
-              <th>Customer Name</th>
-              <th>Customer Email</th>
-              <th>Total Number of Tree</th>
-              <th>Total Price</th>
-              <th>Order Date</th>
-              <th>Order Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredOrders.map((order, index) => (
-              <tr key={order.orderId || index}>
-                <td>{index + 1}</td>
-                <td>{order.orderId}</td>
-                <td>{order.customer.custName}</td>
-                <td>{order.customer.custEmail}</td>
-                <td>{order.totalTree} trees</td>
-                <td>RM {order.totalPrice}</td>
-                <td>{order.orderDateCreated}</td>
-                <td>{order.orderStatus}</td>
-                <td>
-                  <Button
-                    variant="primary"
-                    onClick={() => handleOrderDetails(order)}
-                  >
-                    Details on package
-                  </Button>
-                </td>
+      {displayedOrders.length > 0 ? (
+        <>
+          <Table striped bordered hover>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Customer Email</th>
+                <th>Total Number of Tree</th>
+                <th>Total Price</th>
+                <th>Order Date</th>
+                <th>Order Status</th>
+                <th>Action</th>
               </tr>
+            </thead>
+            <tbody>
+              {displayedOrders.map((order, index) => (
+                <tr key={order.orderId || index}>
+                  <td>{(currentPage - 1) * itemsPerPage + index + 1}</td>
+                  <td>{order.orderId}</td>
+                  <td>{order.customer.custName}</td>
+                  <td>{order.customer.custEmail}</td>
+                  <td>{order.totalTree} trees</td>
+                  <td>RM {order.totalPrice}</td>
+                  <td>{order.orderDateCreated}</td>
+                  <td>{order.orderStatus}</td>
+                  <td>
+                    <Button
+                      variant="primary"
+                      onClick={() => handleOrderDetails(order)}
+                    >
+                      Details on package
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+          <Pagination className="justify-content-center">
+            {Array.from({ length: totalPages }, (_, index) => (
+              <Pagination.Item
+                key={index + 1}
+                active={index + 1 === currentPage}
+                onClick={() => handlePageChange(index + 1)}
+              >
+                {index + 1}
+              </Pagination.Item>
             ))}
-          </tbody>
-        </Table>
+          </Pagination>
+        </>
       ) : (
         <p>No order available yet.</p>
       )}

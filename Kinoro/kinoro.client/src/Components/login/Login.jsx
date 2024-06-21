@@ -68,7 +68,7 @@ const Login = ({setIsAuthenticated}) => {
     let result = true;
     if (email === '' || email === null) {
         result = false;
-        alert('Please Enter Username');
+        alert('Please Enter Email');
     }
     if (password === '' || password === null) {
         result = false;

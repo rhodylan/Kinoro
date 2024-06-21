@@ -166,7 +166,7 @@ const ManageOrg = () => {
           </tbody>
         </Table>
       ) : (
-        <p>No organization found</p>
+        <p>No organization available in the system.</p>
       )}
 
       <Modal show={showDeleteModal} onHide={handleDeleteCloseModal}>

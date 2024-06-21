@@ -131,7 +131,7 @@ const Sidebar = ({ isAuthenticated, setIsAuthenticated, user }) => {
       style={{
         left: 0,
         width: "300px",
-        height: "calc(100vh)",
+        height: "calc(200vh)",
         overflowY: "auto",
       }}
     >
