@@ -273,7 +273,7 @@ const ConfigureTeam = ({ isAuthenticated, user}) => {
         }
       } catch (error) {
         console.error("Error:", error);
-        alert("An error occurred. Please try again");
+        alert("Fail to get the page. Please try again.");
       }
     };
 
