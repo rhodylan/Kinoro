@@ -59,7 +59,7 @@ const PlantRegisterContent = ({ userId }) => {
         </div>
 
         <Button variant="primary" type="submit" className="mt-3 btn-success">
-            Register Organization
+            Register Planting Member
           </Button>
       </Form>
     </Container>

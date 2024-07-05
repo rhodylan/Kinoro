@@ -75,7 +75,7 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
       <h3>List of unassigned volunteers</h3>
 
       {unassignedList.length > 0 ? (
-        <Table>
+        <Table striped bordered hover responsive>
           <thead>
             <tr>
               <th>No.</th>
