@@ -1,1 +1,2 @@
 C:\Users\Acer\source\repos\kinoro\Kinoro\kinoro.client\obj\Debug\kinoro.client.esproj.CoreCompileInputs.cache
+E:\Projects\kinoro\Kinoro\kinoro.client\obj\Debug\kinoro.client.esproj.CoreCompileInputs.cache

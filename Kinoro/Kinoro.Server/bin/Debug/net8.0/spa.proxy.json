@@ -3,7 +3,7 @@
 "ServerUrl": "https://localhost:5173",
 "RedirectUrl": "",
 "LaunchCommand": "npm run dev",
-"WorkingDirectory": "C:\\Users\\Acer\\source\\repos\\kinoro\\Kinoro\\Kinoro.Server\\..\\kinoro.client",
+"WorkingDirectory": "E:\\Projects\\kinoro\\Kinoro\\Kinoro.Server\\..\\kinoro.client",
 "MaxTimeoutInSeconds": "120",
 "KeepRunning": "false"
 }

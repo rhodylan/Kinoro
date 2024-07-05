@@ -1,20 +1,20 @@
 {
   "Version": 1,
-  "Hash": "pt6zIUhlR5QwjPPQYtMqv9rTsyhzVwWHOvL4K3nRBfk=",
+  "Hash": "K4r0FVYArT29q9RzTigA5OP+EEuzak46XlKjBL5wPMg=",
   "Source": "Kinoro.Server",
   "BasePath": "_content/Kinoro.Server",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [
     {
-      "Identity": "C:\\Users\\Acer\\source\\repos\\kinoro\\Kinoro\\kinoro.client\\kinoro.client.esproj",
+      "Identity": "E:\\Projects\\kinoro\\Kinoro\\kinoro.client\\kinoro.client.esproj",
       "Version": 2,
       "Source": "kinoro.client",
       "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",
-      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalPublishProperties": "",
       "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
       "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
-      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalBuildProperties": "",
       "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
     }
   ],

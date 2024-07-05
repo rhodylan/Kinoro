@@ -41,6 +41,9 @@ export default defineConfig({
             '@': fileURLToPath(new URL('./src', import.meta.url))
         }
     },
+    build: {
+        outDir: 'dist', // Ensure this is set to 'dist'
+    },
     server: {
         proxy: {
             '^/weatherforecast': {
@@ -50,8 +53,8 @@ export default defineConfig({
         },
         port: 5173,
         https: {
-            key: fs.readFileSync(keyFilePath),
-            cert: fs.readFileSync(certFilePath),
+            key: fs.existsSync(keyFilePath) ? fs.readFileSync(keyFilePath) : undefined,
+            cert: fs.existsSync(certFilePath) ? fs.readFileSync(certFilePath) : undefined,
         }
     }
-})
+});
