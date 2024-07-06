@@ -1,0 +1,8 @@
+”
+,Kinoro.Server.Controllers.StudentsController'Microsoft.AspNetCore.Mvc.ControllerBaseobject£
+9StudentsController(Kinoro.Server.Service.IStudentService)fKinoro.Server.Controllers.StudentsController.StudentsController(Kinoro.Server.Service.IStudentService);
+Get()2Kinoro.Server.Controllers.StudentsController.Get()G
+Get(string)8Kinoro.Server.Controllers.StudentsController.Get(string)s
+!Post(Kinoro.Server.Model.Student)NKinoro.Server.Controllers.StudentsController.Post(Kinoro.Server.Model.Student)Å
+(Put(string, Kinoro.Server.Model.Student)UKinoro.Server.Controllers.StudentsController.Put(string, Kinoro.Server.Model.Student)M
+Delete(string);Kinoro.Server.Controllers.StudentsController.Delete(string)

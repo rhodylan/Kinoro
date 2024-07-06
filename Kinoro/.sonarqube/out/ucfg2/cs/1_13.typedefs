@@ -1,0 +1,7 @@
+¡
+'Kinoro.Server.Service.CoordinateServiceobject(Kinoro.Server.Service.ICoordinateServiceŒ
+¯CoordinateService(Kinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)×Kinoro.Server.Service.CoordinateService.CoordinateService(Kinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)R
+GetAllCoordinates();Kinoro.Server.Service.CoordinateService.GetAllCoordinates()h
+GetCoordinateByCoordId(string)FKinoro.Server.Service.CoordinateService.GetCoordinateByCoordId(string)†
+-AddCoordinate(Kinoro.Server.Model.Coordinate)UKinoro.Server.Service.CoordinateService.AddCoordinate(Kinoro.Server.Model.Coordinate)n
+!DeleteCoordinateByCoordId(string)IKinoro.Server.Service.CoordinateService.DeleteCoordinateByCoordId(string)

@@ -1,0 +1,9 @@
+ 
+!Kinoro.Server.Service.AuthServiceobject"Kinoro.Server.Service.IAuthServiceî
+£AuthService(Kinoro.Server.Model.DatabaseSettings.IAuthCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÅKinoro.Server.Service.AuthService.AuthService(Kinoro.Server.Model.DatabaseSettings.IAuthCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)f
+ Create(Kinoro.Server.Model.Auth)BKinoro.Server.Service.AuthService.Create(Kinoro.Server.Model.Auth)0
+Get()'Kinoro.Server.Service.AuthService.Get()<
+Get(string)-Kinoro.Server.Service.AuthService.Get(string)J
+GetByEmail(string)4Kinoro.Server.Service.AuthService.GetByEmail(string)B
+Remove(string)0Kinoro.Server.Service.AuthService.Remove(string)v
+(Update(string, Kinoro.Server.Model.Auth)JKinoro.Server.Service.AuthService.Update(string, Kinoro.Server.Model.Auth)

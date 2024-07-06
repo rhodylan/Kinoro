@@ -1,0 +1,5 @@
+ç
+;Kinoro.Server.Model.DatabaseSettings.AuthCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject<Kinoro.Server.Model.DatabaseSettings.IAuthCollectionSettingsp
+AuthCollectionSettings()TKinoro.Server.Model.DatabaseSettings.AuthCollectionSettings.AuthCollectionSettings()l
+AuthCollectionName.getRKinoro.Server.Model.DatabaseSettings.AuthCollectionSettings.AuthCollectionName.getl
+AuthCollectionName.setRKinoro.Server.Model.DatabaseSettings.AuthCollectionSettings.AuthCollectionName.set

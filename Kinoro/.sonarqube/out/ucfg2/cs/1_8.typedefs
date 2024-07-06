@@ -1,0 +1,4 @@
+ç
+/Kinoro.Server.Controllers.CertificateController'Microsoft.AspNetCore.Mvc.ControllerBaseobject¥
+@CertificateController(Kinoro.Server.Service.ICertificateService)pKinoro.Server.Controllers.CertificateController.CertificateController(Kinoro.Server.Service.ICertificateService)r
+GetCertificateByOrderId(string)OKinoro.Server.Controllers.CertificateController.GetCertificateByOrderId(string)

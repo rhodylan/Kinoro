@@ -1,0 +1,7 @@
+„
+:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject;Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettingsm
+MongoDatabaseSettings()RKinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings.MongoDatabaseSettings()g
+ConnectionString.getOKinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings.ConnectionString.getg
+ConnectionString.setOKinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings.ConnectionString.set_
+DatabaseName.getKKinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings.DatabaseName.get_
+DatabaseName.setKKinoro.Server.Model.DatabaseSettings.MongoDatabaseSettings.DatabaseName.set
