@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import { Container, Table, Button, Modal } from "react-bootstrap";
+import { Container, Table, Button, Modal, Spinner } from "react-bootstrap";
 
 import { GrRevert } from "react-icons/gr";
 
@@ -10,6 +10,8 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
   const [selectedVolunteer, setSelectedVolunteer] = useState(null);
   const [isViewPlantingMember, setIsViewPlantingMember] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isRemove, setIsRemove] = useState(false);
 
   useEffect(() => {
     const fetchTeamInfo = async () => {
@@ -69,6 +71,8 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
       alert("Only one leader is allowed per team.");
       return;
     }
+
+    setIsSubmitting(true);
   
     fetch(
       `https://localhost:7027/api/PlantingMember/leader/${volunteer.memberId}`,
@@ -96,6 +100,8 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
       .catch((error) => {
         console.error("Error:", error);
         alert("An error occurred. Please try again");
+      }).finally(() => {
+        setIsSubmitting(false);
       });
   };
 
@@ -105,6 +111,8 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
       alert("Leader cannot be removed from the team.");
       return;
     }
+
+    setIsRemove(true);
 
     fetch(`https://localhost:7027/api/PlantingMember/remove/${volunteer.memberId}`, {
       method: "PATCH",
@@ -125,6 +133,8 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
       .catch((error) => {
         console.error("Error:", error);
         alert("An error occurred. Please try again");
+      }). finally(() => {
+        setIsRemove(false);
       });
   };
 
@@ -237,16 +247,57 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
               <p>Email: {selectedVolunteer.user.email}</p>
               <p>Phone: {selectedVolunteer.user.contactNum}</p>
               {selectedVolunteer.isLeader ? (
-                <Button variant="primary" className="mx-2" onClick={() => setAsLeaderOrMember(selectedVolunteer)}>Set as member</Button>
+                <Button
+                  variant="primary"
+                  className="mx-2"
+                  onClick={() => setAsLeaderOrMember(selectedVolunteer)}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Spinner animation="border" size="sm" className="me-2" />
+                      Set to member...
+                    </>
+                  ) : (
+                    "Set as member"
+                  )}
+                </Button>
               ) : (
-                <Button variant="primary" className="mx-2" onClick={() => setAsLeaderOrMember(selectedVolunteer)}>Set as leader</Button>
+                <Button
+                  variant="primary"
+                  className="mx-2"
+                  onClick={() => setAsLeaderOrMember(selectedVolunteer)}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Spinner animation="border" size="sm" className="me-2" />
+                      Set to leader...
+                    </>
+                  ) : (
+                    "Set as leader"
+                  )}
+                </Button>
               )}
-              <Button variant="danger" className="mx-2" onClick={() => removeVolunteer(selectedVolunteer)}>Remove volunteer</Button>
+              <Button
+                variant="danger"
+                className="mx-2"
+                onClick={() => removeVolunteer(selectedVolunteer)}
+                disabled={isRemove}
+              >
+                {isRemove ? (
+                  <>
+                    <Spinner animation="border" size="sm" className="me-2" />
+                    Removing volunteer...
+                  </>
+                ) : (
+                  "Remove volunteer"
+                )}
+              </Button>
             </>
           ) : null}
         </Modal.Body>
       </Modal>
-
     </Container>
   );
 };

@@ -29,6 +29,7 @@ const OrgRegisterContent = ({userId}) => {
             if (response.ok) {
               alert("Organization registration successful. Please relogin to access feature!");
               usenavigate('/login');
+              window.location.reload();
             } else {
               response.json().then((data) => {
                 alert(data.message);

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 
 import { Container, Table, Modal, Form, Button } from 'react-bootstrap';
+import { FaEdit, FaTrash } from 'react-icons/fa';
 
 const ManageOrg = () => {
   const [orgList, setOrgList] = useState([{}]);
@@ -128,16 +129,17 @@ const ManageOrg = () => {
 
   return (
     <Container className="mt-5">
-      <h3>Manage Organization</h3>
-
+      <h3 className="text-center mb-4">Manage Organization</h3>
+      
       {orgList.length > 0 ? (
-        <Table striped bordered hover>
-          <thead>
+        <Table striped bordered hover responsive className="shadow-sm">
+          <thead className="thead-dark">
             <tr>
               <th>No</th>
               <th>Organization Name</th>
-              <th>Organization Email</th>
-              <th>Organization Contact</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Description</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -152,13 +154,17 @@ const ManageOrg = () => {
                 <td>
                   <Button
                     variant="primary"
-                    className="mx-2"
+                    className="mx-1 my-2"
                     onClick={() => handleEditOrg(org)}
                   >
-                    Modify
+                    <FaEdit /> Modify
                   </Button>
-                  <Button variant="danger" onClick={() => handleDeleteOrg(org)}>
-                    Delete
+                  <Button 
+                    variant="danger" 
+                    className="mx-1"
+                    onClick={() => handleDeleteOrg(org)}
+                  >
+                    <FaTrash /> Delete
                   </Button>
                 </td>
               </tr>
@@ -166,7 +172,7 @@ const ManageOrg = () => {
           </tbody>
         </Table>
       ) : (
-        <p>No organization available in the system.</p>
+        <p className="text-center text-muted">No organizations available in the system.</p>
       )}
 
       <Modal show={showDeleteModal} onHide={handleDeleteCloseModal}>
