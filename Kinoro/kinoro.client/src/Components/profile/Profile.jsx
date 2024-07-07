@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react'
 
 import { Container, Button, Form, Card, Tab, Tabs, Row, Col, Badge} from 'react-bootstrap';
-import { BsPencilSquare, BsBuilding, BsPerson, BsCalendar, BsEnvelope, BsPhone, BsCheck, BsX } from 'react-icons/bs';
+import { BsPencilSquare, BsBuilding, BsPerson, BsCalendar } from 'react-icons/bs';
 
 const OrgProfile = ({ userId, userRole }) => {
   const [key, setKey] = useState("organization");
