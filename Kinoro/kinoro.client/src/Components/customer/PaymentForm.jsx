@@ -43,7 +43,7 @@ const PaymentForm = ({ amount, custName, custEmail, onSuccess }) => {
         setError(paymentResult.error.message);
       } else {
         if (paymentResult.paymentIntent.status === "succeeded") {
-          onSuccess(paymentIntentId);
+            
           navigate("/");
         }
       }
@@ -56,16 +56,36 @@ const PaymentForm = ({ amount, custName, custEmail, onSuccess }) => {
   return (
     <Form onSubmit={handleSubmit} className="p-4 border rounded">
       <h4 className="mb-3">Payment Details</h4>
-      <p className="mb-3">Amount: RM {(amount / 100)}.{(amount % 100)}</p>
+      <p className="mb-3">
+        Amount: RM {amount / 100}.{amount % 100}
+      </p>
       <Form.Group controlId="cardElement">
         <Form.Label>Credit or Debit Card</Form.Label>
         <div className="p-2 border rounded">
           <CardElement />
         </div>
       </Form.Group>
-      {error && <Alert variant="danger" className="mt-3">{error}</Alert>}
-      <Button variant="primary" type="submit" disabled={!stripe || processing} className="mt-3">
-        {processing ? <Spinner animation="border" size="sm" /> : <><FaCreditCard className="me-2" />Pay RM {(amount / 100)}.{(amount % 100)}</>}
+      {error && (
+        <Alert variant="danger" className="mt-3">
+          {error}
+        </Alert>
+      )}
+      <Button
+        variant="primary"
+        type="submit"
+        disabled={!stripe || processing}
+        className="mt-3"
+      >
+        {processing ? (
+          <>
+            <Spinner animation="border" size="sm" /> Processing Payment
+          </>
+        ) : (
+          <>
+            <FaCreditCard className="me-2" />
+            Pay RM {amount / 100}.{amount % 100}
+          </>
+        )}
       </Button>
     </Form>
   );

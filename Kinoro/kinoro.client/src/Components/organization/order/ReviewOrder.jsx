@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { Container, Table, Button, Modal, DropdownButton, Dropdown, OverlayTrigger, Tooltip, Form } from "react-bootstrap";
+import { Container, Table, Button, Modal, DropdownButton, Dropdown, OverlayTrigger, Tooltip, Form, Spinner, Pagination } from "react-bootstrap";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 import { RiRefund2Line } from "react-icons/ri";
 
@@ -15,8 +15,14 @@ const ReviewOrderContent = ({ orgInfo }) => {
   const [refundReason, setRefundReason] = useState("");
   const [orderImageUrl, setOrderImageUrl] = useState(null);
   const [filterType, setFilterType] = useState("all");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmittingRefund, setIsSubmittingRefund] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
 
   useEffect(() => {
+    if(!orgInfo) return;
+
     const fetchOrderInfo = async () => {
       try {
         const response = await fetch(
@@ -47,8 +53,10 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   }, [orgInfo]);
 
+  //UC011 Assign Planting Team
   useEffect(() => {
     // fetch all planting team
+    if(!orgInfo) return;
     const fetchPlantingTeam = async () => {
       try {
         const response = await fetch(
@@ -79,8 +87,10 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   }, [orgInfo])
 
+  //UC010 Refund order
   useEffect(() => {
     // get all refund based on orgId
+    if(!orgInfo) return;
     const fetchRefund = async () => {
       try {
         const response = await fetch(
@@ -131,7 +141,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
           setOrderImageUrl(imageUrl);
         } else {
           setOrderImageUrl(null);
-          alert("Failed to load order image.");
+          alert("Order details not available. Please try again.");
         }
       } catch (error) {
         console.error("Error:", error);
@@ -149,6 +159,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
 
   const assignTeam = async (teamId) => {
     if (teamId && selectedOrder) {
+      setIsSubmitting(true);
       try {
         const response = await fetch(
           `https://localhost:7027/api/Order/assignOrder?orderId=${selectedOrder.orderId}&teamId=${teamId}`,
@@ -171,12 +182,15 @@ const ReviewOrderContent = ({ orgInfo }) => {
       } catch (error) {
         console.error("Error:", error);
         alert("An error occurred. Please try again");
+      } finally {
+        setIsSubmitting(false);
       }
     }
   }
 
   const handleSubmitRefund = async (e) => {
     e.preventDefault();
+    setIsSubmittingRefund(true);
 
     try {
       const refundData = {
@@ -204,6 +218,8 @@ const ReviewOrderContent = ({ orgInfo }) => {
       }
     } catch (error) {
       console.error("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsSubmittingRefund(false);
     }
   }
 
@@ -218,6 +234,13 @@ const ReviewOrderContent = ({ orgInfo }) => {
       return order.orderStatus === "refunded";
     }
   });
+
+  const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+  const displayedOrders = filteredOrders.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  }
 
   return (
     <Container className="mt-5">
@@ -252,44 +275,57 @@ const ReviewOrderContent = ({ orgInfo }) => {
           <RiRefund2Line /> Refunded Orders
         </Button>
       </div>
-      {filteredOrders.length > 0 ? (
-        <Table striped bordered hover>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Order ID</th>
-              <th>Customer Name</th>
-              <th>Customer Email</th>
-              <th>Total Number of Tree</th>
-              <th>Total Price</th>
-              <th>Order Date</th>
-              <th>Order Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredOrders.map((order, index) => (
-              <tr key={order.orderId || index}>
-                <td>{index + 1}</td>
-                <td>{order.orderId}</td>
-                <td>{order.customer.custName}</td>
-                <td>{order.customer.custEmail}</td>
-                <td>{order.totalTree} trees</td>
-                <td>RM {order.totalPrice}</td>
-                <td>{order.orderDateCreated}</td>
-                <td>{order.orderStatus}</td>
-                <td>
-                  <Button
-                    variant="primary"
-                    onClick={() => handleOrderDetails(order)}
-                  >
-                    Details on package
-                  </Button>
-                </td>
+      {displayedOrders.length > 0 ? (
+        <>
+          <Table striped bordered hover>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Customer Email</th>
+                <th>Total Number of Tree</th>
+                <th>Total Price</th>
+                <th>Order Date</th>
+                <th>Order Status</th>
+                <th>Action</th>
               </tr>
+            </thead>
+            <tbody>
+              {displayedOrders.map((order, index) => (
+                <tr key={order.orderId || index}>
+                  <td>{(currentPage - 1) * itemsPerPage + index + 1}</td>
+                  <td>{order.orderId}</td>
+                  <td>{order.customer.custName}</td>
+                  <td>{order.customer.custEmail}</td>
+                  <td>{order.totalTree} trees</td>
+                  <td>RM {order.totalPrice}</td>
+                  <td>{order.orderDateCreated}</td>
+                  <td>{order.orderStatus}</td>
+                  <td>
+                    <Button
+                      variant="primary"
+                      onClick={() => handleOrderDetails(order)}
+                    >
+                      Details on package
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+          <Pagination className="justify-content-center">
+            {Array.from({ length: totalPages }, (_, index) => (
+              <Pagination.Item
+                key={index + 1}
+                active={index + 1 === currentPage}
+                onClick={() => handlePageChange(index + 1)}
+              >
+                {index + 1}
+              </Pagination.Item>
             ))}
-          </tbody>
-        </Table>
+          </Pagination>
+        </>
       ) : (
         <p>No order available yet.</p>
       )}
@@ -354,7 +390,8 @@ const ReviewOrderContent = ({ orgInfo }) => {
                   : "No coordinate available yet."}
               </p>
 
-              {selectedOrder.orderStatus === "completed" || selectedOrder.orderStatus === "refunded" ? null : (
+              {selectedOrder.orderStatus === "completed" ||
+              selectedOrder.orderStatus === "refunded" ? null : (
                 <div className="d-flex align-items-center">
                   <DropdownButton
                     title="Select Planting Team"
@@ -379,12 +416,26 @@ const ReviewOrderContent = ({ orgInfo }) => {
                     variant="success"
                     onClick={() => assignTeam(selectedPlantingTeam)}
                     className="mx-3"
+                    disabled={isSubmitting}
                   >
-                    Assign Planting Team
+                    {isSubmitting ? (
+                      <>
+                        <Spinner
+                          animation="border"
+                          size="sm"
+                          className="me-2"
+                        />
+                        Assigning...
+                      </>
+                    ) : (
+                      "Assign Planting Team"
+                    )}
                   </Button>
 
                   {refundList.some(
-                    (refund) => refund.order.orderId === selectedOrder.orderId && refund.refundStatus === "pending"
+                    (refund) =>
+                      refund.order.orderId === selectedOrder.orderId &&
+                      refund.refundStatus === "pending"
                   ) ? (
                     <OverlayTrigger
                       overlay={
@@ -408,6 +459,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
                     <Button
                       variant="warning"
                       onClick={() => setShowRefundForm(true)}
+                      disabled={isSubmittingRefund}
                     >
                       Refund Order
                     </Button>
@@ -418,7 +470,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
               {showRefundForm ? (
                 <div className="mt-3">
                   <h5>Refund Order</h5>
-                  <Form >
+                  <Form>
                     <Form.Group controlId="refundReason">
                       <Form.Label>Refund Reason</Form.Label>
                       <Form.Control
@@ -429,8 +481,24 @@ const ReviewOrderContent = ({ orgInfo }) => {
                         onChange={(e) => setRefundReason(e.target.value)}
                       />
                     </Form.Group>
-                    <Button variant="primary" className="mt-2" onClick={handleSubmitRefund}>
-                      Submit Refund
+                    <Button
+                      variant="primary"
+                      className="mt-2"
+                      onClick={handleSubmitRefund}
+                      disabled={isSubmittingRefund}
+                    >
+                      {isSubmittingRefund ? (
+                        <>
+                          <Spinner
+                            animation="border"
+                            size="sm"
+                            className="me-2"
+                          />
+                          Submitting refund request...
+                        </>
+                      ) : (
+                        "Submit Refund"
+                      )}
                     </Button>
                     <Button
                       variant="danger"

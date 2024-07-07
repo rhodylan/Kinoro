@@ -49,13 +49,6 @@ const Register = () => {
   return (
     <Container className="register-container my-2">
       <Row className="justify-content-center align-items-center vh-100 mb-2">
-        {/* <Col md={6}>
-          <img
-            src={Plant}
-            alt="People plant tree"
-            className="img-fluid rounded"
-          />
-        </Col> */}
         <Col md={8} py={3} px={5} xs={12}>
           <Card className='rounded shadow-sm'>
             <Card.Body>

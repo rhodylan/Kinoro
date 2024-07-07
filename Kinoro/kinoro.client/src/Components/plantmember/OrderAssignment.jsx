@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Container, Table, Button, Modal } from "react-bootstrap";
 import { pdf } from '@react-pdf/renderer';
 import PDFTemplate from "./PDFTemplate";
-import CertTemplate from "./CertTemplate";
 
 const OrderAssignment = ({ user }) => {
   const [plantInfo, setPlantInfo] = useState(null);
@@ -13,7 +12,6 @@ const OrderAssignment = ({ user }) => {
 
   var userData = JSON.parse(user);
   var userId = userData?.userId;
-  var userRole = userData?.role;
 
   useEffect(() => {
     const fetchPlantData = async () => {
@@ -121,8 +119,8 @@ const OrderAssignment = ({ user }) => {
                 <td>{order.orderId}</td>
                 <td>{order.customer.custName}</td>
                 <td>{order.customer.custEmail}</td>
-                <td>{order.totalTree}</td>
-                <td>{order.totalPrice}</td>
+                <td>{order.totalTree} trees</td>
+                <td>RM {order.totalPrice}</td>
                 <td>{order.orderDateCreated}</td>
                 <td>{order.orderStatus}</td>
                 <td>

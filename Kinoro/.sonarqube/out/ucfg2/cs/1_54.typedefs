@@ -1,0 +1,4 @@
+ü
+.Kinoro.Server.Service.GeminiAI.GeminiAIServiceobject/Kinoro.Server.Service.GeminiAI.IGeminiAIService©
+;GeminiAIService(ChatAIze.GenerativeCS.Clients.GeminiClient)jKinoro.Server.Service.GeminiAI.GeminiAIService.GeminiAIService(ChatAIze.GenerativeCS.Clients.GeminiClient)e
+GetGeminiResponse(string)HKinoro.Server.Service.GeminiAI.GeminiAIService.GetGeminiResponse(string)

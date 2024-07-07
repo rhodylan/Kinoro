@@ -40,7 +40,7 @@ namespace Kinoro.Server.Controllers
             refund.RefundStatus = "pending";
 
             //email the customer about the refund
-            string subject = newRefundId + "refund request submitted";
+            string subject = newRefundId + " Refund Request Submitted";
             string body = "<p style='margin-bottom: 15px;'>Dear " + refund.Order.Customer.CustName + ",</p>";
             body += "<p style='margin-bottom: 15px;'> Your refund request has been submitted. We will process it as soon as possible.</p>";
             body += "<p style='margin-bottom: 15px;'>Kinoro</p>";
@@ -55,7 +55,7 @@ namespace Kinoro.Server.Controllers
         [HttpPut("{refundId}")]
         public ActionResult UpdateRefundStatusByRefundId(string refundId, [FromBody] Refund refundIn)
         {
-            string subject = refundId + "refund request are approved";
+            string subject = refundId + " Refund Request Approved";
             string body = "<p style='margin-bottom: 15px;'>Dear " + refundIn.Order.Customer.CustName + ",</p>";
             body += "<p style='margin-bottom: 15px;'>Your refund request has been approved. Please note that the refund may take 2 - 3 business days to be reflected on your account.</p>";
             body += "<p style='margin-bottom: 15px;'>Kinoro</p>";

@@ -7,7 +7,7 @@ import Kinoro from '../../assets/KINORO.png';
 const GeneralMenu = () => (
   <Nav className="me-auto">
     <Nav.Link href="/">Home</Nav.Link>
-    <Nav.Link href="#wkinoro">What is kinoro?</Nav.Link>
+    <Nav.Link href="/">What is kinoro?</Nav.Link>
     <Nav.Link href="/customer/place-order">Place Order</Nav.Link>
     <Nav.Link href="/gemini-kinoro">Kinoro-Gemini (Beta)</Nav.Link>
     <Nav.Link href="/customer/refund-order">Refund Order</Nav.Link>
@@ -45,6 +45,7 @@ const Navbar = ({ isAuthenticated, setIsAuthenticated, user }) => {
     localStorage.removeItem('user');
     setIsAuthenticated(false);
     usenavigate('/');
+    window.location.reload();
   };
 
   return (

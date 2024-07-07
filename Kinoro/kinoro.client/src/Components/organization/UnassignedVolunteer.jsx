@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react'
 
-import {Table, Container, Button, Modal, Dropdown, DropdownButton} from 'react-bootstrap'
+import {Table, Container, Button, Modal, Dropdown, DropdownButton, Spinner} from 'react-bootstrap'
 
 const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
   const [showModal, setShowModal] = useState(false);
   const [selectedVolunteer, setSelectedVolunteer] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedTeam, setSelectedTeam] = useState(null);
 
   const handleModifyClick = (volunteer) => {
@@ -17,7 +18,7 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
   };
 
   const assignTeam = () => {
-
+    setIsSubmitting(true);
     fetch(
       `https://localhost:7027/api/PlantingMember/${selectedVolunteer.memberId}`,
       {
@@ -44,6 +45,9 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
       .catch((error) => {
         console.error("Error:", error);
         alert("An error occurred. Please try again");
+      })
+      .finally(() => {
+        setIsSubmitting(false);
       });
   };
 
@@ -75,7 +79,7 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
       <h3>List of unassigned volunteers</h3>
 
       {unassignedList.length > 0 ? (
-        <Table>
+        <Table striped bordered hover responsive>
           <thead>
             <tr>
               <th>No.</th>
@@ -134,8 +138,16 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
                   variant="success"
                   onClick={() => assignTeam(selectedTeam)}
                   className="mx-3"
+                  disabled={isSubmitting}
                 >
-                  Assign Team
+                  {isSubmitting ? (
+                    <>
+                      <Spinner animation="border" size="sm" className="me-2" />{" "}
+                      Assigning...
+                    </>
+                  ) : (
+                    "Assign Planting Team"
+                  )}
                 </Button>
                 <Button variant="danger" onClick={rejectMember}>
                   Reject

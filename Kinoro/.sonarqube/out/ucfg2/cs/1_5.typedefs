@@ -1,0 +1,11 @@
+Ù
+Kinoro.Server.WeatherForecastobjectD
+WeatherForecast()/Kinoro.Server.WeatherForecast.WeatherForecast()2
+Date.get&Kinoro.Server.WeatherForecast.Date.get2
+Date.set&Kinoro.Server.WeatherForecast.Date.setB
+TemperatureC.get.Kinoro.Server.WeatherForecast.TemperatureC.getB
+TemperatureC.set.Kinoro.Server.WeatherForecast.TemperatureC.setB
+TemperatureF.get.Kinoro.Server.WeatherForecast.TemperatureF.getB
+TemperatureF.set.Kinoro.Server.WeatherForecast.TemperatureF.set8
+Summary.get)Kinoro.Server.WeatherForecast.Summary.get8
+Summary.set)Kinoro.Server.WeatherForecast.Summary.set

@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react'
 
-import { Container, Button, Form, Card, Tab, Tabs} from 'react-bootstrap';
-import { BsPencilSquare } from 'react-icons/bs';
+import { Container, Button, Form, Card, Tab, Tabs, Row, Col, Badge} from 'react-bootstrap';
+import { BsPencilSquare, BsBuilding, BsPerson, BsCalendar } from 'react-icons/bs';
 
 const OrgProfile = ({ userId, userRole }) => {
   const [key, setKey] = useState("organization");
@@ -105,134 +105,208 @@ const OrgProfile = ({ userId, userRole }) => {
   return (
     <>
       {orgInfo && (
-        <Card className="p-4 mt-4">
-          {!isEditing ? (
-            <div>
-              {userRole === "organization" ? (
-                <>
-                  <div className="d-flex justify-content-between align-items-center">
-                    <h3>Organization Detail</h3>
-                    <p>Last updated: {orgInfo.orgDateUpdated}</p>
-                  </div>
-                  <p>Name: {orgInfo.orgName}</p>
-                  <p>Email: {orgInfo.orgEmail}</p>
-                  <p>Referral Code: {orgInfo.orgReferral}</p>
-                  <p>Description: {orgInfo.orgDesc}</p>
-                  <p>Contact Number: {orgInfo.orgContact}</p>
-                </>
-              ) : null}
+        <Card className="shadow-sm border-0 mt-4">
+          <Card.Body className="p-4">
+            {!isEditing ? (
+              <div>
+                <Row className="align-items-center mb-4">
+                  <Col>
+                    <h2 className="mb-0">
+                      <BsBuilding className="me-2" />
+                      {orgInfo.orgName}
+                    </h2>
+                  </Col>
+                  <Col xs="auto">
+                    <Badge bg="success" className="p-2">
+                      <BsCalendar className="me-1" />
+                      Last updated:{" "}
+                      {new Date(orgInfo.orgDateUpdated).toLocaleDateString()}
+                    </Badge>
+                  </Col>
+                </Row>
 
-              <h3 className="mt-4">User Detail</h3>
-              <p>Full Name: {orgInfo.user.fullname}</p>
-              <p>Username: {orgInfo.user.username}</p>
-              <p>Email: {orgInfo.user.email}</p>
-              <p>Contact Number: {orgInfo.user.contactNum}</p>
+                {userRole === "organization" && (
+                  <Card className="mb-4 bg-light">
+                    <Card.Body>
+                      <h4 className="mb-3">Organization Details</h4>
+                      <Row>
+                        <Col md={6}>
+                          <p>
+                            <strong>Email:</strong> {orgInfo.orgEmail}
+                          </p>
+                          <p>
+                            <strong>Referral Code:</strong>{" "}
+                            {orgInfo.orgReferral}
+                          </p>
+                        </Col>
+                        <Col md={6}>
+                          <p>
+                            <strong>Contact Number:</strong>{" "}
+                            {orgInfo.orgContact}
+                          </p>
+                          <p>
+                            <strong>Description:</strong> {orgInfo.orgDesc}
+                          </p>
+                        </Col>
+                      </Row>
+                    </Card.Body>
+                  </Card>
+                )}
 
-              <Button variant="primary" onClick={handleEditClick}>
-                <BsPencilSquare /> Edit Profile
-              </Button>
-            </div>
-          ) : (
-            <div>
-              <Tabs
-                id="controlled-tab-example"
-                activeKey={key}
-                onSelect={(k) => setKey(k)}
-                className="mb-3"
-              >
-                {userRole == "organization" ? (
-                  <Tab eventKey="organization" title="Organization Detail">
-                    <Form.Group controlId="formOrgname" className="my-2">
-                      <Form.Label>Name</Form.Label>
-                      <Form.Control
-                        type="text"
-                        value={updatedOrgname}
-                        onChange={(e) => setUpdatedOrgname(e.target.value)}
-                      />
-                    </Form.Group>
-                    <Form.Group controlId="formOrgemail" className="my-2">
-                      <Form.Label>Email</Form.Label>
-                      <Form.Control
-                        type="text"
-                        value={updatedOrgemail}
-                        onChange={(e) => setUpdatedOrgemail(e.target.value)}
-                      />
-                    </Form.Group>
-                    <Form.Group controlId="formOrgdescription" className="my-2">
-                      <Form.Label>Description</Form.Label>
-                      <Form.Control
-                        as="textarea"
-                        rows={3}
-                        value={updatedOrgdesc}
-                        onChange={(e) => setUpdatedOrgdesc(e.target.value)}
-                      />
-                    </Form.Group>
-                    <Form.Group controlId="formOrgcontact" className="my-2">
-                      <Form.Label>Contact number</Form.Label>
-                      <Form.Control
-                        type="text"
-                        value={updatedOrgcontact}
-                        onChange={(e) => setUpdatedOrgcontact(e.target.value)}
-                      />
-                    </Form.Group>
+                <Card className="bg-light">
+                  <Card.Body>
+                    <h4 className="mb-3">
+                      <BsPerson className="me-2" />
+                      User Details
+                    </h4>
+                    <Row>
+                      <Col md={6}>
+                        <p>
+                          <strong>Full Name:</strong> {orgInfo.user.fullname}
+                        </p>
+                        <p>
+                          <strong>Username:</strong> {orgInfo.user.username}
+                        </p>
+                      </Col>
+                      <Col md={6}>
+                        <p>
+                          <strong>Email:</strong> {orgInfo.user.email}
+                        </p>
+                        <p>
+                          <strong>Contact Number:</strong>{" "}
+                          {orgInfo.user.contactNum}
+                        </p>
+                      </Col>
+                    </Row>
+                  </Card.Body>
+                </Card>
+
+                <Button
+                  variant="primary"
+                  className="mt-4"
+                  onClick={handleEditClick}
+                >
+                  <BsPencilSquare className="me-2" /> Edit Profile
+                </Button>
+              </div>
+            ) : (
+              <div>
+                <h3 className="mb-4">Edit Profile</h3>
+                <Tabs
+                  id="profile-edit-tabs"
+                  activeKey={key}
+                  onSelect={(key) => setKey(key)}
+                  className="mb-4"
+                >
+                  {userRole === "organization" && (
+                    <Tab eventKey="organization" title="Organization Detail">
+                      <Form>
+                        <Form.Group controlId="formOrgname" className="mb-3">
+                          <Form.Label>Name</Form.Label>
+                          <Form.Control
+                            type="text"
+                            value={updatedOrgname}
+                            onChange={(e) =>
+                              setUpdatedOrgname(e.target.value)
+                            }
+                          />
+                        </Form.Group>
+                        <Form.Group controlId="formOrgemail" className="mb-3">
+                          <Form.Label>Email</Form.Label>
+                          <Form.Control
+                            type="email"
+                            value={updatedOrgemail}
+                            onChange={(e) =>
+                              setUpdatedOrgemail(e.target.value)
+                            }
+                          />
+                        </Form.Group>
+                        <Form.Group
+                          controlId="formOrgdescription"
+                          className="mb-3"
+                        >
+                          <Form.Label>Description</Form.Label>
+                          <Form.Control
+                            as="textarea"
+                            rows={3}
+                            value={updatedOrgdesc}
+                            onChange={(e) =>
+                              setUpdatedOrgdesc(e.target.value)
+                            }
+                          />
+                        </Form.Group>
+                        <Form.Group controlId="formOrgcontact" className="mb-3">
+                          <Form.Label>Contact number</Form.Label>
+                          <Form.Control
+                            type="text"
+                            value={updatedOrgcontact}
+                            onChange={(e) =>
+                              setUpdatedOrgcontact(e.target.value)
+                            }
+                          />
+                        </Form.Group>
+                      </Form>
+                    </Tab>
+                  )}
+                  <Tab eventKey="user" title="User Detail">
+                    <Form>
+                      <Form.Group controlId="formFullname" className="mb-3">
+                        <Form.Label>Full Name</Form.Label>
+                        <Form.Control
+                          type="text"
+                          value={updatedFullname}
+                          onChange={(e) =>
+                            setUpdatedFullname(e.target.value)
+                          }
+                        />
+                      </Form.Group>
+                      <Form.Group controlId="formUsername" className="mb-3">
+                        <Form.Label>Username</Form.Label>
+                        <Form.Control
+                          type="text"
+                          value={updatedUsername}
+                          onChange={(e) =>
+                            setUpdatedUsername(e.target.value)
+                          }
+                        />
+                      </Form.Group>
+                      <Form.Group controlId="formEmail" className="mb-3">
+                        <Form.Label>Email</Form.Label>
+                        <Form.Control
+                          type="email"
+                          value={updatedEmail}
+                          onChange={(e) =>
+                            setUpdatedEmail(e.target.value)
+                          }
+                        />
+                      </Form.Group>
+                      <Form.Group controlId="formContactNum" className="mb-3">
+                        <Form.Label>Contact Number</Form.Label>
+                        <Form.Control
+                          type="text"
+                          value={updatedContactNum}
+                          onChange={(e) =>
+                            setUpdatedContactNum(e.target.value)
+                          }
+                        />
+                      </Form.Group>
+                    </Form>
                   </Tab>
-                ) : null}
-                <Tab eventKey="user" title="User Detail">
-                  <Form.Group controlId="formFullname" className="my-2">
-                    <Form.Label>Full Name</Form.Label>
-                    <Form.Control
-                      type="text"
-                      placeholder="Enter Full Name"
-                      value={updatedFullname}
-                      onChange={(e) => setUpdatedFullname(e.target.value)}
-                    />
-                  </Form.Group>
-                  <Form.Group controlId="formUsername" className="my-2">
-                    <Form.Label>Username</Form.Label>
-                    <Form.Control
-                      type="text"
-                      placeholder="Enter Username"
-                      value={updatedUsername}
-                      onChange={(e) => setUpdatedUsername(e.target.value)}
-                    />
-                  </Form.Group>
-                  <Form.Group controlId="formEmail" className="my-2">
-                    <Form.Label>Email</Form.Label>
-                    <Form.Control
-                      type="email"
-                      placeholder="Enter Email"
-                      value={updatedEmail}
-                      onChange={(e) => setUpdatedEmail(e.target.value)}
-                    />
-                  </Form.Group>
-                  <Form.Group controlId="formContactNum" className="my-2">
-                    <Form.Label>Contact Number</Form.Label>
-                    <Form.Control
-                      type="text"
-                      placeholder="Enter Contact Number"
-                      value={updatedContactNum}
-                      onChange={(e) => setUpdatedContactNum(e.target.value)}
-                    />
-                  </Form.Group>
-                </Tab>
-              </Tabs>
+                </Tabs>
 
-              <Button
-                variant="primary"
-                className="my-2"
-                onClick={handleUpdateProfile}
-              >
-                Update Profile
-              </Button>
-              <Button
-                variant="danger"
-                className="my-2 mx-2"
-                onClick={handleEditReset}
-              >
-                Cancel Editing
-              </Button>
-            </div>
-          )}
+                <Button
+                  variant="success"
+                  className="me-2"
+                  onClick={handleUpdateProfile}
+                >
+                  Update Profile
+                </Button>
+                <Button variant="danger" onClick={handleEditReset}>
+                  Cancel Editing
+                </Button>
+              </div>
+            )}
+          </Card.Body>
         </Card>
       )}
     </>
@@ -326,71 +400,103 @@ const PlantProfile = ({ userId }) => {
   return (
     <>
       {plantInfo && (
-        <Card className="p-4 mt-4">
-          {!isEditing ? (
-            <div>
-              <p>Full Name: {plantInfo.user.fullname}</p>
-              <p>Username: {plantInfo.user.username}</p>
-              <p>Email: {plantInfo.user.email}</p>
-              <p>Contact Number: {plantInfo.user.contactNum}</p>
-              <Button variant="primary" onClick={handleEditClick}>
-                <BsPencilSquare /> Edit Profile
-              </Button>
-            </div>
-          ) : (
-            <div>
-              <Form.Group controlId="formFullname" className="my-2">
-                <Form.Label>Full Name</Form.Label>
-                <Form.Control
-                  type="text"
-                  placeholder="Enter Full Name"
-                  value={updatedFullname}
-                  onChange={(e) => setUpdatedFullname(e.target.value)}
-                />
-              </Form.Group>
-              <Form.Group controlId="formUsername" className="my-2">
-                <Form.Label>Username</Form.Label>
-                <Form.Control
-                  type="text"
-                  placeholder="Enter Username"
-                  value={updatedUsername}
-                  onChange={(e) => setUpdatedUsername(e.target.value)}
-                />
-              </Form.Group>
-              <Form.Group controlId="formEmail" className="my-2">
-                <Form.Label>Email</Form.Label>
-                <Form.Control
-                  type="email"
-                  placeholder="Enter Email"
-                  value={updatedEmail}
-                  onChange={(e) => setUpdatedEmail(e.target.value)}
-                />
-              </Form.Group>
-              <Form.Group controlId="formContactNum" className="my-2">
-                <Form.Label>Contact Number</Form.Label>
-                <Form.Control
-                  type="text"
-                  placeholder="Enter Contact Number"
-                  value={updatedContactNum}
-                  onChange={(e) => setUpdatedContactNum(e.target.value)}
-                />
-              </Form.Group>
-              <Button
-                variant="primary"
-                className="my-2"
-                onClick={handleUpdateProfile}
-              >
-                Update Profile
-              </Button>
-              <Button
-                variant="danger"
-                className="my-2 mx-2"
-                onClick={handleEditReset}
-              >
-                Cancel Editing
-              </Button>
-            </div>
-          )}
+        <Card className="shadow-sm border-0 mt-4">
+          <Card.Body className="p-4">
+            {!isEditing ? (
+              <div>
+                <h3 className="mb-4">
+                  <BsPerson className="me-2" />
+                  Plant User Profile
+                </h3>
+                <Row>
+                  <Col md={6}>
+                    <p>
+                      <strong>Full Name:</strong> {plantInfo.user.fullname}
+                    </p>
+                    <p>
+                      <strong>Username:</strong> {plantInfo.user.username}
+                    </p>
+                  </Col>
+                  <Col md={6}>
+                    <p>
+                      <strong>Email:</strong> {plantInfo.user.email}
+                    </p>
+                    <p>
+                      <strong>Contact Number:</strong>{" "}
+                      {plantInfo.user.contactNum}
+                    </p>
+                  </Col>
+                </Row>
+                <Button
+                  variant="primary"
+                  onClick={handleEditClick}
+                  className="mt-3"
+                >
+                  <BsPencilSquare className="me-2" /> Edit Profile
+                </Button>
+              </div>
+            ) : (
+              <div>
+                <h3 className="mb-4">Edit Plant User Profile</h3>
+                <Form>
+                  <Row>
+                    <Col md={6}>
+                      <Form.Group controlId="formFullname" className="mb-3">
+                        <Form.Label>Full Name</Form.Label>
+                        <Form.Control
+                          type="text"
+                          placeholder="Enter Full Name"
+                          value={updatedFullname}
+                          onChange={(e) => setUpdatedFullname(e.target.value)}
+                        />
+                      </Form.Group>
+                      <Form.Group controlId="formUsername" className="mb-3">
+                        <Form.Label>Username</Form.Label>
+                        <Form.Control
+                          type="text"
+                          placeholder="Enter Username"
+                          value={updatedUsername}
+                          onChange={(e) => setUpdatedUsername(e.target.value)}
+                        />
+                      </Form.Group>
+                    </Col>
+                    <Col md={6}>
+                      <Form.Group controlId="formEmail" className="mb-3">
+                        <Form.Label>Email</Form.Label>
+                        <Form.Control
+                          type="email"
+                          placeholder="Enter Email"
+                          value={updatedEmail}
+                          onChange={(e) => setUpdatedEmail(e.target.value)}
+                        />
+                      </Form.Group>
+                      <Form.Group controlId="formContactNum" className="mb-3">
+                        <Form.Label>Contact Number</Form.Label>
+                        <Form.Control
+                          type="text"
+                          placeholder="Enter Contact Number"
+                          value={updatedContactNum}
+                          onChange={(e) => setUpdatedContactNum(e.target.value)}
+                        />
+                      </Form.Group>
+                    </Col>
+                  </Row>
+                  <div className="mt-3">
+                    <Button
+                      variant="success"
+                      onClick={handleUpdateProfile}
+                      className="me-2"
+                    >
+                      Update Profile
+                    </Button>
+                    <Button variant="danger" onClick={handleEditReset}>
+                      Cancel Editing
+                    </Button>
+                  </div>
+                </Form>
+              </div>
+            )}
+          </Card.Body>
         </Card>
       )}
     </>

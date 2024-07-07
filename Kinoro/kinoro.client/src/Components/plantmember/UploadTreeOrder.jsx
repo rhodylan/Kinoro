@@ -201,8 +201,8 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
                 <td>{order.orderId}</td>
                 <td>{order.customer.custName}</td>
                 <td>{order.customer.custEmail}</td>
-                <td>{order.totalTree}</td>
-                <td>{order.totalPrice}</td>
+                <td>{order.totalTree} trees</td>
+                <td>RM {order.totalPrice}</td>
                 <td>{order.orderDateCreated}</td>
                 <td>{order.orderStatus}</td>
               </tr>
@@ -221,7 +221,7 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
           <Form onSubmit={completeTreeOrder}>
             <Form.Group controlId="orderPic" className="my-2">
               <Form.Label>Upload Picture</Form.Label>
-              <Form.Control type="file" onChange={handleImageUpload} />
+              <Form.Control type="file" onChange={handleImageUpload} required/>
             </Form.Group>
             <Form.Group controlId="orderCoordinate" className="my-2">
               <Form.Label>Order Coordinate</Form.Label>
@@ -230,6 +230,7 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
                 value={coordinates}
                 onChange={(e) => setCoordinates(e.target.value)}
                 placeholder="Enter coordinates exp: 1.5638886, 103.6471363"
+                required
               />
             </Form.Group>
             <div className="my-3">

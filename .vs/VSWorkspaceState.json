@@ -1,7 +1,8 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\Kinoro"
   ],
-  "SelectedNode": "\\Kinoro.sln",
+  "SelectedNode": "\\.gitlab-ci.yml",
   "PreviewInSolutionExplorer": false
 }
