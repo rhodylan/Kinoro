@@ -13,11 +13,6 @@ using MongoDatabaseSettings = Kinoro.Server.Model.DatabaseSettings.MongoDatabase
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.Configure<StudentStoreDatabaseSettings>(builder.Configuration.GetSection(nameof(StudentStoreDatabaseSettings)));
-builder.Services.AddSingleton<IStudentStoreDatabaseSettings>(sp => sp.GetRequiredService<IOptions<StudentStoreDatabaseSettings>>().Value);
-builder.Services.AddSingleton<IMongoClient>(s => new MongoClient(builder.Configuration.GetValue<string>("StudentStoreDatabaseSettings:ConnectionString")));
-builder.Services.AddScoped<IStudentService, StudentService>();
-
 builder.Services.Configure<MongoDatabaseSettings>(builder.Configuration.GetSection("MongoDatabaseSettings"));
 builder.Services.AddSingleton<IMongoDatabaseSettings>(sp => sp.GetRequiredService<IOptions<MongoDatabaseSettings>>().Value);
 builder.Services.AddSingleton<IMongoClient>(s => new MongoClient(builder.Configuration.GetValue<string>("MongoDatabaseSettings:ConnectionString")));
