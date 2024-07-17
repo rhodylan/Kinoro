@@ -12,7 +12,7 @@
           "BouncyCastle.Cryptography": "2.3.1",
           "ChatAIze.GenerativeCS": "0.3.5",
           "MailKit": "4.4.0",
-          "Microsoft.AspNetCore.SpaProxy": "8.0.6",
+          "Microsoft.AspNetCore.SpaProxy": "8.0.7",
           "Microsoft.Extensions.Http": "8.0.0",
           "MimeKit": "4.4.0",
           "MongoDB.Driver": "2.24.0",
@@ -127,11 +127,11 @@
           }
         }
       },
-      "Microsoft.AspNetCore.SpaProxy/8.0.6": {
+      "Microsoft.AspNetCore.SpaProxy/8.0.7": {
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.SpaProxy.dll": {
-            "assemblyVersion": "8.0.6.0",
-            "fileVersion": "8.0.624.26909"
+            "assemblyVersion": "8.0.7.0",
+            "fileVersion": "8.0.724.31402"
           }
         }
       },
@@ -624,12 +624,12 @@
       "path": "mailkit/4.4.0",
       "hashPath": "mailkit.4.4.0.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.SpaProxy/8.0.6": {
+    "Microsoft.AspNetCore.SpaProxy/8.0.7": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-LBIMKEYxs06TJi/7ekqbfJ8VuoBqC3EORy+mw7Xp0gDIdDGhuaKkeT8BWIzetBbGVix4Tpn3k9GEdJ8Z7E7YOw==",
-      "path": "microsoft.aspnetcore.spaproxy/8.0.6",
-      "hashPath": "microsoft.aspnetcore.spaproxy.8.0.6.nupkg.sha512"
+      "sha512": "sha512-31Tcbla9XXgcKaso1VYPy5LBMzYSbY0i8taXYEyO6bknvak4DqKhWJ/FxDp7A9k21rT6QHyKT2P0Kl5FaeHDzA==",
+      "path": "microsoft.aspnetcore.spaproxy/8.0.7",
+      "hashPath": "microsoft.aspnetcore.spaproxy.8.0.7.nupkg.sha512"
     },
     "Microsoft.Bcl.AsyncInterfaces/1.1.1": {
       "type": "package",

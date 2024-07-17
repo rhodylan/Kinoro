@@ -51,7 +51,7 @@
             },
             "BouncyCastle.Cryptography": {
               "target": "Package",
-              "version": "[2.3.1, )"
+              "version": "[2.4.0, )"
             },
             "ChatAIze.GenerativeCS": {
               "target": "Package",
@@ -59,7 +59,7 @@
             },
             "MailKit": {
               "target": "Package",
-              "version": "[4.4.0, )"
+              "version": "[4.7.1.1, )"
             },
             "Microsoft.AspNetCore.SpaProxy": {
               "target": "Package",
@@ -71,7 +71,7 @@
             },
             "MimeKit": {
               "target": "Package",
-              "version": "[4.4.0, )"
+              "version": "[4.7.1, )"
             },
             "MongoDB.Driver": {
               "target": "Package",
