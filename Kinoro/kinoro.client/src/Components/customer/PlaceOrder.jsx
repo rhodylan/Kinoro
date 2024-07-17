@@ -103,25 +103,38 @@ const PlaceOrder = ({cart, setCart}) => {
   const handleAddToCart = (pkg) => {
     setCart((prevCart) => {
       // Check if the cart is empty or if the selected package's organization matches the cart's organization
-      if (
-        Object.keys(prevCart).length === 0 ||
-        Object.values(prevCart).some(item => item.orgId === pkg.orgId)
-      ) {
-        const updatedCart = { ...prevCart };
-        const pkgId = pkg.packId;
-  
-        if (updatedCart[pkgId]) {
-          updatedCart[pkgId].quantity += quantities[pkgId];
-        } else {
-          updatedCart[pkgId] = { ...pkg, quantity: quantities[pkgId] };
-        }
-  
-        alert(`${quantities[pkg.packId]} ${pkg.packName}(s) added to cart.`);
-        return updatedCart;
+
+      const updatedCart = { ...prevCart };
+      const pkgId = pkg.packId;
+
+      if (updatedCart[pkgId]) {
+        updatedCart[pkgId].quantity += quantities[pkgId];
       } else {
-        alert("You can only select packages from one organization.");
-        return prevCart; // No change to the cart
+        updatedCart[pkgId] = { ...pkg, quantity: quantities[pkgId] };
       }
+
+      alert(`${quantities[pkg.packId]} ${pkg.packName}(s) added to cart.`);
+      return updatedCart;
+
+      // if (
+      //   Object.keys(prevCart).length === 0 ||
+      //   Object.values(prevCart).some(item => item.orgId === pkg.orgId)
+      // ) {
+      //   const updatedCart = { ...prevCart };
+      //   const pkgId = pkg.packId;
+
+      //   if (updatedCart[pkgId]) {
+      //     updatedCart[pkgId].quantity += quantities[pkgId];
+      //   } else {
+      //     updatedCart[pkgId] = { ...pkg, quantity: quantities[pkgId] };
+      //   }
+
+      //   alert(`${quantities[pkg.packId]} ${pkg.packName}(s) added to cart.`);
+      //   return updatedCart;
+      // } else {
+      //   alert("You can only select packages from one organization.");
+      //   return prevCart; // No change to the cart
+      // }
     });
   };
 
@@ -360,10 +373,13 @@ const PlaceOrder = ({cart, setCart}) => {
                   <Card.Body>
                     <Row>
                       <Col md={8}>
-                        <Card.Title className="text-primary">
-                          {item.packName}
-                        </Card.Title>
-                        <Card.Text className="text-muted">
+                        <div className="d-flex flex-wrap align-items-center">
+                          <Card.Title className="text-primary mb-0 me-2">
+                            {item.packName}
+                          </Card.Title>
+                          <p className="text-muted mb-0">from {orgList.find(org => org.orgId === item.orgId)?.orgName || item.orgId}</p>
+                        </div>
+                        <Card.Text className="text-muted my-4">
                           {item.packDesc}
                         </Card.Text>
                       </Col>
@@ -386,7 +402,9 @@ const PlaceOrder = ({cart, setCart}) => {
                           >
                             <FaMinus />
                           </Button>
-                          <span className="mx-2 fw-bold">{quantities[item.packId] || 0}</span>
+                          <span className="mx-2 fw-bold">
+                            {quantities[item.packId] || 0}
+                          </span>
                           <Button
                             variant="outline-secondary"
                             size="sm"

@@ -118,6 +118,9 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
 
   const handleRefundOrder = async (refundId) => {
     updateLoadingState(refundId, "isSubmitting", true);
+    
+    var billInfo = null;
+
     try {
       const refund = refundList.find((refund) => refund.refundId === refundId);
       const proceedRefundData = {
@@ -126,20 +129,13 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
         refundStatus: "completed",
       };
 
-      const billResponse = await fetch(
-        `https://localhost:7027/api/Billing/${proceedRefundData.order.orderId}`,
-        {
-          method: "GET",
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+      while ((billInfo == null)) {
+        const billResponse = await fetch(
+          `https://localhost:7027/api/Billing/${proceedRefundData.order.orderId}`
+        );
 
-      if (!billResponse.ok) {
-        const billData = await billResponse.json();
-        throw new Error(billData.message);
+        billInfo = await billResponse.json();
       }
-
-      const billInfo = await billResponse.json();
 
       const stripeRefundData = {
         paymentIntentId: billInfo.paymentIntentId,

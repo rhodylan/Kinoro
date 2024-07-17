@@ -92,10 +92,38 @@ namespace Kinoro.Server.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+        
+        [HttpGet("verifyOrder")]
+        public ActionResult VerifyOrder(string orderId)
+        {
+            var existingOrder = orderService.GetOrderByOrderId(orderId);
+
+            if (existingOrder.Customer.CustEmail != null)
+            {
+                //generate random 6-digit code
+                Random random = new Random();
+                int code = random.Next(100000, 999999);
+
+                //email the code to the customer
+                string subject = "OTP code for order " + orderId;
+                string body = "<p style='margin-bottom: 15px;'>Dear " + existingOrder.Customer.CustName + ",</p>";
+                body += "<p style='margin-bottom: 15px;'>Your OTP code for order " + orderId + " is " + code + ". Please don't share this code with anyone. Beware of scammer!</p>";
+                body += "<p style='margin-bottom: 15px;'>Kinoro</p>";
+                body += "<p style='margin-bottom: 15px;'>This is automated message. Please do not reply here.</p>";
+
+                emailService.EmailUser(existingOrder.Customer.CustEmail, subject, body);
+
+                return Ok(new { message = "OTP code sent to the customer." , code, existingOrder.Customer.CustEmail});
+            }
+
+            return BadRequest(new { message = "Customer email is not available." });
+        }
 
         [HttpPost]
         public ActionResult<Order> Post([FromBody] Order order)
         {
+            Random random = new Random();
+
             //logic to generate sequential customer ID
             var lastCust = customerService.GetAllCustomers().LastOrDefault();
             string numericPartCust = new string(lastCust?.CustId.Where(char.IsDigit).ToArray());
@@ -110,7 +138,7 @@ namespace Kinoro.Server.Controllers
             var lastOrder = orderService.GetAllOrders().LastOrDefault();
             string numericPart = new string(lastOrder?.OrderId.Where(char.IsDigit).ToArray());
             var lastId = lastOrder == null ? 0 : int.Parse(numericPart);
-            string newId = "OD" + (lastId + 1).ToString("000");
+            string newId = "OD" + (lastId + 1).ToString("000") + "-" + random.Next(100000000, 999999999);
 
             order.OrderId = newId;
 
@@ -155,6 +183,7 @@ namespace Kinoro.Server.Controllers
         public ActionResult Patch([FromQuery] string orderId, [FromQuery] string teamId)
         {
             var existingOrder = orderService.GetOrderByOrderId(orderId);
+            var orderTracking = new OrderTracking();
 
             if (existingOrder == null)
             {
@@ -167,12 +196,29 @@ namespace Kinoro.Server.Controllers
                 TeamId = teamId
             };
 
-            // add order tracking details
-            var orderTracking = new OrderTracking
+            //checked if the order tracking is already assigned to the same team
+            if(existingOrder.TeamId == teamId)
             {
-                TrackDescription = "Order " + orderId + " assigned to team " + teamId,
-                TrackDate = DateTime.Now.ToString("dd-MM-yyyy"),
-            };
+                return BadRequest(new { message = "No update since the planting team is equal." });
+            }
+
+            if (existingOrder.OrderTracking.Any(x => x.TrackDescription.Contains("assigned to team")))
+            {
+                orderTracking = new OrderTracking
+                {
+                    TrackDescription = "Order " + orderId + " changed the planting team and assigned to team " + teamId,
+                    TrackDate = DateTime.Now.ToString("dd-MM-yyyy"),
+                };
+               
+            } else
+            {
+                // add order tracking details
+                orderTracking = new OrderTracking
+                {
+                    TrackDescription = "Order " + orderId + " assigned to team " + teamId,
+                    TrackDate = DateTime.Now.ToString("dd-MM-yyyy"),
+                };
+            }
 
             orderService.AssignTeamToOrder(orderId, teamId, orderTracking);
 
