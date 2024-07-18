@@ -1,0 +1,9 @@
+Ó
+Kinoro.Server.Model.Coordinateobject;
+Coordinate()+Kinoro.Server.Model.Coordinate.Coordinate()9
+CoordId.get*Kinoro.Server.Model.Coordinate.CoordId.get9
+CoordId.set*Kinoro.Server.Model.Coordinate.CoordId.set;
+Latitude.get+Kinoro.Server.Model.Coordinate.Latitude.get;
+Latitude.set+Kinoro.Server.Model.Coordinate.Latitude.set=
+Longitude.get,Kinoro.Server.Model.Coordinate.Longitude.get=
+Longitude.set,Kinoro.Server.Model.Coordinate.Longitude.set

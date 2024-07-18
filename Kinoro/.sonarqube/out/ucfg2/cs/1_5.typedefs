@@ -1,0 +1,13 @@
+Ý
+ Kinoro.Server.Model.CertificatesobjectA
+Certificates()/Kinoro.Server.Model.Certificates.Certificates()9
+
+CertId.get+Kinoro.Server.Model.Certificates.CertId.get9
+
+CertId.set+Kinoro.Server.Model.Certificates.CertId.set;
+OrderId.get,Kinoro.Server.Model.Certificates.OrderId.get;
+OrderId.set,Kinoro.Server.Model.Certificates.OrderId.set=
+CustName.get-Kinoro.Server.Model.Certificates.CustName.get=
+CustName.set-Kinoro.Server.Model.Certificates.CustName.set?
+CertImage.get.Kinoro.Server.Model.Certificates.CertImage.get?
+CertImage.set.Kinoro.Server.Model.Certificates.CertImage.set

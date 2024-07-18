@@ -1,0 +1,8 @@
+ý
+#Kinoro.Server.Service.RefundServiceobject$Kinoro.Server.Service.IRefundServiceø
+§RefundService(Kinoro.Server.Model.DatabaseSettings.IRefundCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ËKinoro.Server.Service.RefundService.RefundService(Kinoro.Server.Model.DatabaseSettings.IRefundCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)F
+GetAllRefunds()3Kinoro.Server.Service.RefundService.GetAllRefunds()`
+GetAllRefundsByOrgID(string)@Kinoro.Server.Service.RefundService.GetAllRefundsByOrgID(string)r
+%AddRefund(Kinoro.Server.Model.Refund)IKinoro.Server.Service.RefundService.AddRefund(Kinoro.Server.Model.Refund)¨
+@UpdateRefundStatusByRefundId(string, Kinoro.Server.Model.Refund)dKinoro.Server.Service.RefundService.UpdateRefundStatusByRefundId(string, Kinoro.Server.Model.Refund)d
+DeleteRefundByRefundId(string)BKinoro.Server.Service.RefundService.DeleteRefundByRefundId(string)

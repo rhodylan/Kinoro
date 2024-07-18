@@ -1,0 +1,10 @@
+ø	
+$Kinoro.Server.Service.PackageServiceobject%Kinoro.Server.Service.IPackageServiceý
+©PackageService(Kinoro.Server.Model.DatabaseSettings.IPackageCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÎKinoro.Server.Service.PackageService.PackageService(Kinoro.Server.Model.DatabaseSettings.IPackageCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)‘
+4AddPackage(Kinoro.Server.Model.PackageModel.Package)YKinoro.Server.Service.PackageService.AddPackage(Kinoro.Server.Model.PackageModel.Package)I
+GetAllPackages()5Kinoro.Server.Service.PackageService.GetAllPackages()a
+GetAllPackageByOrgID(string)AKinoro.Server.Service.PackageService.GetAllPackageByOrgID(string)]
+GetPackageByPackId(string)?Kinoro.Server.Service.PackageService.GetPackageByPackId(string)c
+DeletePackageByPackId(string)BKinoro.Server.Service.PackageService.DeletePackageByPackId(string)a
+DeletePackageByOrgId(string)AKinoro.Server.Service.PackageService.DeletePackageByOrgId(string)·
+GUpdatePackageByPackId(string, Kinoro.Server.Model.PackageModel.Package)lKinoro.Server.Service.PackageService.UpdatePackageByPackId(string, Kinoro.Server.Model.PackageModel.Package)

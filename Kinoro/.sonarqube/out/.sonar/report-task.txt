@@ -1,0 +1,7 @@
+organization=rhodylan1
+projectKey=rhodylan1_kinoro
+serverUrl=https://sonarcloud.io
+serverVersion=8.0.0.55985
+dashboardUrl=https://sonarcloud.io/dashboard?id=rhodylan1_kinoro
+ceTaskId=AZDDUd2wy5APYVUR6VXW
+ceTaskUrl=https://sonarcloud.io/api/ce/task?id=AZDDUd2wy5APYVUR6VXW

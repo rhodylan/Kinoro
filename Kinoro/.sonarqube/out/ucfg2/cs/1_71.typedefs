@@ -1,0 +1,9 @@
+ß
+.Kinoro.Server.Model.Stripe.StripeRefundRequestobject]
+StripeRefundRequest()DKinoro.Server.Model.Stripe.StripeRefundRequest.StripeRefundRequest()Y
+PaymentIntentId.getBKinoro.Server.Model.Stripe.StripeRefundRequest.PaymentIntentId.getY
+PaymentIntentId.setBKinoro.Server.Model.Stripe.StripeRefundRequest.PaymentIntentId.setG
+
+Amount.get9Kinoro.Server.Model.Stripe.StripeRefundRequest.Amount.getG
+
+Amount.set9Kinoro.Server.Model.Stripe.StripeRefundRequest.Amount.set

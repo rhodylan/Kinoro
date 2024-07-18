@@ -1,0 +1,11 @@
+ç
+
+)Kinoro.Server.Service.PlantingTeamServiceobject*Kinoro.Server.Service.IPlantingTeamService–
+³PlantingTeamService(Kinoro.Server.Model.DatabaseSettings.IPlantingTeamCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÝKinoro.Server.Service.PlantingTeamService.PlantingTeamService(Kinoro.Server.Model.DatabaseSettings.IPlantingTeamCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)–
+4CreatePlantingTeam(Kinoro.Server.Model.PlantingTeam)^Kinoro.Server.Service.PlantingTeamService.CreatePlantingTeam(Kinoro.Server.Model.PlantingTeam)\
+GetPlantingTeam(string)AKinoro.Server.Service.PlantingTeamService.GetPlantingTeam(string)X
+GetAllPlantingTeams()?Kinoro.Server.Service.PlantingTeamService.GetAllPlantingTeams()^
+GetPlantingTeams(string)BKinoro.Server.Service.PlantingTeamService.GetPlantingTeams(string)b
+RemovePlantingTeam(string)DKinoro.Server.Service.PlantingTeamService.RemovePlantingTeam(string)¦
+<UpdatePlantingTeam(string, Kinoro.Server.Model.PlantingTeam)fKinoro.Server.Service.PlantingTeamService.UpdatePlantingTeam(string, Kinoro.Server.Model.PlantingTeam)®
+@UpdateIsLeaderPlantingMemberInPlantingTeam(string, string, bool)jKinoro.Server.Service.PlantingTeamService.UpdateIsLeaderPlantingMemberInPlantingTeam(string, string, bool)

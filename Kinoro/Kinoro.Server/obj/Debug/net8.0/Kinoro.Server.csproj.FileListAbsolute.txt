@@ -72,3 +72,4 @@ C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\refint\K
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\Kinoro.Server.pdb
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\Kinoro.Server.genruntimeconfig.cache
 C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\obj\Debug\net8.0\ref\Kinoro.Server.dll
+C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\bin\Debug\net8.0\System.Formats.Asn1.dll
