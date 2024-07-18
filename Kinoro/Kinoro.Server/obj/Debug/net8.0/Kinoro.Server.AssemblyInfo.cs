@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Kinoro.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+63e33e75be4df4cad1066938afcc01921e8e82c2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4022a9b17b1ec5b6ec3802194ebf6f40a9f4e982")]
 [assembly: System.Reflection.AssemblyProductAttribute("Kinoro.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Kinoro.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
