@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <AnalysisConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sonarsource.com/msbuild/integration/2015/1">
-  <SonarConfigDir>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\conf</SonarConfigDir>
-  <SonarOutputDir>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\out</SonarOutputDir>
-  <SonarBinDir>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\bin</SonarBinDir>
-  <SonarScannerWorkingDirectory>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server</SonarScannerWorkingDirectory>
+  <SonarConfigDir>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\conf</SonarConfigDir>
+  <SonarOutputDir>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\out</SonarOutputDir>
+  <SonarBinDir>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\bin</SonarBinDir>
+  <SonarScannerWorkingDirectory>C:\Users\Acer\source\repos\kinoro\Kinoro</SonarScannerWorkingDirectory>
   <HasBeginStepCommandLineCredentials>true</HasBeginStepCommandLineCredentials>
   <SonarQubeHostUrl>https://sonarcloud.io</SonarQubeHostUrl>
   <SonarQubeVersion>8.0.0.55985</SonarQubeVersion>
@@ -13,7 +13,7 @@
     <ConfigSetting Id="TfsUri" />
     <ConfigSetting Id="VsCoverageConverterToolPath" />
     <ConfigSetting Id="UnchangedFilesPath" />
-    <ConfigSetting Id="sonar.pullrequest.cache.basepath" Value="C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server" />
+    <ConfigSetting Id="sonar.pullrequest.cache.basepath" Value="C:\Users\Acer\source\repos\kinoro\Kinoro" />
     <ConfigSetting Id="settings.file.path" Value="C:\Users\Acer\.dotnet\tools\.store\dotnet-sonarscanner\6.2.0\dotnet-sonarscanner\6.2.0\tools\netcoreapp3.1\any\SonarQube.Analysis.xml" />
   </AdditionalConfig>
   <ServerSettings>
@@ -181,8 +181,8 @@ Automatic Analysis will not be available between 07:00 CET and 09:00 CET</Proper
   <AnalyzersSettings>
     <AnalyzerSettings>
       <Language>cs</Language>
-      <RulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\conf\Sonar-cs.ruleset</RulesetPath>
-      <DeactivatedRulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\conf\Sonar-cs-none.ruleset</DeactivatedRulesetPath>
+      <RulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\conf\Sonar-cs.ruleset</RulesetPath>
+      <DeactivatedRulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\conf\Sonar-cs-none.ruleset</DeactivatedRulesetPath>
       <AnalyzerPlugins>
         <AnalyzerPlugin Key="csharp" Version="9.29.0.95321" StaticResourceName="SonarAnalyzer-9.29.0.95321.zip">
           <AssemblyPaths>
@@ -210,13 +210,13 @@ Automatic Analysis will not be available between 07:00 CET and 09:00 CET</Proper
         </AnalyzerPlugin>
       </AnalyzerPlugins>
       <AdditionalFilePaths>
-        <Path>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\conf\cs\SonarLint.xml</Path>
+        <Path>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\conf\cs\SonarLint.xml</Path>
       </AdditionalFilePaths>
     </AnalyzerSettings>
     <AnalyzerSettings>
       <Language>vbnet</Language>
-      <RulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\conf\Sonar-vbnet.ruleset</RulesetPath>
-      <DeactivatedRulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\conf\Sonar-vbnet-none.ruleset</DeactivatedRulesetPath>
+      <RulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\conf\Sonar-vbnet.ruleset</RulesetPath>
+      <DeactivatedRulesetPath>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\conf\Sonar-vbnet-none.ruleset</DeactivatedRulesetPath>
       <AnalyzerPlugins>
         <AnalyzerPlugin Key="csharp" Version="9.29.0.95321" StaticResourceName="SonarAnalyzer-9.29.0.95321.zip">
           <AssemblyPaths>
@@ -238,7 +238,7 @@ Automatic Analysis will not be available between 07:00 CET and 09:00 CET</Proper
         </AnalyzerPlugin>
       </AnalyzerPlugins>
       <AdditionalFilePaths>
-        <Path>C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\.sonarqube\conf\vbnet\SonarLint.xml</Path>
+        <Path>C:\Users\Acer\source\repos\kinoro\Kinoro\.sonarqube\conf\vbnet\SonarLint.xml</Path>
       </AdditionalFilePaths>
     </AnalyzerSettings>
   </AnalyzersSettings>
