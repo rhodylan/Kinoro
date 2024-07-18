@@ -43,6 +43,7 @@ unit-test-job:   # This job runs in the test stage.
 #     - sleep 10
 #     - echo "No lint issues found."
 
+#test pipeline
 sonarcloud-check:
   stage: test
   cache:
