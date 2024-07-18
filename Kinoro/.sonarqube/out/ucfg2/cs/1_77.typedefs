@@ -1,11 +1,0 @@
-¬
-)Kinoro.Server.Service.OrganizationServiceobject*Kinoro.Server.Service.IOrganizationService–
-³OrganizationService(Kinoro.Server.Model.DatabaseSettings.IOrganizationCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÝKinoro.Server.Service.OrganizationService.OrganizationService(Kinoro.Server.Model.DatabaseSettings.IOrganizationCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)–
-4CreateOrganization(Kinoro.Server.Model.Organization)^Kinoro.Server.Service.OrganizationService.CreateOrganization(Kinoro.Server.Model.Organization)R
-GetOrganizations()<Kinoro.Server.Service.OrganizationService.GetOrganizations()\
-GetOrganization(string)AKinoro.Server.Service.OrganizationService.GetOrganization(string)l
-GetOrganizationByUserId(string)IKinoro.Server.Service.OrganizationService.GetOrganizationByUserId(string)b
-RemoveOrganization(string)DKinoro.Server.Service.OrganizationService.RemoveOrganization(string)¦
-<CreateReferralCode(string, Kinoro.Server.Model.Organization)fKinoro.Server.Service.OrganizationService.CreateReferralCode(string, Kinoro.Server.Model.Organization)¦
-<UpdateOrganization(string, Kinoro.Server.Model.Organization)fKinoro.Server.Service.OrganizationService.UpdateOrganization(string, Kinoro.Server.Model.Organization)Â
-JUpdatePlantingTeamInOrganization(string, Kinoro.Server.Model.Organization)tKinoro.Server.Service.OrganizationService.UpdatePlantingTeamInOrganization(string, Kinoro.Server.Model.Organization)

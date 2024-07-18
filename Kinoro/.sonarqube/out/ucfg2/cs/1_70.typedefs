@@ -1,19 +1,0 @@
-Õ
-"Kinoro.Server.Model.PlantingMemberobjectG
-PlantingMember()3Kinoro.Server.Model.PlantingMember.PlantingMember()?
-MemberId.get/Kinoro.Server.Model.PlantingMember.MemberId.get?
-MemberId.set/Kinoro.Server.Model.PlantingMember.MemberId.set7
-User.get+Kinoro.Server.Model.PlantingMember.User.get7
-User.set+Kinoro.Server.Model.PlantingMember.User.set9
-	OrgId.get,Kinoro.Server.Model.PlantingMember.OrgId.get9
-	OrgId.set,Kinoro.Server.Model.PlantingMember.OrgId.set;
-
-TeamId.get-Kinoro.Server.Model.PlantingMember.TeamId.get;
-
-TeamId.set-Kinoro.Server.Model.PlantingMember.TeamId.set;
-
-Status.get-Kinoro.Server.Model.PlantingMember.Status.get;
-
-Status.set-Kinoro.Server.Model.PlantingMember.Status.set?
-isLeader.get/Kinoro.Server.Model.PlantingMember.isLeader.get?
-isLeader.set/Kinoro.Server.Model.PlantingMember.isLeader.set

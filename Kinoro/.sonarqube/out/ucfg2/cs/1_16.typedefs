@@ -1,8 +1,0 @@
-Ç
-+Kinoro.Server.Controllers.PackageController'Microsoft.AspNetCore.Mvc.ControllerBaseobject 
-8PackageController(Kinoro.Server.Service.IPackageService)dKinoro.Server.Controllers.PackageController.PackageController(Kinoro.Server.Service.IPackageService)d
-GetPackagesByOrgId(string)FKinoro.Server.Controllers.PackageController.GetPackagesByOrgId(string)d
-GetPackageByPackId(string)FKinoro.Server.Controllers.PackageController.GetPackageByPackId(string)Œ
-.Post(Kinoro.Server.Model.PackageModel.Package)ZKinoro.Server.Controllers.PackageController.Post(Kinoro.Server.Model.PackageModel.Package)š
-5Put(string, Kinoro.Server.Model.PackageModel.Package)aKinoro.Server.Controllers.PackageController.Put(string, Kinoro.Server.Model.PackageModel.Package)L
-Delete(string):Kinoro.Server.Controllers.PackageController.Delete(string)

@@ -1,8 +1,0 @@
-è
-$Kinoro.Server.Service.StudentServiceobject%Kinoro.Server.Service.IStudentServiceà
-oStudentService(Kinoro.Server.Model.DatabaseSettings.IStudentStoreDatabaseSettings, MongoDB.Driver.IMongoClient)îKinoro.Server.Service.StudentService.StudentService(Kinoro.Server.Model.DatabaseSettings.IStudentStoreDatabaseSettings, MongoDB.Driver.IMongoClient)o
-#Create(Kinoro.Server.Model.Student)HKinoro.Server.Service.StudentService.Create(Kinoro.Server.Model.Student)3
-Get()*Kinoro.Server.Service.StudentService.Get()?
-Get(string)0Kinoro.Server.Service.StudentService.Get(string)E
-Remove(string)3Kinoro.Server.Service.StudentService.Remove(string)
-+Update(string, Kinoro.Server.Model.Student)PKinoro.Server.Service.StudentService.Update(string, Kinoro.Server.Model.Student)

@@ -1,6 +1,0 @@
-•
-8Kinoro.Server.Controllers.Stripe.StripePaymentController'Microsoft.AspNetCore.Mvc.ControllerBaseobjectÒ
-JCreatePaymentIntent(Kinoro.Server.Model.Stripe.StripePaymentIntendRequest)ƒKinoro.Server.Controllers.Stripe.StripePaymentController.CreatePaymentIntent(Kinoro.Server.Model.Stripe.StripePaymentIntendRequest)§
-5SendInvoice(Kinoro.Server.Model.Stripe.StripeInvoice)nKinoro.Server.Controllers.Stripe.StripePaymentController.SendInvoice(Kinoro.Server.Model.Stripe.StripeInvoice)·
-=RefundPayment(Kinoro.Server.Model.Stripe.StripeRefundRequest)vKinoro.Server.Controllers.Stripe.StripePaymentController.RefundPayment(Kinoro.Server.Model.Stripe.StripeRefundRequest)o
-StripePaymentController()RKinoro.Server.Controllers.Stripe.StripePaymentController.StripePaymentController()

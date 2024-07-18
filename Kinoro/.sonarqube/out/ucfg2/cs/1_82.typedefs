@@ -1,14 +1,0 @@
-Ã
-"Kinoro.Server.Service.OrderServiceobject#Kinoro.Server.Service.IOrderServiceó
-¥OrderService(Kinoro.Server.Model.DatabaseSettings.IOrderCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÈKinoro.Server.Service.OrderService.OrderService(Kinoro.Server.Model.DatabaseSettings.IOrderCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ƒ
-.AddOrder(Kinoro.Server.Model.OrderModel.Order)QKinoro.Server.Service.OrderService.AddOrder(Kinoro.Server.Model.OrderModel.Order)C
-GetAllOrders()1Kinoro.Server.Service.OrderService.GetAllOrders()]
-GetAllOrdersByOrgID(string)>Kinoro.Server.Service.OrderService.GetAllOrdersByOrgID(string)_
-GetAllOrdersByTeamID(string)?Kinoro.Server.Service.OrderService.GetAllOrdersByTeamID(string)Y
-GetOrderByOrderId(string)<Kinoro.Server.Service.OrderService.GetOrderByOrderId(string)[
-DeleteOrderByOrgId(string)=Kinoro.Server.Service.OrderService.DeleteOrderByOrgId(string)_
-DeleteOrderByOrderId(string)?Kinoro.Server.Service.OrderService.DeleteOrderByOrderId(string)«
-BUpdateOrderByOrderId(string, Kinoro.Server.Model.OrderModel.Order)eKinoro.Server.Service.OrderService.UpdateOrderByOrderId(string, Kinoro.Server.Model.OrderModel.Order)Å
-OAssignTeamToOrder(string, string, Kinoro.Server.Model.OrderModel.OrderTracking)rKinoro.Server.Service.OrderService.AssignTeamToOrder(string, string, Kinoro.Server.Model.OrderModel.OrderTracking)
-3CompleteOrder(Kinoro.Server.Model.OrderModel.Order)VKinoro.Server.Service.OrderService.CompleteOrder(Kinoro.Server.Model.OrderModel.Order)Ï
-TEmailOrderCreated(string, string, double, int, Kinoro.Server.Model.OrderModel.Order)wKinoro.Server.Service.OrderService.EmailOrderCreated(string, string, double, int, Kinoro.Server.Model.OrderModel.Order)
