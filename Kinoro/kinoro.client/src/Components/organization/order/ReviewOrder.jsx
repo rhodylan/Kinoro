@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { Container, Table, Button, Modal, DropdownButton, Dropdown, OverlayTrigger, Tooltip, Form, Spinner, Pagination } from "react-bootstrap";
-import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import { FaCheckCircle, FaTimesCircle, FaInfoCircle } from "react-icons/fa";
 import { RiRefund2Line } from "react-icons/ri";
 
 const ReviewOrderContent = ({ orgInfo }) => {
@@ -10,6 +10,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
   const [refundList, setRefundList] = useState([]);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [selectedPlantingTeam, setSelectedPlantingTeam] = useState(null);
+  const [tempPlantingTeam, setTempPlantingTeam] = useState(null);
   const [showOrderModal, setOrderShowModal] = useState(false);
   const [showRefundForm, setShowRefundForm] = useState(false);
   const [refundReason, setRefundReason] = useState("");
@@ -21,7 +22,9 @@ const ReviewOrderContent = ({ orgInfo }) => {
   const itemsPerPage = 10;
 
   useEffect(() => {
-    if(!orgInfo) return;
+    if (!orgInfo) return;
+
+    var data = null;
 
     const fetchOrderInfo = async () => {
       try {
@@ -35,7 +38,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
           }
         );
 
-        const data = await response.json();
+        data = await response.json();
 
         if (response.ok) {
           setOrderInfoList(data);
@@ -48,7 +51,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
       }
     };
 
-    if (orgInfo) {
+    if (orgInfo && data == null) {
       fetchOrderInfo();
     }
   }, [orgInfo]);
@@ -123,6 +126,14 @@ const ReviewOrderContent = ({ orgInfo }) => {
 
   const handleOrderDetails = async (order) => {
     setSelectedOrder(order);
+
+    //based on the setSelectedOrder.teamId, fetch the teamName
+    if (order.teamId) {
+      const team = plantingTeamList.find((team) => team.teamId === order.teamId);
+      setSelectedPlantingTeam(team);
+      setTempPlantingTeam(team);
+    }
+
     setOrderShowModal(true);
 
     if (order.orderImage) {
@@ -141,7 +152,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
           setOrderImageUrl(imageUrl);
         } else {
           setOrderImageUrl(null);
-          alert("Order details not available. Please try again.");
+          alert("Order image are not yet available.");
         }
       } catch (error) {
         console.error("Error:", error);
@@ -153,16 +164,17 @@ const ReviewOrderContent = ({ orgInfo }) => {
     }
   };
 
-  const handleTeamSelect = (teamId) => {
-    setSelectedPlantingTeam(teamId);
+  const handleTeamSelect = (eventKey) => {
+    const team = JSON.parse(eventKey);
+    setSelectedPlantingTeam(team);
   };
 
-  const assignTeam = async (teamId) => {
-    if (teamId && selectedOrder) {
+  const assignTeam = async (team) => {
+    if (team && selectedOrder) {
       setIsSubmitting(true);
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Order/assignOrder?orderId=${selectedOrder.orderId}&teamId=${teamId}`,
+          `https://localhost:7027/api/Order/assignOrder?orderId=${selectedOrder.orderId}&teamId=${team.teamId}`,
           {
             method: "PATCH",
             headers: {
@@ -174,7 +186,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
         const data = await response.json();
 
         if (response.ok) {
-          alert("Order is assigned to the planting team successfully.");
+          alert("Order is successfully assigned to the planting team.");
           window.location.reload();
         } else {
           alert(data.message);
@@ -244,32 +256,32 @@ const ReviewOrderContent = ({ orgInfo }) => {
 
   return (
     <Container className="mt-5">
-      <h3>Order List</h3>
+      <h3> Order List</h3>
       <div className="my-3">
         <Button
-          variant={filterType === "all" ? "primary" : "outline-primary"}
-          onClick={() => setFilterType("all")}
+          variant={filterType === 'all' ? 'primary' : 'outline-primary'}
+          onClick={() => setFilterType('all')}
           className="me-2"
         >
           All orders
         </Button>
         <Button
-          variant={filterType === "pending" ? "danger" : "outline-danger"}
-          onClick={() => setFilterType("pending")}
+          variant={filterType === 'pending' ? 'danger' : 'outline-danger'}
+          onClick={() => setFilterType('pending')}
           className="mx-2"
         >
           <FaTimesCircle /> Pending orders
         </Button>
         <Button
-          variant={filterType === "completed" ? "success" : "outline-success"}
-          onClick={() => setFilterType("completed")}
+          variant={filterType === 'completed' ? 'success' : 'outline-success'}
+          onClick={() => setFilterType('completed')}
           className="mx-2"
         >
           <FaCheckCircle /> Completed orders
         </Button>
         <Button
-          variant={filterType === "refunded" ? "warning" : "outline-warning"}
-          onClick={() => setFilterType("refunded")}
+          variant={filterType === 'refunded' ? 'warning' : 'outline-warning'}
+          onClick={() => setFilterType('refunded')}
           className="mx-2"
         >
           <RiRefund2Line /> Refunded Orders
@@ -277,14 +289,14 @@ const ReviewOrderContent = ({ orgInfo }) => {
       </div>
       {displayedOrders.length > 0 ? (
         <>
-          <Table striped bordered hover>
+          <Table striped bordered hover responsive>
             <thead>
               <tr>
                 <th>No</th>
                 <th>Order ID</th>
                 <th>Customer Name</th>
                 <th>Customer Email</th>
-                <th>Total Number of Tree</th>
+                <th>Total Number of Trees</th>
                 <th>Total Price</th>
                 <th>Order Date</th>
                 <th>Order Status</th>
@@ -304,10 +316,10 @@ const ReviewOrderContent = ({ orgInfo }) => {
                   <td>{order.orderStatus}</td>
                   <td>
                     <Button
-                      variant="primary"
+                      variant="info"
                       onClick={() => handleOrderDetails(order)}
                     >
-                      Details on package
+                      <FaInfoCircle /> Details
                     </Button>
                   </td>
                 </tr>
@@ -327,10 +339,10 @@ const ReviewOrderContent = ({ orgInfo }) => {
           </Pagination>
         </>
       ) : (
-        <p>No order available yet.</p>
+        <p>No orders available yet.</p>
       )}
 
-      <Modal show={showOrderModal} onHide={() => setOrderShowModal(false)}>
+      <Modal show={showOrderModal} onHide={() => setOrderShowModal(false)} size="lg">
         <Modal.Header closeButton>
           <Modal.Title>Order Details</Modal.Title>
         </Modal.Header>
@@ -368,12 +380,12 @@ const ReviewOrderContent = ({ orgInfo }) => {
               <h5>Planting Team Assigned</h5>
               <p>
                 {selectedOrder.teamId
-                  ? selectedOrder.teamId
+                  ? selectedOrder.teamId + " - " + tempPlantingTeam.teamName
                   : "No planting team assigned yet."}
               </p>
 
               <h5>Order Image and Coordinate</h5>
-              <p>
+              <div>
                 {orderImageUrl ? (
                   <img
                     src={orderImageUrl}
@@ -381,20 +393,19 @@ const ReviewOrderContent = ({ orgInfo }) => {
                     style={{ maxWidth: "100%" }}
                   />
                 ) : (
-                  "No image available yet"
+                  "No image available yet."
                 )}
-              </p>
+              </div>
               <p>
                 {selectedOrder.orderCoords
                   ? `(${selectedOrder.orderCoords.latitude},  ${selectedOrder.orderCoords.longitude})`
-                  : "No coordinate available yet."}
+                  : "No coordinates available yet."}
               </p>
 
-              {selectedOrder.orderStatus === "completed" ||
-              selectedOrder.orderStatus === "refunded" ? null : (
+              {(selectedOrder.orderStatus === 'completed' || selectedOrder.orderStatus === 'refunded') ? null : (
                 <div className="d-flex align-items-center">
                   <DropdownButton
-                    title="Select Planting Team"
+                    title={selectedPlantingTeam ? selectedPlantingTeam.teamId + " - " + selectedPlantingTeam.teamName : "Select Planting Team"}
                     onSelect={handleTeamSelect}
                   >
                     {plantingTeamList.length > 0 ? (
@@ -402,9 +413,9 @@ const ReviewOrderContent = ({ orgInfo }) => {
                         {plantingTeamList.map((team) => (
                           <Dropdown.Item
                             key={team.teamId}
-                            eventKey={team.teamId}
+                            eventKey={JSON.stringify(team)}
                           >
-                            {team.teamName}
+                            {team.teamId} - {team.teamName}
                           </Dropdown.Item>
                         ))}
                       </>
@@ -435,13 +446,12 @@ const ReviewOrderContent = ({ orgInfo }) => {
                   {refundList.some(
                     (refund) =>
                       refund.order.orderId === selectedOrder.orderId &&
-                      refund.refundStatus === "pending"
+                      refund.refundStatus === 'pending'
                   ) ? (
                     <OverlayTrigger
                       overlay={
                         <Tooltip>
-                          Refund request already submitted. Check refund order
-                          page.
+                          Refund request already submitted. Check refund order page.
                         </Tooltip>
                       }
                     >
@@ -449,7 +459,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
                         <Button
                           variant="danger"
                           disabled
-                          style={{ pointerEvents: "none" }}
+                          style={{ pointerEvents: 'none' }}
                         >
                           Refund Order
                         </Button>
@@ -512,7 +522,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
               ) : null}
             </>
           ) : (
-            <p>Order details is not available. Please try again.</p>
+            <p>Order details are not available. Please try again.</p>
           )}
         </Modal.Body>
       </Modal>

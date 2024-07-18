@@ -1,5 +1,0 @@
-à
-"Kinoro.Server.Service.EmailServiceobject#Kinoro.Server.Service.IEmailServiceõ
-:EmailService(Kinoro.Server.Service.AzureBlob.IBlobService)]Kinoro.Server.Service.EmailService.EmailService(Kinoro.Server.Service.AzureBlob.IBlobService)i
-!EmailUser(string, string, string)DKinoro.Server.Service.EmailService.EmailUser(string, string, string)´
-ÅEmailUserWithAttachment(string, string, string, string, Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.IFormFile)§Kinoro.Server.Service.EmailService.EmailUserWithAttachment(string, string, string, string, Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.IFormFile)

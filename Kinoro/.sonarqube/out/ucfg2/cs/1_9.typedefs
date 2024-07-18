@@ -1,5 +1,0 @@
-Ý
-+Kinoro.Server.Controllers.BillingController'Microsoft.AspNetCore.Mvc.ControllerBaseobject 
-8BillingController(Kinoro.Server.Service.IBillingService)dKinoro.Server.Controllers.BillingController.BillingController(Kinoro.Server.Service.IBillingService)f
-GetBillingByOrderId(string)GKinoro.Server.Controllers.BillingController.GetBillingByOrderId(string)r
-!Post(Kinoro.Server.Model.Billing)MKinoro.Server.Controllers.BillingController.Post(Kinoro.Server.Model.Billing)

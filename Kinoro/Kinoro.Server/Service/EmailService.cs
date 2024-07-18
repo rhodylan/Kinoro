@@ -25,6 +25,7 @@ namespace Kinoro.Server.Service
             };
             message.Body = bodyBuilder.ToMessageBody();
 
+
             using (var client = new SmtpClient())
             {
                 client.Connect("smtp.gmail.com", 587, false);

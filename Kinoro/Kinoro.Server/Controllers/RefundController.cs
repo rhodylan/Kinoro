@@ -1,4 +1,5 @@
 ﻿using Kinoro.Server.Model;
+using Kinoro.Server.Model.OrderModel;
 using Kinoro.Server.Service;
 using Microsoft.AspNetCore.Mvc;
 
@@ -38,16 +39,19 @@ namespace Kinoro.Server.Controllers
 
             refund.RefundId = newRefundId;
             refund.RefundStatus = "pending";
+            
+            string custEmail = refund.Order.Customer.CustEmail;
+            string custName = refund.Order.Customer.CustName;
 
             //email the customer about the refund
             string subject = newRefundId + " Refund Request Submitted";
-            string body = "<p style='margin-bottom: 15px;'>Dear " + refund.Order.Customer.CustName + ",</p>";
+            string body = "<p style='margin-bottom: 15px;'>Dear " + custName + ",</p>";
             body += "<p style='margin-bottom: 15px;'> Your refund request has been submitted. We will process it as soon as possible.</p>";
             body += "<p style='margin-bottom: 15px;'>Kinoro</p>";
             body += "<p style='margin-bottom: 15px;'>This is automated message. Please do not reply here.</p>";
 
             //send email to customer
-            emailService.EmailUser(refund.Order.Customer.CustEmail, subject, body);
+            emailService.EmailUser(custEmail, subject, body);
 
             return refundService.AddRefund(refund);
         }
@@ -67,6 +71,15 @@ namespace Kinoro.Server.Controllers
                 refundIn.Order.OrderStatus = "refunded";
 
                 emailService.EmailUser(refundIn.Order.Customer.CustEmail, subject, body);
+
+                // update the order status
+                var orderTracking = new OrderTracking
+                {
+                    TrackDescription = "Order " + refundIn.Order.OrderId + " has been refunded",
+                    TrackDate = DateTime.Now.ToString("dd-MM-yyyy"),
+                };
+
+                refundIn.Order.OrderTracking.Add(orderTracking);
 
                 orderService.UpdateOrderByOrderId(refundIn.Order.OrderId, refundIn.Order);
 

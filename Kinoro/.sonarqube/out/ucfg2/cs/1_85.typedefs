@@ -1,9 +1,0 @@
-¼
-AKinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettingsobjectBKinoro.Server.Model.DatabaseSettings.IStudentStoreDatabaseSettings‚
-StudentStoreDatabaseSettings()`Kinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettings.StudentStoreDatabaseSettings()z
-StudentsCollectionName.get\Kinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettings.StudentsCollectionName.getz
-StudentsCollectionName.set\Kinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettings.StudentsCollectionName.setn
-ConnectionString.getVKinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettings.ConnectionString.getn
-ConnectionString.setVKinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettings.ConnectionString.setf
-DatabaseName.getRKinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettings.DatabaseName.getf
-DatabaseName.setRKinoro.Server.Model.DatabaseSettings.StudentStoreDatabaseSettings.DatabaseName.set

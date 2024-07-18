@@ -1,11 +1,0 @@
-‘
-Kinoro.Server.Model.Studentobject2
-	Student()%Kinoro.Server.Model.Student.Student():
-StudentId.get)Kinoro.Server.Model.Student.StudentId.get:
-StudentId.set)Kinoro.Server.Model.Student.StudentId.set0
-Name.get$Kinoro.Server.Model.Student.Name.get0
-Name.set$Kinoro.Server.Model.Student.Name.set2
-	Email.get%Kinoro.Server.Model.Student.Email.get2
-	Email.set%Kinoro.Server.Model.Student.Email.set8
-Password.get(Kinoro.Server.Model.Student.Password.get8
-Password.set(Kinoro.Server.Model.Student.Password.set

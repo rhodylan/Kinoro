@@ -43,7 +43,8 @@ const PaymentForm = ({ amount, custName, custEmail, onSuccess }) => {
         setError(paymentResult.error.message);
       } else {
         if (paymentResult.paymentIntent.status === "succeeded") {
-            
+          onSuccess(paymentIntentId);
+          alert("Payment successful! Please check your email for the receipt.");
           navigate("/");
         }
       }

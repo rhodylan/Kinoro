@@ -75,6 +75,17 @@ namespace Kinoro.Server.Service
 
                 _order.UpdateOne(filter, update);
             }
+
+            // add order tracking if available in the orderIn -- NEW ADDITION
+            if (orderIn.OrderTracking.Count > 0)
+            {
+                existingOrder.OrderTracking.Add(orderIn.OrderTracking[1]);
+
+                var filter2 = Builders<Order>.Filter.Eq("_id", orderId);
+                var update2 = Builders<Order>.Update.Set("orderTracking", existingOrder.OrderTracking);
+
+                _order.UpdateOne(filter2, update2);
+            }
         }
 
         // this method assign the teamID to the order
@@ -95,7 +106,7 @@ namespace Kinoro.Server.Service
             _order.UpdateOne(filter2, update2);
         }
 
-        // this method complete order with image and coordinate
+        // method complete order with image and coordinate
         public void CompleteOrder(Order orderIn) 
         {
             var existingOrder = _order.Find<Order>(order => order.OrderId == orderIn.OrderId).FirstOrDefault();
@@ -121,7 +132,7 @@ namespace Kinoro.Server.Service
 
             var filter2 = Builders<Order>.Filter.Eq("_id", orderIn.OrderId);
             var update2 = Builders<Order>.Update.Set("orderTracking", existingOrder.OrderTracking);
-
+             
             _order.UpdateOne(filter2, update2);
         }
 

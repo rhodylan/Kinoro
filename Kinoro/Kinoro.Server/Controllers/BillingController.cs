@@ -18,7 +18,9 @@ namespace Kinoro.Server.Controllers
         [HttpGet("{orderId}")]
         public ActionResult<Billing> GetBillingByOrderId(string orderId)
         {
-            return billingService.GetBillingByOrderId(orderId);
+            var billInfo = billingService.GetBillingByOrderId(orderId);
+
+            return billInfo;
         }
 
         [HttpPost]

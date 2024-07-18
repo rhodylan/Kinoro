@@ -68,19 +68,38 @@ const OrgDashboard = ({user}) => {
   }, [orgInfo]);
 
   const orderStatusCounts = orders.reduce((acc, order) => {
+    // Count the number of orders for each status
     acc[order.orderStatus] = (acc[order.orderStatus] || 0) + 1;
-    acc.totalAmount = (acc.totalAmount || 0) + (order.orderStatus === "refunded" ? -order.totalPrice : order.totalPrice || 0);
+
+    // Calculate the total amount, excluding orders with a pending status
+    if (order.orderStatus !== "pending") {
+      acc.totalAmount =
+        (acc.totalAmount || 0) +
+        (order.orderStatus === "refunded"
+          ? -order.totalPrice
+          : order.totalPrice || 0);
+    }
     return acc;
   }, {});
 
-  const { pending = 0, completed = 0, refunded = 0, totalAmount = 0 } = orderStatusCounts;
+  const {
+    pending = 0,
+    completed = 0,
+    refunded = 0,
+    totalAmount = 0,
+  } = orderStatusCounts;
 
-  // Aggregate sales data by month
+  // Aggregate sales data by month, excluding pending orders
   const monthlySales = orders.reduce((acc, order) => {
-    const [day, month, year] = order.orderDateCreated.split('-');
-    const monthName = new Date(year, month - 1).toLocaleString('default', { month: 'short' });
-    const amount = order.orderStatus === "refunded" ? -order.totalPrice : order.totalPrice;
-    acc[monthName] = (acc[monthName] || 0) + (amount || 0);
+    if (order.orderStatus !== "pending") {
+      const [day, month, year] = order.orderDateCreated.split("-");
+      const monthName = new Date(year, month - 1).toLocaleString("default", {
+        month: "short",
+      });
+      const amount =
+        order.orderStatus === "refunded" ? -order.totalPrice : order.totalPrice;
+      acc[monthName] = (acc[monthName] || 0) + (amount || 0);
+    }
     return acc;
   }, {});
 

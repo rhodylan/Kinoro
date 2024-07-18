@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { BrowserRouter as Router, Route, useNavigate } from "react-router-dom";
 import { Container, Card, Button, Form, Row, Col, Spinner } from "react-bootstrap";
 import { Elements } from "@stripe/react-stripe-js";
