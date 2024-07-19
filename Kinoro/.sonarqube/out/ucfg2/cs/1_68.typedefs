@@ -1,15 +1,13 @@
-Á
- Kinoro.Server.Model.PlantingTeamobjectA
-PlantingTeam()/Kinoro.Server.Model.PlantingTeam.PlantingTeam()9
-
-TeamId.get+Kinoro.Server.Model.PlantingTeam.TeamId.get9
-
-TeamId.set+Kinoro.Server.Model.PlantingTeam.TeamId.set7
-	OrgId.get*Kinoro.Server.Model.PlantingTeam.OrgId.get7
-	OrgId.set*Kinoro.Server.Model.PlantingTeam.OrgId.set=
-TeamName.get-Kinoro.Server.Model.PlantingTeam.TeamName.get=
-TeamName.set-Kinoro.Server.Model.PlantingTeam.TeamName.set=
-TeamDesc.get-Kinoro.Server.Model.PlantingTeam.TeamDesc.get=
-TeamDesc.set-Kinoro.Server.Model.PlantingTeam.TeamDesc.setI
-PlantingMember.get3Kinoro.Server.Model.PlantingTeam.PlantingMember.getI
-PlantingMember.set3Kinoro.Server.Model.PlantingTeam.PlantingMember.set
+ù
+)Kinoro.Server.Controllers.OrderController'Microsoft.AspNetCore.Mvc.ControllerBaseobjectÜ
+´OrderController(Kinoro.Server.Service.IOrderService, Kinoro.Server.Service.ICustomerService, Kinoro.Server.Service.ICoordinateService, Kinoro.Server.Service.IBillingService, Kinoro.Server.Service.AzureBlob.IBlobService, Kinoro.Server.Service.IEmailService, Kinoro.Server.Service.ICertificateService)’Kinoro.Server.Controllers.OrderController.OrderController(Kinoro.Server.Service.IOrderService, Kinoro.Server.Service.ICustomerService, Kinoro.Server.Service.ICoordinateService, Kinoro.Server.Service.IBillingService, Kinoro.Server.Service.AzureBlob.IBlobService, Kinoro.Server.Service.IEmailService, Kinoro.Server.Service.ICertificateService)^
+GetOrdersByOrgId(string)BKinoro.Server.Controllers.OrderController.GetOrdersByOrgId(string)`
+GetOrdersByTeamId(string)CKinoro.Server.Controllers.OrderController.GetOrdersByTeamId(string)`
+GetOrderByOrderId(string)CKinoro.Server.Controllers.OrderController.GetOrderByOrderId(string)N
+GetImage(string):Kinoro.Server.Controllers.OrderController.GetImage(string)T
+VerifyOrder(string)=Kinoro.Server.Controllers.OrderController.VerifyOrder(string)Ç
+*Post(Kinoro.Server.Model.OrderModel.Order)TKinoro.Server.Controllers.OrderController.Post(Kinoro.Server.Model.OrderModel.Order)ê
+1Put(string, Kinoro.Server.Model.OrderModel.Order)[Kinoro.Server.Controllers.OrderController.Put(string, Kinoro.Server.Model.OrderModel.Order)X
+Patch(string, string)?Kinoro.Server.Controllers.OrderController.Patch(string, string)≠
+CompleteOrder(Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.IFormFile, string, string, string, double, double)©Kinoro.Server.Controllers.OrderController.CompleteOrder(Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.IFormFile, string, string, string, double, double)J
+Delete(string)8Kinoro.Server.Controllers.OrderController.Delete(string)

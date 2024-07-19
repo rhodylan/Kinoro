@@ -1,2 +1,7 @@
-%
-#Kinoro.Server.Service.IOrderService
+»
+.Kinoro.Server.Model.PackageModel.PackageDetailobjectQ
+PackageDetail()>Kinoro.Server.Model.PackageModel.PackageDetail.PackageDetail()I
+Package.get:Kinoro.Server.Model.PackageModel.PackageDetail.Package.getI
+Package.set:Kinoro.Server.Model.PackageModel.PackageDetail.Package.setK
+Quantity.get;Kinoro.Server.Model.PackageModel.PackageDetail.Quantity.getK
+Quantity.set;Kinoro.Server.Model.PackageModel.PackageDetail.Quantity.set

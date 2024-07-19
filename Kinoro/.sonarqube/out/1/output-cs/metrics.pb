@@ -4,14 +4,14 @@ UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\PlantingTeamServ
 WC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\PlantingMemberService.cs" 	8j3459BSUVW]krN	 "#%&()+,./127:;<=?@CDEFHIKMNPQXZ[^_`acdeghilmnoqrstuxÇ" "&(.7:<=?CEFHKMNP[^`acilnoqŒ
 PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\PackageService.cs 8j@rK	
  !"$%'()+,./01345789;<=>ABCDFGIJKLNOQRSTVWYZ[\^_`abx	Ç"$)+049;=ACDFIKLNQSTVY[\^ó
-UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrganizationService.csG 	8"j#9NW`ir|Öéó£Ø∏rπ	 !$%&()+,-.0124567:;<=?@BCEFGIJKLOPQRTUXYZ[]^abcdfgjklmopstuvxy{}~ÄÇÉÜáàâãåèêëíîïòôöõùûü°§¶ß®™´¨≠∞±≤≥µ∂π∫ªºæø¿¡¬xÇa &(-246:<=?BGIKOQRTXZ[]acdfjlmosuvx{}ÄÇÜàâãèëíîòöõù°®™¨∞≤≥µπªºæ‚
-NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrderService.csA 8j7AFO[cmrzÇãëï°rò	 !"$%'()+,./0235689:<=>?BCDGHIJLMPQRTUWXY\]^_adeghjknopstuvwx{|}~ÄÉÖÜàâåçéèíìñóòôöõúùü¢£§•¶ß©´¨≠xÇU!"$)+0289>DGIJLPRTUW^_adeghjpsuvw{}~ÉÖÜàèíìñòôöõúü¢£§•¶ß©b
+UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrganizationService.csG 	8"j#9NW`ir|Öéó£Ø∏rπ	 !$%&()+,-.0124567:;<=?@BCEFGIJKLOPQRTUXYZ[]^abcdfgjklmopstuvxy{}~ÄÇÉÜáàâãåèêëíîïòôöõùûü°§¶ß®™´¨≠∞±≤≥µ∂π∫ªºæø¿¡¬xÇa &(-246:<=?BGIKOQRTXZ[]acdfjlmosuvx{}ÄÇÜàâãèëíîòöõù°®™¨∞≤≥µπªºæb
 PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IRefundService.csr	
 j
 VC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPlantingTeamService.csr	
 l
 XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPlantingMemberService.csr	
-f
+˙
+NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrderService.csE 8j7AFO[cmrzÇïõü´r®	 !"$%'()+,./0235689:<=>?BCDGHIJLMPQRTUWXY\]^_adeghjknopstuvwx{|}~ÄÉÑÖÜàäãåéèëíìñóòôúù†°¢£§•¶ß©¨≠ÆØ∞±≥µ∂∑xÇ]!"$)+0289>DGIJLPRTUW^_adeghjpsuvw{}~ÉÖÜàåéèëôúù†¢£§•¶©¨≠ÆØ∞±≥f
 QC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPackageService.csr	
 k
 VC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IOrganizationService.csr	
@@ -36,61 +36,61 @@ ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\GeminiAI\GeminiA
 NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\EmailService.cs! 8j.25:?DIrC	 !"#%'()*+,/036789:;<=@ABCDEFGIKLMNOPQRTUxÇ !"*+,0368:;@BDEIKMNOPç
 QC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CustomerService.cs 8jr 	 !"#%&'()+,-./0Ç"'(-ç
 SC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CoordinateService.cs	 8r"	 !#$&'(),-Ç	!#(é
-TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CertificateService.cs	 8r"	!"$%&()*+Ç	!&(◊
-PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\BillingService.cs! 
-8j:?IR[rN	
- !"$%'()+,./0134678;=@BCEFGJKLMOPSTUVXY\]_`bcdeghijklmxÇ!"$)+0138;=@BGJLMOSUVX\]_dijf
-XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\AzureBlob\IBlobService.csrí
+TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CertificateService.cs	 8r"	!"$%&()*+Ç	!&(’
+PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\BillingService.cs  
+8j5>CMVrM	
+ !"$%'()+,./013678:;<?ADFGIJKNOPQSTWXYZ\]_abcdfghijklxÇ "$)+01367<?ADFKNPQSWYZ\chin
+TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripeInvoice.cs 8r
+	
+Çí
 WC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\AzureBlob\BlobService.cs 8r 
  !"#$Ç Ÿ
 MC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\AuthService.cs" 8j
 :CLU^ghjkmrM	 "#%&')*,-./1235678;<=>@ADEFGIJMNOPRSVWXY[\_`abdepqrxÇ" "').357;=>@DFGIMOPRVXY[_abdÇ
 AC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Program.csz8j@KVYgprd	
- !"$%&()*,-.01245689:<=>ABCDEFGILMNOPQRSTWZ[\]^_`abcdfhikmnqrstuwyz{|~ÄÇÑxÇG !"$%&()*,-.01245689:<=>ACDEFILMOPRWZ\]_fhikmnqstwy~ÄÇÑp
-ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripeRefundRequest.cs 8rÇr
-aC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripePaymentIntendRequest.cs 8rn
-TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripeInvoice.cs 8r
-	
-Çi
+ !"$%&()*,-.01245689:<=>ABCDEFGILMNOPQRSTWZ[\]^_`abcdfhikmnqrstuwyz{|~ÄÇÑxÇG !"$%&()*,-.01245689:<=>ACDEFILMOPRWZ\]_fhikmnqstwy~ÄÇÑr
+aC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripePaymentIntendRequest.cs 8rp
+ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripeRefundRequest.cs 8rÇf
+XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\AzureBlob\IBlobService.csri
 FC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Refund.cs 8r	
 Çt
 LC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PlantingTeam.cs 
 8
 jr	
-ÇÄ
-NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PlantingMember.cs 8j	r	
- !Çp
+ÇÇ
+LC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Organization.cs 8jr	
+ "#%&'(Ç#&p
 ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PackageModel\PackageDetail.cs 8r	{
 TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PackageModel\Package.cs 8r	
-ÇÇ
-LC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Organization.cs 8jr	
- "#%&'(Ç#&s
-XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\OrderModel\OrderTracking.cs 8r	Ç	à
-PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\OrderModel\Order.cs 8r%	
- !#$&')*,-/012Ç!$-e
+ÇÄ
+NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PlantingMember.cs 8j	r	
+ !Çs
+XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\OrderModel\OrderTracking.cs 8r	Ç	Ñ
+oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\OrganizationCollectionSettings.cs 8rÇe
 OC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\GeminiAI\Gemini.cs 8rÇ~
 iC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\RefundCollectionSettings.cs 8rÇÑ
 oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PlantingTeamCollectionSettings.cs 8rÇÜ
 qC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PlantingMemberCollectionSettings.cs 8rÇ
-jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PackageCollectionSettings.cs 8rÇÑ
-oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\OrganizationCollectionSettings.cs 8rÇ}
+jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PackageCollectionSettings.cs 8rÇà
+PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\OrderModel\Order.cs 8r%	
+ !#$&')*,-/012Ç!$-}
 hC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\OrderCollectionSettings.cs 8rÇ}
 fC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\MongoDatabaseSettings.cs 8rÇy
-jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IRefundCollectionSettings.cs8rÅ
+jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IRefundCollectionSettings.cs8r
+pC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IPlantingTeamCollectionSettings.cs8rÅ
 rC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IPlantingMemberCollectionSettings.cs8rz
 kC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IPackageCollectionSettings.cs8r
 pC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IOrganizationCollectionSettings.cs8rx
 iC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IOrderCollectionSettings.cs8rw
-gC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IMongoDatabaseSettings.cs8r}
-nC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICoordinateCollectionSettings.cs8r
-pC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICertificatesCollectionSettings.cs8r
-pC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IPlantingTeamCollectionSettings.cs8rz
+gC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IMongoDatabaseSettings.cs8r{
+lC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICustomerCollectionSettings.cs8r
+pC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICertificatesCollectionSettings.cs8rz
 kC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IBillingCollectionSettings.cs8rw
 hC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IAuthCollectionSettings.cs8rÄ
 kC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\CustomerCollectionSettings.cs 8rÇÇ
 mC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\CoordinateCollectionSettings.cs 8rÇÑ
-oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\CertificatesCollectionSettings.cs 8rÇ{
-lC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICustomerCollectionSettings.cs8r
+oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\CertificatesCollectionSettings.cs 8rÇ}
+nC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICoordinateCollectionSettings.cs8r
 jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\BillingCollectionSettings.cs 8rÇ|
 gC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\AuthCollectionSettings.cs 8rÇh
 HC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Customer.cs 8r	

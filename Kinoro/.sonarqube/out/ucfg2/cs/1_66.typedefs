@@ -1,13 +1,9 @@
-¿
-(Kinoro.Server.Model.Stripe.StripeInvoiceobjectK
-StripeInvoice()8Kinoro.Server.Model.Stripe.StripeInvoice.StripeInvoice()E
-CustName.get5Kinoro.Server.Model.Stripe.StripeInvoice.CustName.getE
-CustName.set5Kinoro.Server.Model.Stripe.StripeInvoice.CustName.setG
-CustEmail.get6Kinoro.Server.Model.Stripe.StripeInvoice.CustEmail.getG
-CustEmail.set6Kinoro.Server.Model.Stripe.StripeInvoice.CustEmail.setA
+ß
+.Kinoro.Server.Model.Stripe.StripeRefundRequestobject]
+StripeRefundRequest()DKinoro.Server.Model.Stripe.StripeRefundRequest.StripeRefundRequest()Y
+PaymentIntentId.getBKinoro.Server.Model.Stripe.StripeRefundRequest.PaymentIntentId.getY
+PaymentIntentId.setBKinoro.Server.Model.Stripe.StripeRefundRequest.PaymentIntentId.setG
 
-Amount.get3Kinoro.Server.Model.Stripe.StripeInvoice.Amount.getA
+Amount.get9Kinoro.Server.Model.Stripe.StripeRefundRequest.Amount.getG
 
-Amount.set3Kinoro.Server.Model.Stripe.StripeInvoice.Amount.setK
-Description.get8Kinoro.Server.Model.Stripe.StripeInvoice.Description.getK
-Description.set8Kinoro.Server.Model.Stripe.StripeInvoice.Description.set
+Amount.set9Kinoro.Server.Model.Stripe.StripeRefundRequest.Amount.set

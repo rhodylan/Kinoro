@@ -1,12 +1,10 @@
-÷
-$Kinoro.Server.Service.BillingServiceobject%Kinoro.Server.Service.IBillingServiceý
-©BillingService(Kinoro.Server.Model.DatabaseSettings.IBillingCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÎKinoro.Server.Service.BillingService.BillingService(Kinoro.Server.Model.DatabaseSettings.IBillingCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)w
-'AddBilling(Kinoro.Server.Model.Billing)LKinoro.Server.Service.BillingService.AddBilling(Kinoro.Server.Model.Billing)I
-GetAllBillings()5Kinoro.Server.Service.BillingService.GetAllBillings()_
-GetBillingByOrderId(string)@Kinoro.Server.Service.BillingService.GetBillingByOrderId(string)]
-GetBillingByBillId(string)?Kinoro.Server.Service.BillingService.GetBillingByBillId(string)µ
-FUpdateBillingOrderStatus(string, Kinoro.Server.Model.OrderModel.Order)kKinoro.Server.Service.BillingService.UpdateBillingOrderStatus(string, Kinoro.Server.Model.OrderModel.Order)Õ
-VUpdateBillingAssignOrder(string, string, Kinoro.Server.Model.OrderModel.OrderTracking){Kinoro.Server.Service.BillingService.UpdateBillingAssignOrder(string, string, Kinoro.Server.Model.OrderModel.OrderTracking)¹
-HUpdateBillingCompleteOrder(string, Kinoro.Server.Model.OrderModel.Order)mKinoro.Server.Service.BillingService.UpdateBillingCompleteOrder(string, Kinoro.Server.Model.OrderModel.Order)i
- DeleteBillingByBillingId(string)EKinoro.Server.Service.BillingService.DeleteBillingByBillingId(string)e
-DeleteBillingByOrderId(string)CKinoro.Server.Service.BillingService.DeleteBillingByOrderId(string)
+ˆ
+
+0Kinoro.Server.Controllers.OrganizationController'Microsoft.AspNetCore.Mvc.ControllerBaseobject…
+çOrganizationController(Kinoro.Server.Service.IOrganizationService, Kinoro.Server.Service.IAuthService, Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IPlantingMemberService, Kinoro.Server.Service.IPackageService)˜Kinoro.Server.Controllers.OrganizationController.OrganizationController(Kinoro.Server.Service.IOrganizationService, Kinoro.Server.Service.IAuthService, Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IPlantingMemberService, Kinoro.Server.Service.IPackageService)?
+Get()6Kinoro.Server.Controllers.OrganizationController.Get()K
+Get(string)<Kinoro.Server.Controllers.OrganizationController.Get(string)‘
+.Post(Kinoro.Server.Model.Organization, string)_Kinoro.Server.Controllers.OrganizationController.Post(Kinoro.Server.Model.Organization, string)
+-Put(string, Kinoro.Server.Model.Organization)^Kinoro.Server.Controllers.OrganizationController.Put(string, Kinoro.Server.Model.Organization)“
+/Patch(string, Kinoro.Server.Model.Organization)`Kinoro.Server.Controllers.OrganizationController.Patch(string, Kinoro.Server.Model.Organization)Q
+Delete(string)?Kinoro.Server.Controllers.OrganizationController.Delete(string)

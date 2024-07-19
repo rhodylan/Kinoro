@@ -1,5 +1,7 @@
-®
->Kinoro.Server.Model.DatabaseSettings.BillingCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject?Kinoro.Server.Model.DatabaseSettings.IBillingCollectionSettingsy
-BillingCollectionSettings()ZKinoro.Server.Model.DatabaseSettings.BillingCollectionSettings.BillingCollectionSettings()u
-BillingCollectionName.getXKinoro.Server.Model.DatabaseSettings.BillingCollectionSettings.BillingCollectionName.getu
-BillingCollectionName.setXKinoro.Server.Model.DatabaseSettings.BillingCollectionSettings.BillingCollectionName.set
+¡
+'Kinoro.Server.Service.CoordinateServiceobject(Kinoro.Server.Service.ICoordinateServiceŒ
+¯CoordinateService(Kinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)×Kinoro.Server.Service.CoordinateService.CoordinateService(Kinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)R
+GetAllCoordinates();Kinoro.Server.Service.CoordinateService.GetAllCoordinates()h
+GetCoordinateByCoordId(string)FKinoro.Server.Service.CoordinateService.GetCoordinateByCoordId(string)†
+-AddCoordinate(Kinoro.Server.Model.Coordinate)UKinoro.Server.Service.CoordinateService.AddCoordinate(Kinoro.Server.Model.Coordinate)n
+!DeleteCoordinateByCoordId(string)IKinoro.Server.Service.CoordinateService.DeleteCoordinateByCoordId(string)

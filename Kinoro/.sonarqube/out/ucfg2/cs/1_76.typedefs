@@ -1,11 +1,10 @@
-ç
-
-)Kinoro.Server.Service.PlantingTeamServiceobject*Kinoro.Server.Service.IPlantingTeamService–
-³PlantingTeamService(Kinoro.Server.Model.DatabaseSettings.IPlantingTeamCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÝKinoro.Server.Service.PlantingTeamService.PlantingTeamService(Kinoro.Server.Model.DatabaseSettings.IPlantingTeamCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)–
-4CreatePlantingTeam(Kinoro.Server.Model.PlantingTeam)^Kinoro.Server.Service.PlantingTeamService.CreatePlantingTeam(Kinoro.Server.Model.PlantingTeam)\
-GetPlantingTeam(string)AKinoro.Server.Service.PlantingTeamService.GetPlantingTeam(string)X
-GetAllPlantingTeams()?Kinoro.Server.Service.PlantingTeamService.GetAllPlantingTeams()^
-GetPlantingTeams(string)BKinoro.Server.Service.PlantingTeamService.GetPlantingTeams(string)b
-RemovePlantingTeam(string)DKinoro.Server.Service.PlantingTeamService.RemovePlantingTeam(string)¦
-<UpdatePlantingTeam(string, Kinoro.Server.Model.PlantingTeam)fKinoro.Server.Service.PlantingTeamService.UpdatePlantingTeam(string, Kinoro.Server.Model.PlantingTeam)®
-@UpdateIsLeaderPlantingMemberInPlantingTeam(string, string, bool)jKinoro.Server.Service.PlantingTeamService.UpdateIsLeaderPlantingMemberInPlantingTeam(string, string, bool)
+ø	
+$Kinoro.Server.Service.PackageServiceobject%Kinoro.Server.Service.IPackageServiceý
+©PackageService(Kinoro.Server.Model.DatabaseSettings.IPackageCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÎKinoro.Server.Service.PackageService.PackageService(Kinoro.Server.Model.DatabaseSettings.IPackageCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)‘
+4AddPackage(Kinoro.Server.Model.PackageModel.Package)YKinoro.Server.Service.PackageService.AddPackage(Kinoro.Server.Model.PackageModel.Package)I
+GetAllPackages()5Kinoro.Server.Service.PackageService.GetAllPackages()a
+GetAllPackageByOrgID(string)AKinoro.Server.Service.PackageService.GetAllPackageByOrgID(string)]
+GetPackageByPackId(string)?Kinoro.Server.Service.PackageService.GetPackageByPackId(string)c
+DeletePackageByPackId(string)BKinoro.Server.Service.PackageService.DeletePackageByPackId(string)a
+DeletePackageByOrgId(string)AKinoro.Server.Service.PackageService.DeletePackageByOrgId(string)·
+GUpdatePackageByPackId(string, Kinoro.Server.Model.PackageModel.Package)lKinoro.Server.Service.PackageService.UpdatePackageByPackId(string, Kinoro.Server.Model.PackageModel.Package)

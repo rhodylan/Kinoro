@@ -1,7 +1,17 @@
-¡
-'Kinoro.Server.Service.CoordinateServiceobject(Kinoro.Server.Service.ICoordinateServiceŒ
-¯CoordinateService(Kinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)×Kinoro.Server.Service.CoordinateService.CoordinateService(Kinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)R
-GetAllCoordinates();Kinoro.Server.Service.CoordinateService.GetAllCoordinates()h
-GetCoordinateByCoordId(string)FKinoro.Server.Service.CoordinateService.GetCoordinateByCoordId(string)†
--AddCoordinate(Kinoro.Server.Model.Coordinate)UKinoro.Server.Service.CoordinateService.AddCoordinate(Kinoro.Server.Model.Coordinate)n
-!DeleteCoordinateByCoordId(string)IKinoro.Server.Service.CoordinateService.DeleteCoordinateByCoordId(string)
+»
+(Kinoro.Server.Model.PackageModel.Packageobject?
+	Package()2Kinoro.Server.Model.PackageModel.Package.Package()A
+
+PackId.get3Kinoro.Server.Model.PackageModel.Package.PackId.getA
+
+PackId.set3Kinoro.Server.Model.PackageModel.Package.PackId.set?
+	OrgId.get2Kinoro.Server.Model.PackageModel.Package.OrgId.get?
+	OrgId.set2Kinoro.Server.Model.PackageModel.Package.OrgId.setE
+PackName.get5Kinoro.Server.Model.PackageModel.Package.PackName.getE
+PackName.set5Kinoro.Server.Model.PackageModel.Package.PackName.setE
+PackDesc.get5Kinoro.Server.Model.PackageModel.Package.PackDesc.getE
+PackDesc.set5Kinoro.Server.Model.PackageModel.Package.PackDesc.setG
+PackPrice.get6Kinoro.Server.Model.PackageModel.Package.PackPrice.getG
+PackPrice.set6Kinoro.Server.Model.PackageModel.Package.PackPrice.setG
+NumOfTree.get6Kinoro.Server.Model.PackageModel.Package.NumOfTree.getG
+NumOfTree.set6Kinoro.Server.Model.PackageModel.Package.NumOfTree.set

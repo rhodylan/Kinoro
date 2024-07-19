@@ -1,5 +1,2 @@
-´
-+Kinoro.Server.Service.AzureBlob.BlobServiceobject,Kinoro.Server.Service.AzureBlob.IBlobServicef
-BlobService(string, string)GKinoro.Server.Service.AzureBlob.BlobService.BlobService(string, string)‚
-)UploadFileAsync(System.IO.Stream, string)UKinoro.Server.Service.AzureBlob.BlobService.UploadFileAsync(System.IO.Stream, string)b
-DownloadFileAsync(string)EKinoro.Server.Service.AzureBlob.BlobService.DownloadFileAsync(string)
+.
+,Kinoro.Server.Service.AzureBlob.IBlobService

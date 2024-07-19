@@ -1,8 +1,12 @@
-«
-+Kinoro.Server.Controllers.PackageController'Microsoft.AspNetCore.Mvc.ControllerBaseobject†
-8PackageController(Kinoro.Server.Service.IPackageService)dKinoro.Server.Controllers.PackageController.PackageController(Kinoro.Server.Service.IPackageService)d
-GetPackagesByOrgId(string)FKinoro.Server.Controllers.PackageController.GetPackagesByOrgId(string)d
-GetPackageByPackId(string)FKinoro.Server.Controllers.PackageController.GetPackageByPackId(string)å
-.Post(Kinoro.Server.Model.PackageModel.Package)ZKinoro.Server.Controllers.PackageController.Post(Kinoro.Server.Model.PackageModel.Package)ö
-5Put(string, Kinoro.Server.Model.PackageModel.Package)aKinoro.Server.Controllers.PackageController.Put(string, Kinoro.Server.Model.PackageModel.Package)L
-Delete(string):Kinoro.Server.Controllers.PackageController.Delete(string)
+’
+
+(Kinoro.Server.Controllers.AuthController'Microsoft.AspNetCore.Mvc.ControllerBaseobjectë
+±AuthController(Kinoro.Server.Service.IAuthService, Kinoro.Server.Service.IPlantingMemberService, Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IEmailService)⁄Kinoro.Server.Controllers.AuthController.AuthController(Kinoro.Server.Service.IAuthService, Kinoro.Server.Service.IPlantingMemberService, Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IEmailService)7
+Get().Kinoro.Server.Controllers.AuthController.Get()O
+GetAuthId(string):Kinoro.Server.Controllers.AuthController.GetAuthId(string)ç
+0GetUserByEmailPassword(Kinoro.Server.Model.Auth)YKinoro.Server.Controllers.AuthController.GetUserByEmailPassword(Kinoro.Server.Model.Auth)}
+(GetUserByEmail(Kinoro.Server.Model.Auth)QKinoro.Server.Controllers.AuthController.GetUserByEmail(Kinoro.Server.Model.Auth)i
+Post(Kinoro.Server.Model.Auth)GKinoro.Server.Controllers.AuthController.Post(Kinoro.Server.Model.Auth)w
+%Put(string, Kinoro.Server.Model.Auth)NKinoro.Server.Controllers.AuthController.Put(string, Kinoro.Server.Model.Auth)õ
+7Patch(string, Kinoro.Server.Model.Auth, string, string)`Kinoro.Server.Controllers.AuthController.Patch(string, Kinoro.Server.Model.Auth, string, string)I
+Delete(string)7Kinoro.Server.Controllers.AuthController.Delete(string)

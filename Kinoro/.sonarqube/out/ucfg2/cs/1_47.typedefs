@@ -1,5 +1,5 @@
-Ð
-AKinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectBKinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings‚
-CoordinateCollectionSettings()`Kinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings.CoordinateCollectionSettings()~
-CoordinateCollectionName.get^Kinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings.CoordinateCollectionName.get~
-CoordinateCollectionName.set^Kinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings.CoordinateCollectionName.set
+˜
+<Kinoro.Server.Model.DatabaseSettings.OrderCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject=Kinoro.Server.Model.DatabaseSettings.IOrderCollectionSettingss
+OrderCollectionSettings()VKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionSettings()o
+OrderCollectionName.getTKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionName.geto
+OrderCollectionName.setTKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionName.set

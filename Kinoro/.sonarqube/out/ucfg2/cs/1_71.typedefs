@@ -1,9 +1,4 @@
-ß
-.Kinoro.Server.Model.Stripe.StripeRefundRequestobject]
-StripeRefundRequest()DKinoro.Server.Model.Stripe.StripeRefundRequest.StripeRefundRequest()Y
-PaymentIntentId.getBKinoro.Server.Model.Stripe.StripeRefundRequest.PaymentIntentId.getY
-PaymentIntentId.setBKinoro.Server.Model.Stripe.StripeRefundRequest.PaymentIntentId.setG
-
-Amount.get9Kinoro.Server.Model.Stripe.StripeRefundRequest.Amount.getG
-
-Amount.set9Kinoro.Server.Model.Stripe.StripeRefundRequest.Amount.set
+ü
+.Kinoro.Server.Service.GeminiAI.GeminiAIServiceobject/Kinoro.Server.Service.GeminiAI.IGeminiAIService©
+;GeminiAIService(ChatAIze.GenerativeCS.Clients.GeminiClient)jKinoro.Server.Service.GeminiAI.GeminiAIService.GeminiAIService(ChatAIze.GenerativeCS.Clients.GeminiClient)e
+GetGeminiResponse(string)HKinoro.Server.Service.GeminiAI.GeminiAIService.GetGeminiResponse(string)

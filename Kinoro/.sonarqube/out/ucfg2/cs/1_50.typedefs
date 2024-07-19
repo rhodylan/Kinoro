@@ -1,2 +1,5 @@
->
-<Kinoro.Server.Model.DatabaseSettings.IAuthCollectionSettings
+è
+CKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectDKinoro.Server.Model.DatabaseSettings.IPlantingTeamCollectionSettingsˆ
+ PlantingTeamCollectionSettings()dKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings.PlantingTeamCollectionSettings()„
+PlantingTeamCollectionName.getbKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings.PlantingTeamCollectionName.get„
+PlantingTeamCollectionName.setbKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings.PlantingTeamCollectionName.set

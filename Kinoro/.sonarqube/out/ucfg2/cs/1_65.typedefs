@@ -1,11 +1,2 @@
-µ
-Kinoro.Server.Model.Refundobject/
-Refund()#Kinoro.Server.Model.Refund.Refund()7
-RefundId.get'Kinoro.Server.Model.Refund.RefundId.get7
-RefundId.set'Kinoro.Server.Model.Refund.RefundId.set1
-	Order.get$Kinoro.Server.Model.Refund.Order.get1
-	Order.set$Kinoro.Server.Model.Refund.Order.set?
-RefundStatus.get+Kinoro.Server.Model.Refund.RefundStatus.get?
-RefundStatus.set+Kinoro.Server.Model.Refund.RefundStatus.setA
-RefundReasons.get,Kinoro.Server.Model.Refund.RefundReasons.getA
-RefundReasons.set,Kinoro.Server.Model.Refund.RefundReasons.set
+'
+%Kinoro.Server.Service.IPackageService

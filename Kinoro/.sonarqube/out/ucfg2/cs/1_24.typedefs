@@ -1,2 +1,23 @@
-'
-%Kinoro.Server.Service.IBillingService
+•
+ Kinoro.Server.Model.OrganizationobjectA
+Organization()/Kinoro.Server.Model.Organization.Organization()7
+	OrgId.get*Kinoro.Server.Model.Organization.OrgId.get7
+	OrgId.set*Kinoro.Server.Model.Organization.OrgId.set5
+User.get)Kinoro.Server.Model.Organization.User.get5
+User.set)Kinoro.Server.Model.Organization.User.set;
+OrgName.get,Kinoro.Server.Model.Organization.OrgName.get;
+OrgName.set,Kinoro.Server.Model.Organization.OrgName.set=
+OrgEmail.get-Kinoro.Server.Model.Organization.OrgEmail.get=
+OrgEmail.set-Kinoro.Server.Model.Organization.OrgEmail.setC
+OrgReferral.get0Kinoro.Server.Model.Organization.OrgReferral.getC
+OrgReferral.set0Kinoro.Server.Model.Organization.OrgReferral.setA
+OrgContact.get/Kinoro.Server.Model.Organization.OrgContact.getA
+OrgContact.set/Kinoro.Server.Model.Organization.OrgContact.set;
+OrgDesc.get,Kinoro.Server.Model.Organization.OrgDesc.get;
+OrgDesc.set,Kinoro.Server.Model.Organization.OrgDesc.setK
+PlantingTeamIds.get4Kinoro.Server.Model.Organization.PlantingTeamIds.getK
+PlantingTeamIds.set4Kinoro.Server.Model.Organization.PlantingTeamIds.setI
+OrgDateCreated.get3Kinoro.Server.Model.Organization.OrgDateCreated.getI
+OrgDateCreated.set3Kinoro.Server.Model.Organization.OrgDateCreated.setI
+OrgDateUpdated.get3Kinoro.Server.Model.Organization.OrgDateUpdated.getI
+OrgDateUpdated.set3Kinoro.Server.Model.Organization.OrgDateUpdated.set

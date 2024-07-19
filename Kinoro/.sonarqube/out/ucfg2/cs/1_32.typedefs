@@ -1,4 +1,12 @@
-ü
-.Kinoro.Server.Service.GeminiAI.GeminiAIServiceobject/Kinoro.Server.Service.GeminiAI.IGeminiAIService©
-;GeminiAIService(ChatAIze.GenerativeCS.Clients.GeminiClient)jKinoro.Server.Service.GeminiAI.GeminiAIService.GeminiAIService(ChatAIze.GenerativeCS.Clients.GeminiClient)e
-GetGeminiResponse(string)HKinoro.Server.Service.GeminiAI.GeminiAIService.GetGeminiResponse(string)
+÷
+$Kinoro.Server.Service.BillingServiceobject%Kinoro.Server.Service.IBillingServiceý
+©BillingService(Kinoro.Server.Model.DatabaseSettings.IBillingCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÎKinoro.Server.Service.BillingService.BillingService(Kinoro.Server.Model.DatabaseSettings.IBillingCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)w
+'AddBilling(Kinoro.Server.Model.Billing)LKinoro.Server.Service.BillingService.AddBilling(Kinoro.Server.Model.Billing)I
+GetAllBillings()5Kinoro.Server.Service.BillingService.GetAllBillings()_
+GetBillingByOrderId(string)@Kinoro.Server.Service.BillingService.GetBillingByOrderId(string)]
+GetBillingByBillId(string)?Kinoro.Server.Service.BillingService.GetBillingByBillId(string)µ
+FUpdateBillingOrderStatus(string, Kinoro.Server.Model.OrderModel.Order)kKinoro.Server.Service.BillingService.UpdateBillingOrderStatus(string, Kinoro.Server.Model.OrderModel.Order)Õ
+VUpdateBillingAssignOrder(string, string, Kinoro.Server.Model.OrderModel.OrderTracking){Kinoro.Server.Service.BillingService.UpdateBillingAssignOrder(string, string, Kinoro.Server.Model.OrderModel.OrderTracking)¹
+HUpdateBillingCompleteOrder(string, Kinoro.Server.Model.OrderModel.Order)mKinoro.Server.Service.BillingService.UpdateBillingCompleteOrder(string, Kinoro.Server.Model.OrderModel.Order)i
+ DeleteBillingByBillingId(string)EKinoro.Server.Service.BillingService.DeleteBillingByBillingId(string)e
+DeleteBillingByOrderId(string)CKinoro.Server.Service.BillingService.DeleteBillingByOrderId(string)

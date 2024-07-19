@@ -1,5 +1,19 @@
-Ý
-+Kinoro.Server.Controllers.BillingController'Microsoft.AspNetCore.Mvc.ControllerBaseobject 
-8BillingController(Kinoro.Server.Service.IBillingService)dKinoro.Server.Controllers.BillingController.BillingController(Kinoro.Server.Service.IBillingService)f
-GetBillingByOrderId(string)GKinoro.Server.Controllers.BillingController.GetBillingByOrderId(string)r
-!Post(Kinoro.Server.Model.Billing)MKinoro.Server.Controllers.BillingController.Post(Kinoro.Server.Model.Billing)
+³
+Kinoro.Server.Model.Authobject)
+Auth()Kinoro.Server.Model.Auth.Auth()1
+
+UserId.get#Kinoro.Server.Model.Auth.UserId.get1
+
+UserId.set#Kinoro.Server.Model.Auth.UserId.set5
+Fullname.get%Kinoro.Server.Model.Auth.Fullname.get5
+Fullname.set%Kinoro.Server.Model.Auth.Fullname.set5
+Username.get%Kinoro.Server.Model.Auth.Username.get5
+Username.set%Kinoro.Server.Model.Auth.Username.set/
+	Email.get"Kinoro.Server.Model.Auth.Email.get/
+	Email.set"Kinoro.Server.Model.Auth.Email.set5
+Password.get%Kinoro.Server.Model.Auth.Password.get5
+Password.set%Kinoro.Server.Model.Auth.Password.set-
+Role.get!Kinoro.Server.Model.Auth.Role.get-
+Role.set!Kinoro.Server.Model.Auth.Role.set9
+ContactNum.get'Kinoro.Server.Model.Auth.ContactNum.get9
+ContactNum.set'Kinoro.Server.Model.Auth.ContactNum.set

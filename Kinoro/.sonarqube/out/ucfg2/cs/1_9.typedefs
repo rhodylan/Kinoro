@@ -1,10 +1,4 @@
-ˆ
-
-0Kinoro.Server.Controllers.OrganizationController'Microsoft.AspNetCore.Mvc.ControllerBaseobject…
-çOrganizationController(Kinoro.Server.Service.IOrganizationService, Kinoro.Server.Service.IAuthService, Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IPlantingMemberService, Kinoro.Server.Service.IPackageService)˜Kinoro.Server.Controllers.OrganizationController.OrganizationController(Kinoro.Server.Service.IOrganizationService, Kinoro.Server.Service.IAuthService, Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IPlantingMemberService, Kinoro.Server.Service.IPackageService)?
-Get()6Kinoro.Server.Controllers.OrganizationController.Get()K
-Get(string)<Kinoro.Server.Controllers.OrganizationController.Get(string)‘
-.Post(Kinoro.Server.Model.Organization, string)_Kinoro.Server.Controllers.OrganizationController.Post(Kinoro.Server.Model.Organization, string)
--Put(string, Kinoro.Server.Model.Organization)^Kinoro.Server.Controllers.OrganizationController.Put(string, Kinoro.Server.Model.Organization)“
-/Patch(string, Kinoro.Server.Model.Organization)`Kinoro.Server.Controllers.OrganizationController.Patch(string, Kinoro.Server.Model.Organization)Q
-Delete(string)?Kinoro.Server.Controllers.OrganizationController.Delete(string)
+È
+5Kinoro.Server.Controllers.GeminiAI.GeminiAIController'Microsoft.AspNetCore.Mvc.ControllerBaseobjectÀ
+CGeminiAIController(Kinoro.Server.Service.GeminiAI.IGeminiAIService)yKinoro.Server.Controllers.GeminiAI.GeminiAIController.GeminiAIController(Kinoro.Server.Service.GeminiAI.IGeminiAIService)š
+0QueryGemini(Kinoro.Server.Model.GeminiAI.Gemini)fKinoro.Server.Controllers.GeminiAI.GeminiAIController.QueryGemini(Kinoro.Server.Model.GeminiAI.Gemini)

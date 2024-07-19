@@ -1,5 +1,2 @@
-þ
-EKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectFKinoro.Server.Model.DatabaseSettings.IPlantingMemberCollectionSettingsŽ
-"PlantingMemberCollectionSettings()hKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings.PlantingMemberCollectionSettings()Š
- PlantingMemberCollectionName.getfKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings.PlantingMemberCollectionName.getŠ
- PlantingMemberCollectionName.setfKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings.PlantingMemberCollectionName.set
+,
+*Kinoro.Server.Service.IOrganizationService
