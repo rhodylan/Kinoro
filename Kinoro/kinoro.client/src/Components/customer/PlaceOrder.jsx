@@ -54,6 +54,7 @@ const PlaceOrder = ({cart, setCart}) => {
     }
   });
 
+  //search results
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const results = orgList.filter(
@@ -64,6 +65,7 @@ const PlaceOrder = ({cart, setCart}) => {
     setFilteredOrgs(results);
   };
 
+  //view offer
   const handleViewOffer = async (orgId) => {
     try {
       const response = await fetch(`https://localhost:7027/api/Package?orgId=${orgId}`, {
@@ -115,26 +117,6 @@ const PlaceOrder = ({cart, setCart}) => {
 
       alert(`${quantities[pkg.packId]} ${pkg.packName}(s) added to cart.`);
       return updatedCart;
-
-      // if (
-      //   Object.keys(prevCart).length === 0 ||
-      //   Object.values(prevCart).some(item => item.orgId === pkg.orgId)
-      // ) {
-      //   const updatedCart = { ...prevCart };
-      //   const pkgId = pkg.packId;
-
-      //   if (updatedCart[pkgId]) {
-      //     updatedCart[pkgId].quantity += quantities[pkgId];
-      //   } else {
-      //     updatedCart[pkgId] = { ...pkg, quantity: quantities[pkgId] };
-      //   }
-
-      //   alert(`${quantities[pkg.packId]} ${pkg.packName}(s) added to cart.`);
-      //   return updatedCart;
-      // } else {
-      //   alert("You can only select packages from one organization.");
-      //   return prevCart; // No change to the cart
-      // }
     });
   };
 

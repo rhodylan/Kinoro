@@ -49,6 +49,10 @@ namespace Kinoro.Server.Service
             var update = Builders<Billing>.Update.Set(billing => billing.BillStatus, orderIn.OrderStatus);
 
             _billing.UpdateOne(filter, update);
+
+            // Add order tracking
+            update = Builders<Billing>.Update.Push(billing => billing.Order.OrderTracking, orderIn.OrderTracking[orderIn.OrderTracking.Count - 1]);
+            _billing.UpdateOne(filter, update);
         }
 
         public void UpdateBillingAssignOrder(string orderId, string teamId, OrderTracking orderTracking)
@@ -88,11 +92,6 @@ namespace Kinoro.Server.Service
                 _billing.UpdateOne(filter, update);
             }
 
-            // Add order tracking
-            var filter2 = Builders<Billing>.Filter.Eq(billing => billing.Order.OrderId, orderId);
-            var update2 = Builders<Billing>.Update.Push(billing => billing.Order.OrderTracking, orderIn.OrderTracking[0]);
-
-            _billing.UpdateOne(filter2, update2);
         }
 
         public void DeleteBillingByBillingId(string billingId)

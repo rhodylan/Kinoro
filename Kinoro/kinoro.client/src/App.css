@@ -3,12 +3,7 @@
   padding: 0;
   margin: 0;
   scroll-behavior: smooth;
-  /* font-family: var(--font-family) */
 }
-
-/* body {
-  background: var(--color-bg);
-} */
 
 a {
   color: unset;
@@ -102,16 +97,3 @@ a {
     margin: 4rem 2rem;
   }  
 }
-
-/* tr:nth-child(even) {
-    background: #F2F2F2;
-}
-
-tr:nth-child(odd) {
-    background: #FFF;
-}
-
-th, td {
-    padding-left: 1rem;
-    padding-right: 1rem;
-} */

@@ -137,8 +137,8 @@ namespace Kinoro.Server.Controllers
             //logic to generate sequential order ID
             var lastOrder = orderService.GetAllOrders().LastOrDefault();
             string numericPart = new string(lastOrder?.OrderId.Where(char.IsDigit).ToArray());
-            var lastId = lastOrder == null ? 0 : int.Parse(numericPart);
-            string newId = "OD" + (lastId + 1).ToString("000") + "-" + random.Next(100000000, 999999999);
+            var lastId = lastOrder == null ? 0 : int.Parse(numericPart.Substring(0, 3));
+            string newId = "OD" + (lastId + 1).ToString("000") + "-" + random.Next(100000, 999999).ToString("000000");
 
             order.OrderId = newId;
 
