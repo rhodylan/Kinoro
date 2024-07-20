@@ -10,7 +10,7 @@ namespace Kinoro.Server.Model
         [BsonElement("teamID")]
         public string TeamId { get; set; } = string.Empty;
 
-        [BsonElement("orgID")] //would rather save only the orgID
+        [BsonElement("orgID")]
         public string OrgId { get; set; } = string.Empty;
 
         [BsonElement("teamName")]

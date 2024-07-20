@@ -14,16 +14,6 @@ namespace Kinoro.Server.Service
             _customers = database.GetCollection<Customer>(settings.CustomerCollectionName);
         }
 
-        //public List<Customer> GetAllCustomersByOrgId(string orgId)
-        //{
-        //    return _customers.Find<Customer>(customer => customer.OrgId == orgId).ToList();
-        //}       
-        
-        //public Customer GetCustomerByOrderId(string orderId)
-        //{
-        //    return _customers.Find<Customer>(customer => customer.OrderId == orderId).FirstOrDefault();
-        //}
-
         public List<Customer> GetAllCustomers()
         {
             return _customers.Find<Customer>(customer => true).ToList();

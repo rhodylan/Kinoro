@@ -68,16 +68,17 @@ To get started with Kinoro, follow these steps:
 
 1. **Clone the Repository**:
     ```bash
-    git clone https://github.com/your-username/kinoro.git
+    git clone https://gitlab.com/rhodylan1/kinoro.git
     ```
-2. **Install Dependencies**:
+2. **Install Dependencies (For Front-End React)**:
     ```bash
-    cd kinoro
+    cd kinoro\Kinoro\kinoro.client
     npm install
     ```
-3. **Run the Application**:
+3. **Run the Application in Program.cs (Kinoro.Server) - This will run both files under Kinoro.sln**:
     ```bash
-    npm start
+    cd kinoro\Kinoro\Kinoro.Server\Program.cs
+    dotnet run
     ```
 
 ## Contributing

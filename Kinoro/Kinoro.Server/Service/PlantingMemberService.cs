@@ -48,10 +48,6 @@ namespace Kinoro.Server.Service
 
         public void UpdatePlantingMember(string id, PlantingMember plantingMemberIn)
         {
-            //pre-conditions
-            //Contract.Requires(plantingMemberIn != null);
-            //Contract.Assert(plantingMemberIn?.MemberId == id);
-
             var existingPlantingMember = _plantingMembers.Find<PlantingMember>(plantingMember => plantingMember.MemberId == id).FirstOrDefault();
 
             //check if there the teamId is different
@@ -79,12 +75,6 @@ namespace Kinoro.Server.Service
 
                 _plantingMembers.UpdateOne(filter, userUpdate);
             }
-
-            // _plantingMembers.ReplaceOne(plantingMember => plantingMember.MemberId == id, plantingMemberIn);
-
-            //post-conditions
-            //Contract.Ensures(plantingMemberIn.TeamId == existingPlantingMember.TeamId);
-            //Contract.Ensures(plantingMemberIn.Status == existingPlantingMember.Status);
         }
 
         public void UpdateLeaderOrMember(string memberId, PlantingMember plantingMemberIn) {

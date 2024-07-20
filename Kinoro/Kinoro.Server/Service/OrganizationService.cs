@@ -159,8 +159,6 @@ namespace Kinoro.Server.Service
             }
 
             return organizationIn;
-
-            // _organizations.ReplaceOne(organization => organization.OrgId == id, organizationIn);
         }
 
         public void UpdatePlantingTeamInOrganization(string id, Organization organizationIn)
