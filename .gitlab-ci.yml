@@ -27,9 +27,10 @@ sonarcloud-check:
       - .sonar/cache
   script:
     - dotnet tool install --global dotnet-sonarscanner
-    - dotnet sonarscanner begin
-        /k:"rhodylan1_kinoro"
-        /d:sonar.host.url="https://sonarcloud.io"
+    - dotnet sonarscanner begin 
+        /o:"rhodylan1" 
+        /k:"rhodylan1_kinoro" 
+        /d:sonar.host.url="https://sonarcloud.io" 
         /d:sonar.token="$SONAR_TOKEN"
     - cd ./Kinoro 
     - dotnet build
