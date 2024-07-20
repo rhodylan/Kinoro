@@ -21,10 +21,6 @@ unit-test-job:   # This job runs in the test stage.
 #code quality
 sonarcloud-check:
   stage: test
-  cache:
-    key: "${CI_JOB_NAME}"
-    paths:
-      - .sonar/cache
   script:
     - dotnet tool install --global dotnet-sonarscanner
     - dotnet sonarscanner begin 
