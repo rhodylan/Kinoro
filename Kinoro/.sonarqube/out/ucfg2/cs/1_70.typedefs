@@ -1,7 +1,7 @@
-×
-,Kinoro.Server.Model.OrderModel.OrderTrackingobjectO
-OrderTracking()<Kinoro.Server.Model.OrderModel.OrderTracking.OrderTracking()Y
-TrackDescription.getAKinoro.Server.Model.OrderModel.OrderTracking.TrackDescription.getY
-TrackDescription.setAKinoro.Server.Model.OrderModel.OrderTracking.TrackDescription.setK
-TrackDate.get:Kinoro.Server.Model.OrderModel.OrderTracking.TrackDate.getK
-TrackDate.set:Kinoro.Server.Model.OrderModel.OrderTracking.TrackDate.set
+ 
+(Kinoro.Server.Service.CertificateServiceobject)Kinoro.Server.Service.ICertificateService“
+²CertificateService(Kinoro.Server.Model.DatabaseSettings.ICertificatesCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÛKinoro.Server.Service.CertificateService.CertificateService(Kinoro.Server.Model.DatabaseSettings.ICertificatesCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)U
+GetAllCertificates()=Kinoro.Server.Service.CertificateService.GetAllCertificates()—
+5GenerateCertificate(Kinoro.Server.Model.Certificates)^Kinoro.Server.Service.CertificateService.GenerateCertificate(Kinoro.Server.Model.Certificates)[
+GetCertByCertId(string)@Kinoro.Server.Service.CertificateService.GetCertByCertId(string)]
+GetCertByOrderId(string)AKinoro.Server.Service.CertificateService.GetCertByOrderId(string)

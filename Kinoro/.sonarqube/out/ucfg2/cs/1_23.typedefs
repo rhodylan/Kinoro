@@ -1,17 +1,5 @@
-»
-(Kinoro.Server.Model.PackageModel.Packageobject?
-	Package()2Kinoro.Server.Model.PackageModel.Package.Package()A
-
-PackId.get3Kinoro.Server.Model.PackageModel.Package.PackId.getA
-
-PackId.set3Kinoro.Server.Model.PackageModel.Package.PackId.set?
-	OrgId.get2Kinoro.Server.Model.PackageModel.Package.OrgId.get?
-	OrgId.set2Kinoro.Server.Model.PackageModel.Package.OrgId.setE
-PackName.get5Kinoro.Server.Model.PackageModel.Package.PackName.getE
-PackName.set5Kinoro.Server.Model.PackageModel.Package.PackName.setE
-PackDesc.get5Kinoro.Server.Model.PackageModel.Package.PackDesc.getE
-PackDesc.set5Kinoro.Server.Model.PackageModel.Package.PackDesc.setG
-PackPrice.get6Kinoro.Server.Model.PackageModel.Package.PackPrice.getG
-PackPrice.set6Kinoro.Server.Model.PackageModel.Package.PackPrice.setG
-NumOfTree.get6Kinoro.Server.Model.PackageModel.Package.NumOfTree.getG
-NumOfTree.set6Kinoro.Server.Model.PackageModel.Package.NumOfTree.set
+Ð
+AKinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectBKinoro.Server.Model.DatabaseSettings.ICoordinateCollectionSettings‚
+CoordinateCollectionSettings()`Kinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings.CoordinateCollectionSettings()~
+CoordinateCollectionName.get^Kinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings.CoordinateCollectionName.get~
+CoordinateCollectionName.set^Kinoro.Server.Model.DatabaseSettings.CoordinateCollectionSettings.CoordinateCollectionName.set

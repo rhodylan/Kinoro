@@ -1,5 +1,5 @@
-þ
-EKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectFKinoro.Server.Model.DatabaseSettings.IPlantingMemberCollectionSettingsŽ
-"PlantingMemberCollectionSettings()hKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings.PlantingMemberCollectionSettings()Š
- PlantingMemberCollectionName.getfKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings.PlantingMemberCollectionName.getŠ
- PlantingMemberCollectionName.setfKinoro.Server.Model.DatabaseSettings.PlantingMemberCollectionSettings.PlantingMemberCollectionName.set
+˜
+<Kinoro.Server.Model.DatabaseSettings.OrderCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject=Kinoro.Server.Model.DatabaseSettings.IOrderCollectionSettingss
+OrderCollectionSettings()VKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionSettings()o
+OrderCollectionName.getTKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionName.geto
+OrderCollectionName.setTKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionName.set

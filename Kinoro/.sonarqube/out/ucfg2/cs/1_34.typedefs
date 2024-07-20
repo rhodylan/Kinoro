@@ -1,2 +1,2 @@
->
-<Kinoro.Server.Model.DatabaseSettings.IAuthCollectionSettings
+=
+;Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings

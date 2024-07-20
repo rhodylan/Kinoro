@@ -1,13 +1,19 @@
-Ý
- Kinoro.Server.Model.CertificatesobjectA
-Certificates()/Kinoro.Server.Model.Certificates.Certificates()9
+³
+Kinoro.Server.Model.Authobject)
+Auth()Kinoro.Server.Model.Auth.Auth()1
 
-CertId.get+Kinoro.Server.Model.Certificates.CertId.get9
+UserId.get#Kinoro.Server.Model.Auth.UserId.get1
 
-CertId.set+Kinoro.Server.Model.Certificates.CertId.set;
-OrderId.get,Kinoro.Server.Model.Certificates.OrderId.get;
-OrderId.set,Kinoro.Server.Model.Certificates.OrderId.set=
-CustName.get-Kinoro.Server.Model.Certificates.CustName.get=
-CustName.set-Kinoro.Server.Model.Certificates.CustName.set?
-CertImage.get.Kinoro.Server.Model.Certificates.CertImage.get?
-CertImage.set.Kinoro.Server.Model.Certificates.CertImage.set
+UserId.set#Kinoro.Server.Model.Auth.UserId.set5
+Fullname.get%Kinoro.Server.Model.Auth.Fullname.get5
+Fullname.set%Kinoro.Server.Model.Auth.Fullname.set5
+Username.get%Kinoro.Server.Model.Auth.Username.get5
+Username.set%Kinoro.Server.Model.Auth.Username.set/
+	Email.get"Kinoro.Server.Model.Auth.Email.get/
+	Email.set"Kinoro.Server.Model.Auth.Email.set5
+Password.get%Kinoro.Server.Model.Auth.Password.get5
+Password.set%Kinoro.Server.Model.Auth.Password.set-
+Role.get!Kinoro.Server.Model.Auth.Role.get-
+Role.set!Kinoro.Server.Model.Auth.Role.set9
+ContactNum.get'Kinoro.Server.Model.Auth.ContactNum.get9
+ContactNum.set'Kinoro.Server.Model.Auth.ContactNum.set

@@ -103,7 +103,7 @@
     <Property Name="sonar.cpd.cobol.minimumLines">30</Property>
     <Property Name="sonar.cobol.exec.recoveryMode">true</Property>
     <Property Name="block_report_submission_subscription_type">DISABLED</Property>
-    <Property Name="sonar.cs.analyzeRazorCode">true</Property>
+    <Property Name="sonar.cs.analyzeRazorCode">false</Property>
     <Property Name="sonar.dbcleaner.weeksBeforeKeepingOnlyAnalysesWithVersion">104</Property>
     <Property Name="sonar.php.exclusions">**/vendor/**</Property>
     <Property Name="sonar.plugins.loadAll">false</Property>

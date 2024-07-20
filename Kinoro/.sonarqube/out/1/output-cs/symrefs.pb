@@ -93,7 +93,7 @@ UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\PlantingTeamServ
 WC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\PlantingMemberService.cs
 
  &ñ
-		: J  & 6  $ 4&&$ 4.. 77) 9??  HH  PP  [[) 9cc  ii) 9qq  
+		: J  & 6  $ 4&&$ 4.. 33) 9;;  DD  LL  QQ) 9YY  __) 9gg  
 G OF N
 h j3 5
 	y Ñ &
@@ -122,32 +122,32 @@ WC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\PlantingMemberSe
 ..' 5..9 G
 
 11 (2
-110 277| ~<<G IEEG IMMG IF
-11C S::1 A==Q aCC1 AFFQ aKK/ ?NNM ](
-77 &:: &CC &KK &
-77O ]77a o
-<< ??+ 1
-==  ??3 ?
-EE HH+ 1
-FF  HH3 ?
-MM PP+ 1
-NN PP3 =
+110 233| ~88G IAAG IIIG IF
+11C S661 A99Q a??1 ABBQ aGG/ ?JJM ](
+33 &66 &?? &GG &
+33O ]33a o
+88 ;;+ 1
+99  ;;3 ?
+AA DD+ 1
+BB  DD3 ?
+II LL+ 1
+JJ LL3 =
 
-ZZ (
-ZZ0 8	[[| Ñ``G O
-ZZI Y^^3 CaaU e
-[[ &^^ &
-[[O ][[a o
-`` cc+ 1
-aa "cc3 A
+PP (
+PP0 8	QQ| ÑVVG O
+PPI YTT3 CWWU e
+QQ &TT &
+QQO ]QQa o
+VV YY+ 1
+WW "YY3 A
 
-gg .
-gg6 >	ii| ÑnnG O
-ggO _ll1 AooQ a
-ii &ll &
-iiO ]iia o
-nn qq+ 1
-oo  qq3 ?®	
+]] .
+]]6 >	__| ÑddG O
+]]O _bb1 AeeQ a
+__ &bb &
+__O ]__a o
+dd gg+ 1
+ee  gg3 ?®	
 PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\PackageService.cs
 
  å
@@ -207,10 +207,10 @@ UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrganizationServ
 ãã "
 îî "
 ùù "
-®®' 5
-¨¨ 
-µµ 
-ææ 
+¶¶' 5
+™™ 
+≥≥ 
+ºº 
 C KB J
 c e3 5
 t  &
@@ -300,142 +300,37 @@ UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrganizationServ
 õõ 
 ùù5 ;
 
-¶¶ 40
+§§ 40
 
-¶¶< >
-®®o q
-≤≤E G
-ªªE GH
+§§< >
+¶¶o q
+∞∞E G
+ππE GH
 
-¶¶M [
-¨¨) 7
-∞∞ 
-≥≥R `
-ππ 
-ππ= K
+§§M [
+™™) 7
+ÆÆ 
+±±R `
+∑∑ 
+∑∑= K
 
-®® $
-™™ $
+¶¶ $
+®® $
 
-®®I U
-®®Y e
+¶¶I U
+¶¶Y e
 
-≤≤ 
-µµ) /
+∞∞ 
+≥≥) /
 
-≥≥ 
-µµ1 7
+±± 
+≥≥1 7
 
-ªª 
-ææ) /
+ππ 
+ºº) /
 
-ºº 
-ææ1 7÷
-PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IRefundService.cs
-
- #
-
- "
-
- )
-
-1 6
-
-		 
-
-		  &
-
-
-
- )
-
-
-
-1 9
-
-
-
-B J
-
- #
-
-+ 3§
-VC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPlantingTeamService.cs
-
- )
-
- .
-
- +
-
-3 8
-
-		 $
-
-		, .
-
-
-
- '
-
-
-
-5 A
-
- 
-
-' )
-
-8 F
-
- 7
-
-? E
-
-N V
-
-] e
-
- 
-
-' )ö
-XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPlantingMemberService.cs
-
- +
-
- /
-
- (
-
-0 2
-
-		 0
-
-		8 >
-
-
-
- +
-
-
-
-; I
-
- !
-
-) +
-
-< L
-
- !
-
-) 1
-
-B R
-
- !
-
-) +∑
+∫∫ 
+ºº1 7∑
 NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrderService.cs
 
  Ã
@@ -567,7 +462,112 @@ NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\OrderService.cs
 ØØ 
 ∞∞ 
 ±± 
-≥≥ á
+≥≥ ÷
+PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IRefundService.cs
+
+ #
+
+ "
+
+ )
+
+1 6
+
+		 
+
+		  &
+
+
+
+ )
+
+
+
+1 9
+
+
+
+B J
+
+ #
+
++ 3§
+VC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPlantingTeamService.cs
+
+ )
+
+ .
+
+ +
+
+3 8
+
+		 $
+
+		, .
+
+
+
+ '
+
+
+
+5 A
+
+ 
+
+' )
+
+8 F
+
+ 7
+
+? E
+
+N V
+
+] e
+
+ 
+
+' )ö
+XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPlantingMemberService.cs
+
+ +
+
+ /
+
+ (
+
+0 2
+
+		 0
+
+		8 >
+
+
+
+ +
+
+
+
+; I
+
+ !
+
+) +
+
+< L
+
+ !
+
+) 1
+
+B R
+
+ !
+
+) +á
 QC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IPackageService.cs
 
  $
@@ -708,91 +708,7 @@ OC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IOrderService.cs
 
 T ]
 
-e j„
-OC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IEmailService.cs
-
- "
-
- 
-
- ,
-
-5 <
-
-E I
-
- $
-
-, :
-
-C J
-
-S Z
-
-c g
-
-s |
-
-à ó¥
-RC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\ICustomerService.cs
-
- %
-
- &
-
-		 $
-
-		, 2
-
- 
-
-& .
-
- #
-
-+ 1∂
-TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\ICoordinateService.cs
-
- '
-
- *
-
- )
-
-1 8
-
-		  
-
-		, 6
-
-
-
- &
-
-
-
-. 5∑
-UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\ICertificateService.cs
-
- (
-
-" 4
-
- ,
-
-4 ;
-
-		 +
-
-		3 9
-
-
-
- '
-
-
-
-5 A€
+e j€
 QC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IBillingService.cs
 
  $
@@ -841,7 +757,187 @@ QC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IBillingService.
 
  #
 
-+ 2Ï
++ 2∂
+TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\ICoordinateService.cs
+
+ '
+
+ *
+
+ )
+
+1 8
+
+		  
+
+		, 6
+
+
+
+ &
+
+
+
+. 5∑
+UC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\ICertificateService.cs
+
+ (
+
+" 4
+
+ ,
+
+4 ;
+
+		 +
+
+		3 9
+
+
+
+ '
+
+
+
+5 A„
+OC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IEmailService.cs
+
+ "
+
+ 
+
+ ,
+
+5 <
+
+E I
+
+ $
+
+, :
+
+C J
+
+S Z
+
+c g
+
+s |
+
+à óÅ
+[C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\GeminiAI\IGeminiAIService.cs
+
+ %
+
+ &
+
+. 3¥
+RC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\ICustomerService.cs
+
+ %
+
+ &
+
+ $
+
+, 2
+
+		 
+
+		& .
+
+
+
+ #
+
+
+
++ 1÷
+ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\GeminiAI\GeminiAIService.cs
+
+  
+& 3 + 8
+, 8 (
+
+" 3
+; @G L
+ " %©
+QC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CustomerService.cs
+
+  <
+		4 >    ## 
+; C: B
+\ ^3 5
+m x &
+  !
+
+ -
+
+- 5
+
+ +
+3 9L R
+- 59 A
+
+ #
+- 5! ) 
+
+!! *
+!!2 8##@ F
+##! )##- 5Ω
+NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\EmailService.cs
+
+ 
+		& 1 
+) 4 *
+
+ 
+% 32 @
+< C %
+L P <
+     !! #
+  &2
+     !! "" 
+
+'' +
+''3 A++2 @
+''J Q;;3 :EE3 :
+''Z a,, %
+''j n00# '=
+	''z É332 ;66 66% .88) 2;;r {4
+
+''è û@@ @@+ :BB( 7EEe t<
+)) ** ++ ,, II OO #2
+// 00 ;; EE II &
+33 ;;B O
+88 &:: ;;S ^
+BB %DD EEG Q2
+KK MM NN OO PP ◊
+SC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CoordinateService.cs
+
+ "<
+		6 A " -  +!! (( 
+? G= E
+` b3 5
+q | &
+  "
+
+  1
+  "
+
+3 =
+
+ 0
+8 ?a h
+   
+= GK U
+
+ '
+3 =!!" ,## 
+
+&& -
+&&5 <((F M
+((" ,((0 :Ï
 NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IAuthService.cs
 
  !
@@ -872,99 +968,7 @@ NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\IAuthService.cs
 
  
 
- Å
-[C:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\GeminiAI\IGeminiAIService.cs
-
- %
-
- &
-
-. 3÷
-ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\GeminiAI\GeminiAIService.cs
-
-  
-& 3 + 8
-, 8 (
-
-" 3
-; @G L
- " %Ω
-NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\EmailService.cs
-
- 
-		& 1 
-) 4 *
-
- 
-% 32 @
-< C %
-L P <
-     !! #
-  &2
-     !! "" 
-
-'' +
-''3 A++2 @
-''J Q;;3 :EE3 :
-''Z a,, %
-''j n00# '=
-	''z É332 ;66 66% .88) 2;;r {4
-
-''è û@@ @@+ :BB( 7EEe t<
-)) ** ++ ,, II OO #2
-// 00 ;; EE II &
-33 ;;B O
-88 &:: ;;S ^
-BB %DD EEG Q2
-KK MM NN OO PP ©
-QC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CustomerService.cs
-
-  <
-		4 >  "" '' -- 
-; C: B
-\ ^3 5
-m x &
-  !
-
- -
-
-- 5
-
-   +
-  3 9""L R
-""- 5""9 A
-
-%% #
-%%- 5''! )(( 
-
-++ *
-++2 8--@ F
---! )--- 5◊
-SC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CoordinateService.cs
-
- "<
-		6 A " -  +!! (( 
-? G= E
-` b3 5
-q | &
-  "
-
-  1
-  "
-
-3 =
-
- 0
-8 ?a h
-   
-= GK U
-
- '
-3 =!!" ,## 
-
-&& -
-&&5 <((F M
-((" ,((0 :‰
+ ‰
 TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\CertificateService.cs
 
  #<
@@ -1060,18 +1064,20 @@ PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\BillingService.c
 ff *
 ff2 9hhW ^
 hh ii  &
-hh5 <hh@ Gí
-TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripeInvoice.cs
+hh5 <hh@ G¢
+XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\AzureBlob\IBlobService.cs
 
- 
+ !
 
- 
+ $
 
- 
+, 6
 
- 
+? G
 
- !◊
+ &
+
+. 6◊
 WC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\AzureBlob\BlobService.cs
 
  (
@@ -1167,32 +1173,25 @@ AC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Program.csä
 ZZ  \\ 
 ]] __ n
 kk mm nn qq ss tt ww yy ~~ ÄÄ ÇÇ ÑÑ 
-yy yy {
-aC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripePaymentIntendRequest.cs
-
- +
-
- Ä
+yy yy Ä
 ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripeRefundRequest.cs
 
  $
 
  %
 
- ¢
-XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Service\AzureBlob\IBlobService.cs
+ í
+TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripeInvoice.cs
 
- !
+ 
 
- $
+ 
 
-, 6
+ 
 
-? G
+ 
 
- &
-
-. 6Ñ
+ !Ñ
 FC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Refund.cs
 
  
@@ -1216,7 +1215,44 @@ LC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PlantingTeam.cs
 
  
 
-$ 2“
+$ 2§
+NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PlantingMember.cs
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ Ä
+ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PackageModel\PackageDetail.cs
+
+ 
+
+		 
+
+ ™
+TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PackageModel\Package.cs
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ “
 LC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Organization.cs
 
  
@@ -1239,83 +1275,14 @@ LC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Organization.cs
 
 ## $
 
-&& $Ä
-ZC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PackageModel\PackageDetail.cs
-
- 
-
-		 
-
- ™
-TC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PackageModel\Package.cs
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- §
-NC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\PlantingMember.cs
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- ~
+&& $~
 XC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\OrderModel\OrderTracking.cs
 
  
 
 		 &
 
- â
-oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\OrganizationCollectionSettings.cs
-
- /
-
- 0u
-OC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\GeminiAI\Gemini.cs
-
- 
-
- #
-
- É
-iC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\RefundCollectionSettings.cs
-
- )
-
- *â
-oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PlantingTeamCollectionSettings.cs
-
- /
-
- 0ã
-qC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PlantingMemberCollectionSettings.cs
-
- 1
-
- 2Ñ
-jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PackageCollectionSettings.cs
-
- *
-
- +˙
+ ˙
 PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\OrderModel\Order.cs
 
  
@@ -1344,7 +1311,44 @@ PC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\OrderModel\Order.c
 
 -- 
 
-00# 0Ç
+00# 0{
+aC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Stripe\StripePaymentIntendRequest.cs
+
+ +
+
+ u
+OC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\GeminiAI\Gemini.cs
+
+ 
+
+ #
+
+ É
+iC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\RefundCollectionSettings.cs
+
+ )
+
+ *â
+oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PlantingTeamCollectionSettings.cs
+
+ /
+
+ 0ã
+qC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PlantingMemberCollectionSettings.cs
+
+ 1
+
+ 2Ñ
+jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\PackageCollectionSettings.cs
+
+ *
+
+ +â
+oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\OrganizationCollectionSettings.cs
+
+ /
+
+ 0Ç
 hC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\OrderCollectionSettings.cs
 
  (
@@ -1381,12 +1385,12 @@ pC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\I
 
  4
 
- )É
-iC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IOrderCollectionSettings.cs
+ )Ö
+kC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\CustomerCollectionSettings.cs
 
- -
+ +
 
- "ç
+ ,ç
 gC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IMongoDatabaseSettings.cs
 
  +
@@ -1398,7 +1402,12 @@ lC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\I
 
  0
 
- %ä
+ %à
+nC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICoordinateCollectionSettings.cs
+
+ 2
+
+ 'ä
 pC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICertificatesCollectionSettings.cs
 
  4
@@ -1413,12 +1422,12 @@ hC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\I
 
  ,
 
- !Ö
-kC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\CustomerCollectionSettings.cs
+ !É
+iC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\IOrderCollectionSettings.cs
 
- +
+ -
 
- ,á
+ "á
 mC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\CoordinateCollectionSettings.cs
 
  -
@@ -1428,12 +1437,7 @@ oC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\C
 
  /
 
- 0à
-nC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\ICoordinateCollectionSettings.cs
-
- 2
-
- 'Ñ
+ 0Ñ
 jC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\BillingCollectionSettings.cs
 
  *
@@ -1443,16 +1447,7 @@ gC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\DatabaseSettings\A
 
  '
 
- (z
-HC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Customer.cs
-
- 
-
- 
-
- 
-
- |
+ (|
 JC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Coordinate.cs
 
  
@@ -1463,7 +1458,16 @@ JC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Coordinate.cs
 
  
 
- ä
+ z
+HC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Customer.cs
+
+ 
+
+ 
+
+ 
+
+ ä
 LC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Certificates.cs
 
  
@@ -1485,24 +1489,7 @@ GC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Billing.cs
 
  %
 
- ¶
-DC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Auth.cs
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
-  Ú
+ Ú
 dC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Controllers\Stripe\StripePaymentController.cs
 
 
@@ -1531,7 +1518,24 @@ dC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Controllers\Stripe\Strip
 HHV ]LL  'MM  
 JJ QQ9 F
 PP QQ ,
-QQ SS' -SS; AÒ
+QQ SS' -SS; A¶
+DC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Model\Auth.cs
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+  Ò
 VC:\Users\Acer\source\repos\kinoro\Kinoro\Kinoro.Server\Controllers\RefundController.cs
 
 

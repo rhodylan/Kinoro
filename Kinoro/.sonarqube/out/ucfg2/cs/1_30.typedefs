@@ -1,2 +1,2 @@
-B
-@Kinoro.Server.Model.DatabaseSettings.ICustomerCollectionSettings
+.
+,Kinoro.Server.Service.AzureBlob.IBlobService

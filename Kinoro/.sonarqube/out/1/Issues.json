@@ -102,75 +102,12 @@
           "locations": [
             {
               "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/PlantingMember.cs",
-                "region": {
-                  "startLine": 17,
-                  "startColumn": 9,
-                  "endLine": 17,
-                  "endColumn": 62
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/PlantingMember.cs",
-                "region": {
-                  "startLine": 23,
-                  "startColumn": 9,
-                  "endLine": 23,
-                  "endColumn": 72
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
                 "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/AuthService.cs",
                 "region": {
                   "startLine": 104,
                   "startColumn": 13,
                   "endLine": 104,
                   "endColumn": 62
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/CustomerService.cs",
-                "region": {
-                  "startLine": 18,
-                  "startColumn": 9,
-                  "endLine": 18,
-                  "endColumn": 12
                 }
               }
             }
@@ -219,230 +156,6 @@
           ],
           "properties": {
             "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/ICustomerService.cs",
-                "region": {
-                  "startLine": 7,
-                  "startColumn": 9,
-                  "endLine": 7,
-                  "endColumn": 63
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/ICustomerService.cs",
-                "region": {
-                  "startLine": 10,
-                  "startColumn": 9,
-                  "endLine": 10,
-                  "endColumn": 57
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/OrganizationService.cs",
-                "region": {
-                  "startLine": 163,
-                  "startColumn": 13,
-                  "endLine": 163,
-                  "endColumn": 100
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/PlantingMemberService.cs",
-                "region": {
-                  "startLine": 52,
-                  "startColumn": 13,
-                  "endLine": 52,
-                  "endColumn": 59
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S125",
-          "level": "warning",
-          "message": "Remove this commented out code.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/PlantingMemberService.cs",
-                "region": {
-                  "startLine": 83,
-                  "startColumn": 13,
-                  "endLine": 83,
-                  "endColumn": 111
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S4136",
-          "level": "warning",
-          "message": "All 'Get' method overloads should be adjacent.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/PlantingMemberController.cs",
-                "region": {
-                  "startLine": 27,
-                  "startColumn": 51,
-                  "endLine": 27,
-                  "endColumn": 54
-                }
-              }
-            }
-          ],
-          "relatedLocations": [
-            {
-              "physicalLocation": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/PlantingMemberController.cs",
-                "region": {
-                  "startLine": 47,
-                  "startColumn": 45,
-                  "endLine": 47,
-                  "endColumn": 48
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1,
-            "customProperties": {
-              "0": "Non-adjacent overload"
-            }
-          }
-        },
-        {
-          "ruleId": "S4487",
-          "level": "warning",
-          "message": "Remove this unread private field 'blobService' or refactor the code to use its value.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
-                "region": {
-                  "startLine": 9,
-                  "startColumn": 39,
-                  "endLine": 9,
-                  "endColumn": 50
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S1192",
-          "level": "warning",
-          "message": "Define a constant instead of using this literal 'kinoro.edu@gmail.com' 4 times.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
-                "region": {
-                  "startLine": 19,
-                  "startColumn": 59,
-                  "endLine": 19,
-                  "endColumn": 81
-                }
-              }
-            }
-          ],
-          "relatedLocations": [
-            {
-              "physicalLocation": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
-                "region": {
-                  "startLine": 32,
-                  "startColumn": 37,
-                  "endLine": 32,
-                  "endColumn": 59
-                }
-              }
-            },
-            {
-              "physicalLocation": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
-                "region": {
-                  "startLine": 42,
-                  "startColumn": 59,
-                  "endLine": 42,
-                  "endColumn": 81
-                }
-              }
-            },
-            {
-              "physicalLocation": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
-                "region": {
-                  "startLine": 78,
-                  "startColumn": 37,
-                  "endLine": 78,
-                  "endColumn": 59
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1,
-            "customProperties": {
-              "0": null,
-              "1": null,
-              "2": null
-            }
           }
         },
         {
@@ -568,6 +281,125 @@
           }
         },
         {
+          "ruleId": "S4136",
+          "level": "warning",
+          "message": "All 'Get' method overloads should be adjacent.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/PlantingMemberController.cs",
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 51,
+                  "endLine": 27,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/PlantingMemberController.cs",
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 45,
+                  "endLine": 47,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "0": "Non-adjacent overload"
+            }
+          }
+        },
+        {
+          "ruleId": "S4487",
+          "level": "warning",
+          "message": "Remove this unread private field 'blobService' or refactor the code to use its value.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 39,
+                  "endLine": 9,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S1192",
+          "level": "warning",
+          "message": "Define a constant instead of using this literal 'kinoro.edu@gmail.com' 4 times.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 59,
+                  "endLine": 19,
+                  "endColumn": 81
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 37,
+                  "endLine": 32,
+                  "endColumn": 59
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 59,
+                  "endLine": 42,
+                  "endColumn": 81
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 37,
+                  "endLine": 78,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "0": null,
+              "1": null,
+              "2": null
+            }
+          }
+        },
+        {
           "ruleId": "S6964",
           "level": "warning",
           "message": "Value type property used as input in a controller action should be nullable, required or annotated with the JsonRequiredAttribute to avoid under-posting.",
@@ -631,18 +463,18 @@
           }
         },
         {
-          "ruleId": "S927",
+          "ruleId": "S6964",
           "level": "warning",
-          "message": "Rename parameter 'coordId' to 'orderId' to match the interface declaration.",
+          "message": "Value type property used as input in a controller action should be nullable, required or annotated with the JsonRequiredAttribute to avoid under-posting.",
           "locations": [
             {
               "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/CoordinateService.cs",
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/PackageModel/Package.cs",
                 "region": {
-                  "startLine": 38,
-                  "startColumn": 54,
-                  "endLine": 38,
-                  "endColumn": 61
+                  "startLine": 23,
+                  "startColumn": 23,
+                  "endLine": 23,
+                  "endColumn": 32
                 }
               }
             }
@@ -658,33 +490,12 @@
           "locations": [
             {
               "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/Stripe/StripeInvoice.cs",
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/PackageModel/Package.cs",
                 "region": {
-                  "startLine": 7,
+                  "startLine": 26,
                   "startColumn": 20,
-                  "endLine": 7,
-                  "endColumn": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S6964",
-          "level": "warning",
-          "message": "Value type property used as input in a controller action should be nullable, required or annotated with the JsonRequiredAttribute to avoid under-posting.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/Stripe/StripeRefundRequest.cs",
-                "region": {
-                  "startLine": 6,
-                  "startColumn": 21,
-                  "endLine": 6,
-                  "endColumn": 27
+                  "endLine": 26,
+                  "endColumn": 29
                 }
               }
             }
@@ -805,12 +616,12 @@
           "locations": [
             {
               "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/PackageModel/Package.cs",
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/Stripe/StripeInvoice.cs",
                 "region": {
-                  "startLine": 23,
-                  "startColumn": 23,
-                  "endLine": 23,
-                  "endColumn": 32
+                  "startLine": 7,
+                  "startColumn": 20,
+                  "endLine": 7,
+                  "endColumn": 26
                 }
               }
             }
@@ -820,18 +631,18 @@
           }
         },
         {
-          "ruleId": "S6964",
+          "ruleId": "S927",
           "level": "warning",
-          "message": "Value type property used as input in a controller action should be nullable, required or annotated with the JsonRequiredAttribute to avoid under-posting.",
+          "message": "Rename parameter 'coordId' to 'orderId' to match the interface declaration.",
           "locations": [
             {
               "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/PackageModel/Package.cs",
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/CoordinateService.cs",
                 "region": {
-                  "startLine": 26,
-                  "startColumn": 20,
-                  "endLine": 26,
-                  "endColumn": 29
+                  "startLine": 38,
+                  "startColumn": 54,
+                  "endLine": 38,
+                  "endColumn": 61
                 }
               }
             }
@@ -912,6 +723,27 @@
             "customProperties": {
               "0": null
             }
+          }
+        },
+        {
+          "ruleId": "S6964",
+          "level": "warning",
+          "message": "Value type property used as input in a controller action should be nullable, required or annotated with the JsonRequiredAttribute to avoid under-posting.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Model/Stripe/StripeRefundRequest.cs",
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 21,
+                  "endLine": 6,
+                  "endColumn": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
           }
         },
         {
@@ -1063,27 +895,6 @@
           }
         },
         {
-          "ruleId": "S2589",
-          "level": "warning",
-          "message": "Change this condition so that it does not always evaluate to 'True'.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
-                "region": {
-                  "startLine": 54,
-                  "startColumn": 17,
-                  "endLine": 54,
-                  "endColumn": 34
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
-          }
-        },
-        {
           "ruleId": "S2245",
           "level": "warning",
           "message": "Make sure that using this pseudorandom number generator is safe here.",
@@ -1096,6 +907,27 @@
                   "startColumn": 33,
                   "endLine": 104,
                   "endColumn": 45
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S2589",
+          "level": "warning",
+          "message": "Change this condition so that it does not always evaluate to 'True'.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Service/EmailService.cs",
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 17,
+                  "endLine": 54,
+                  "endColumn": 34
                 }
               }
             }
@@ -1142,43 +974,6 @@
           }
         },
         {
-          "ruleId": "S6968",
-          "level": "warning",
-          "message": "Annotate this method with ProducesResponseType containing the return type for successful responses.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
-                "region": {
-                  "startLine": 97,
-                  "startColumn": 29,
-                  "endLine": 97,
-                  "endColumn": 40
-                }
-              }
-            }
-          ],
-          "relatedLocations": [
-            {
-              "physicalLocation": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
-                "region": {
-                  "startLine": 116,
-                  "startColumn": 24,
-                  "endLine": 116,
-                  "endColumn": 118
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1,
-            "customProperties": {
-              "0": null
-            }
-          }
-        },
-        {
           "ruleId": "S2245",
           "level": "warning",
           "message": "Make sure that using this pseudorandom number generator is safe here.",
@@ -1197,43 +992,6 @@
           ],
           "properties": {
             "warningLevel": 1
-          }
-        },
-        {
-          "ruleId": "S6968",
-          "level": "warning",
-          "message": "Annotate this method with ProducesResponseType containing the return type for successful responses.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
-                "region": {
-                  "startLine": 168,
-                  "startColumn": 29,
-                  "endLine": 168,
-                  "endColumn": 32
-                }
-              }
-            }
-          ],
-          "relatedLocations": [
-            {
-              "physicalLocation": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
-                "region": {
-                  "startLine": 179,
-                  "startColumn": 20,
-                  "endLine": 179,
-                  "endColumn": 77
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1,
-            "customProperties": {
-              "0": null
-            }
           }
         },
         {
@@ -1276,6 +1034,80 @@
           ],
           "properties": {
             "warningLevel": 1
+          }
+        },
+        {
+          "ruleId": "S6968",
+          "level": "warning",
+          "message": "Annotate this method with ProducesResponseType containing the return type for successful responses.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 29,
+                  "endLine": 97,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
+                "region": {
+                  "startLine": 116,
+                  "startColumn": 24,
+                  "endLine": 116,
+                  "endColumn": 118
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "0": null
+            }
+          }
+        },
+        {
+          "ruleId": "S6968",
+          "level": "warning",
+          "message": "Annotate this method with ProducesResponseType containing the return type for successful responses.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
+                "region": {
+                  "startLine": 168,
+                  "startColumn": 29,
+                  "endLine": 168,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Controllers/OrderController.cs",
+                "region": {
+                  "startLine": 179,
+                  "startColumn": 20,
+                  "endLine": 179,
+                  "endColumn": 77
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1,
+            "customProperties": {
+              "0": null
+            }
           }
         },
         {
@@ -1683,6 +1515,27 @@
           }
         },
         {
+          "ruleId": "S5122",
+          "level": "warning",
+          "message": "Make sure this permissive CORS policy is safe here.",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Program.cs",
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 20,
+                  "endLine": 122,
+                  "endColumn": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "warningLevel": 1
+          }
+        },
+        {
           "ruleId": "S6968",
           "level": "warning",
           "message": "Annotate this method with ProducesResponseType containing the return type for successful responses.",
@@ -1771,27 +1624,6 @@
               "RouteParameterName": "id",
               "RouteParameterPolicy": ""
             }
-          }
-        },
-        {
-          "ruleId": "S5122",
-          "level": "warning",
-          "message": "Make sure this permissive CORS policy is safe here.",
-          "locations": [
-            {
-              "resultFile": {
-                "uri": "file:///C:/Users/Acer/source/repos/kinoro/Kinoro/Kinoro.Server/Program.cs",
-                "region": {
-                  "startLine": 121,
-                  "startColumn": 20,
-                  "endLine": 122,
-                  "endColumn": 22
-                }
-              }
-            }
-          ],
-          "properties": {
-            "warningLevel": 1
           }
         },
         {

@@ -1,5 +1,13 @@
-è
-CKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectDKinoro.Server.Model.DatabaseSettings.IOrganizationCollectionSettingsˆ
- OrganizationCollectionSettings()dKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings.OrganizationCollectionSettings()„
-OrganizationCollectionName.getbKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings.OrganizationCollectionName.get„
-OrganizationCollectionName.setbKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings.OrganizationCollectionName.set
+¿
+(Kinoro.Server.Model.Stripe.StripeInvoiceobjectK
+StripeInvoice()8Kinoro.Server.Model.Stripe.StripeInvoice.StripeInvoice()E
+CustName.get5Kinoro.Server.Model.Stripe.StripeInvoice.CustName.getE
+CustName.set5Kinoro.Server.Model.Stripe.StripeInvoice.CustName.setG
+CustEmail.get6Kinoro.Server.Model.Stripe.StripeInvoice.CustEmail.getG
+CustEmail.set6Kinoro.Server.Model.Stripe.StripeInvoice.CustEmail.setA
+
+Amount.get3Kinoro.Server.Model.Stripe.StripeInvoice.Amount.getA
+
+Amount.set3Kinoro.Server.Model.Stripe.StripeInvoice.Amount.setK
+Description.get8Kinoro.Server.Model.Stripe.StripeInvoice.Description.getK
+Description.set8Kinoro.Server.Model.Stripe.StripeInvoice.Description.set

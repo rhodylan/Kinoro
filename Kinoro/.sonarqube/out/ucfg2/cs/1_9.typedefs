@@ -1,4 +1,5 @@
-È
-5Kinoro.Server.Controllers.GeminiAI.GeminiAIController'Microsoft.AspNetCore.Mvc.ControllerBaseobjectÀ
-CGeminiAIController(Kinoro.Server.Service.GeminiAI.IGeminiAIService)yKinoro.Server.Controllers.GeminiAI.GeminiAIController.GeminiAIController(Kinoro.Server.Service.GeminiAI.IGeminiAIService)š
-0QueryGemini(Kinoro.Server.Model.GeminiAI.Gemini)fKinoro.Server.Controllers.GeminiAI.GeminiAIController.QueryGemini(Kinoro.Server.Model.GeminiAI.Gemini)
+Ý
++Kinoro.Server.Controllers.BillingController'Microsoft.AspNetCore.Mvc.ControllerBaseobject 
+8BillingController(Kinoro.Server.Service.IBillingService)dKinoro.Server.Controllers.BillingController.BillingController(Kinoro.Server.Service.IBillingService)f
+GetBillingByOrderId(string)GKinoro.Server.Controllers.BillingController.GetBillingByOrderId(string)r
+!Post(Kinoro.Server.Model.Billing)MKinoro.Server.Controllers.BillingController.Post(Kinoro.Server.Model.Billing)

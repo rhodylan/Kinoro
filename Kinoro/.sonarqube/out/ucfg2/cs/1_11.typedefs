@@ -1,8 +1,4 @@
-«
-+Kinoro.Server.Controllers.PackageController'Microsoft.AspNetCore.Mvc.ControllerBaseobject†
-8PackageController(Kinoro.Server.Service.IPackageService)dKinoro.Server.Controllers.PackageController.PackageController(Kinoro.Server.Service.IPackageService)d
-GetPackagesByOrgId(string)FKinoro.Server.Controllers.PackageController.GetPackagesByOrgId(string)d
-GetPackageByPackId(string)FKinoro.Server.Controllers.PackageController.GetPackageByPackId(string)å
-.Post(Kinoro.Server.Model.PackageModel.Package)ZKinoro.Server.Controllers.PackageController.Post(Kinoro.Server.Model.PackageModel.Package)ö
-5Put(string, Kinoro.Server.Model.PackageModel.Package)aKinoro.Server.Controllers.PackageController.Put(string, Kinoro.Server.Model.PackageModel.Package)L
-Delete(string):Kinoro.Server.Controllers.PackageController.Delete(string)
+ç
+/Kinoro.Server.Controllers.CertificateController'Microsoft.AspNetCore.Mvc.ControllerBaseobject¥
+@CertificateController(Kinoro.Server.Service.ICertificateService)pKinoro.Server.Controllers.CertificateController.CertificateController(Kinoro.Server.Service.ICertificateService)r
+GetCertificateByOrderId(string)OKinoro.Server.Controllers.CertificateController.GetCertificateByOrderId(string)

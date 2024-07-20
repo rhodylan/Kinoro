@@ -1,2 +1,7 @@
-.
-,Kinoro.Server.Service.AzureBlob.IBlobService
+ç
+#Kinoro.Server.Model.GeminiAI.Geminiobject8
+Gemini(),Kinoro.Server.Model.GeminiAI.Gemini.Gemini()>
+History.get/Kinoro.Server.Model.GeminiAI.Gemini.History.get>
+History.set/Kinoro.Server.Model.GeminiAI.Gemini.History.set>
+Message.get/Kinoro.Server.Model.GeminiAI.Gemini.Message.get>
+Message.set/Kinoro.Server.Model.GeminiAI.Gemini.Message.set

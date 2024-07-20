@@ -1,11 +1,11 @@
-¬
-)Kinoro.Server.Service.OrganizationServiceobject*Kinoro.Server.Service.IOrganizationService–
-³OrganizationService(Kinoro.Server.Model.DatabaseSettings.IOrganizationCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÝKinoro.Server.Service.OrganizationService.OrganizationService(Kinoro.Server.Model.DatabaseSettings.IOrganizationCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)–
-4CreateOrganization(Kinoro.Server.Model.Organization)^Kinoro.Server.Service.OrganizationService.CreateOrganization(Kinoro.Server.Model.Organization)R
-GetOrganizations()<Kinoro.Server.Service.OrganizationService.GetOrganizations()\
-GetOrganization(string)AKinoro.Server.Service.OrganizationService.GetOrganization(string)l
-GetOrganizationByUserId(string)IKinoro.Server.Service.OrganizationService.GetOrganizationByUserId(string)b
-RemoveOrganization(string)DKinoro.Server.Service.OrganizationService.RemoveOrganization(string)¦
-<CreateReferralCode(string, Kinoro.Server.Model.Organization)fKinoro.Server.Service.OrganizationService.CreateReferralCode(string, Kinoro.Server.Model.Organization)¦
-<UpdateOrganization(string, Kinoro.Server.Model.Organization)fKinoro.Server.Service.OrganizationService.UpdateOrganization(string, Kinoro.Server.Model.Organization)Â
-JUpdatePlantingTeamInOrganization(string, Kinoro.Server.Model.Organization)tKinoro.Server.Service.OrganizationService.UpdatePlantingTeamInOrganization(string, Kinoro.Server.Model.Organization)
+ê
++Kinoro.Server.Service.PlantingMemberServiceobject,Kinoro.Server.Service.IPlantingMemberService 
+·PlantingMemberService(Kinoro.Server.Model.DatabaseSettings.IPlantingMemberCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ãKinoro.Server.Service.PlantingMemberService.PlantingMemberService(Kinoro.Server.Model.DatabaseSettings.IPlantingMemberCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient) 
+8CreatePlantingMember(Kinoro.Server.Model.PlantingMember)dKinoro.Server.Service.PlantingMemberService.CreatePlantingMember(Kinoro.Server.Model.PlantingMember)X
+GetPlantingMembers()@Kinoro.Server.Service.PlantingMemberService.GetPlantingMembers()b
+GetPlantingMember(string)EKinoro.Server.Service.PlantingMemberService.GetPlantingMember(string)r
+!GetPlantingMemberByUserId(string)MKinoro.Server.Service.PlantingMemberService.GetPlantingMemberByUserId(string)h
+RemovePlantingMember(string)HKinoro.Server.Service.PlantingMemberService.RemovePlantingMember(string)°
+@UpdatePlantingMember(string, Kinoro.Server.Model.PlantingMember)lKinoro.Server.Service.PlantingMemberService.UpdatePlantingMember(string, Kinoro.Server.Model.PlantingMember)°
+@UpdateLeaderOrMember(string, Kinoro.Server.Model.PlantingMember)lKinoro.Server.Service.PlantingMemberService.UpdateLeaderOrMember(string, Kinoro.Server.Model.PlantingMember)¼
+FUpdateTeamIdPlantingMember(string, Kinoro.Server.Model.PlantingMember)rKinoro.Server.Service.PlantingMemberService.UpdateTeamIdPlantingMember(string, Kinoro.Server.Model.PlantingMember)

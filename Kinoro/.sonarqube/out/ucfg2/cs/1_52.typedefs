@@ -1,7 +1,5 @@
- 
-(Kinoro.Server.Service.CertificateServiceobject)Kinoro.Server.Service.ICertificateService“
-²CertificateService(Kinoro.Server.Model.DatabaseSettings.ICertificatesCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÛKinoro.Server.Service.CertificateService.CertificateService(Kinoro.Server.Model.DatabaseSettings.ICertificatesCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)U
-GetAllCertificates()=Kinoro.Server.Service.CertificateService.GetAllCertificates()—
-5GenerateCertificate(Kinoro.Server.Model.Certificates)^Kinoro.Server.Service.CertificateService.GenerateCertificate(Kinoro.Server.Model.Certificates)[
-GetCertByCertId(string)@Kinoro.Server.Service.CertificateService.GetCertByCertId(string)]
-GetCertByOrderId(string)AKinoro.Server.Service.CertificateService.GetCertByOrderId(string)
+®
+>Kinoro.Server.Model.DatabaseSettings.PackageCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject?Kinoro.Server.Model.DatabaseSettings.IPackageCollectionSettingsy
+PackageCollectionSettings()ZKinoro.Server.Model.DatabaseSettings.PackageCollectionSettings.PackageCollectionSettings()u
+PackageCollectionName.getXKinoro.Server.Model.DatabaseSettings.PackageCollectionSettings.PackageCollectionName.getu
+PackageCollectionName.setXKinoro.Server.Model.DatabaseSettings.PackageCollectionSettings.PackageCollectionName.set

@@ -1,5 +1,2 @@
-£
-=Kinoro.Server.Model.DatabaseSettings.RefundCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject>Kinoro.Server.Model.DatabaseSettings.IRefundCollectionSettingsv
-RefundCollectionSettings()XKinoro.Server.Model.DatabaseSettings.RefundCollectionSettings.RefundCollectionSettings()r
-RefundCollectionName.getVKinoro.Server.Model.DatabaseSettings.RefundCollectionSettings.RefundCollectionName.getr
-RefundCollectionName.setVKinoro.Server.Model.DatabaseSettings.RefundCollectionSettings.RefundCollectionName.set
+'
+%Kinoro.Server.Service.IBillingService

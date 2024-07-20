@@ -1,8 +1,5 @@
-œ
-0Kinoro.Server.Controllers.PlantingTeamController'Microsoft.AspNetCore.Mvc.ControllerBaseobjectí
-nPlantingTeamController(Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IOrganizationService)üKinoro.Server.Controllers.PlantingTeamController.PlantingTeamController(Kinoro.Server.Service.IPlantingTeamService, Kinoro.Server.Service.IOrganizationService)k
-GetListPlantingTeam(string)LKinoro.Server.Controllers.PlantingTeamController.GetListPlantingTeam(string)o
-GetSinglePlantingTeam(string)NKinoro.Server.Controllers.PlantingTeamController.GetSinglePlantingTeam(string)ë
-.Post(Kinoro.Server.Model.PlantingTeam, string)_Kinoro.Server.Controllers.PlantingTeamController.Post(Kinoro.Server.Model.PlantingTeam, string)è
--Put(string, Kinoro.Server.Model.PlantingTeam)^Kinoro.Server.Controllers.PlantingTeamController.Put(string, Kinoro.Server.Model.PlantingTeam)Q
-Delete(string)?Kinoro.Server.Controllers.PlantingTeamController.Delete(string)
+ç
+;Kinoro.Server.Model.DatabaseSettings.AuthCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject<Kinoro.Server.Model.DatabaseSettings.IAuthCollectionSettingsp
+AuthCollectionSettings()TKinoro.Server.Model.DatabaseSettings.AuthCollectionSettings.AuthCollectionSettings()l
+AuthCollectionName.getRKinoro.Server.Model.DatabaseSettings.AuthCollectionSettings.AuthCollectionName.getl
+AuthCollectionName.setRKinoro.Server.Model.DatabaseSettings.AuthCollectionSettings.AuthCollectionName.set

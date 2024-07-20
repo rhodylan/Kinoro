@@ -1,2 +1,2 @@
-%
-#Kinoro.Server.Service.IEmailService
+(
+&Kinoro.Server.Service.ICustomerService

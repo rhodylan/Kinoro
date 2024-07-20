@@ -1,7 +1,2 @@
-ò
-%Kinoro.Server.Service.CustomerServiceobject&Kinoro.Server.Service.ICustomerService‚
-«CustomerService(Kinoro.Server.Model.DatabaseSettings.ICustomerCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)ÑKinoro.Server.Service.CustomerService.CustomerService(Kinoro.Server.Model.DatabaseSettings.ICustomerCollectionSettings, Kinoro.Server.Model.DatabaseSettings.IMongoDatabaseSettings, MongoDB.Driver.IMongoClient)L
-GetAllCustomers()7Kinoro.Server.Service.CustomerService.GetAllCustomers()`
-GetCustomerByCustId(string)AKinoro.Server.Service.CustomerService.GetCustomerByCustId(string)|
-)AddCustomer(Kinoro.Server.Model.Customer)OKinoro.Server.Service.CustomerService.AddCustomer(Kinoro.Server.Model.Customer)f
-DeleteCustomerByCustId(string)DKinoro.Server.Service.CustomerService.DeleteCustomerByCustId(string)
+.
+,Kinoro.Server.Service.IPlantingMemberService

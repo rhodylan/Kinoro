@@ -1,5 +1,5 @@
-˜
-<Kinoro.Server.Model.DatabaseSettings.OrderCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobject=Kinoro.Server.Model.DatabaseSettings.IOrderCollectionSettingss
-OrderCollectionSettings()VKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionSettings()o
-OrderCollectionName.getTKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionName.geto
-OrderCollectionName.setTKinoro.Server.Model.DatabaseSettings.OrderCollectionSettings.OrderCollectionName.set
+è
+CKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectDKinoro.Server.Model.DatabaseSettings.IOrganizationCollectionSettingsˆ
+ OrganizationCollectionSettings()dKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings.OrganizationCollectionSettings()„
+OrganizationCollectionName.getbKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings.OrganizationCollectionName.get„
+OrganizationCollectionName.setbKinoro.Server.Model.DatabaseSettings.OrganizationCollectionSettings.OrganizationCollectionName.set

@@ -1,5 +1,7 @@
-è
-CKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings:Kinoro.Server.Model.DatabaseSettings.MongoDatabaseSettingsobjectDKinoro.Server.Model.DatabaseSettings.IPlantingTeamCollectionSettingsˆ
- PlantingTeamCollectionSettings()dKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings.PlantingTeamCollectionSettings()„
-PlantingTeamCollectionName.getbKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings.PlantingTeamCollectionName.get„
-PlantingTeamCollectionName.setbKinoro.Server.Model.DatabaseSettings.PlantingTeamCollectionSettings.PlantingTeamCollectionName.set
+Ó
+5Kinoro.Server.Model.Stripe.StripePaymentIntendRequestobjectr
+StripePaymentIntendRequest()RKinoro.Server.Model.Stripe.StripePaymentIntendRequest.StripePaymentIntendRequest()N
+
+Amount.get@Kinoro.Server.Model.Stripe.StripePaymentIntendRequest.Amount.getN
+
+Amount.set@Kinoro.Server.Model.Stripe.StripePaymentIntendRequest.Amount.set

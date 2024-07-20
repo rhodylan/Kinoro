@@ -1,2 +1,15 @@
-H
-FKinoro.Server.Model.DatabaseSettings.IPlantingMemberCollectionSettings
+ç
+ Kinoro.Server.Model.PlantingTeamobjectA
+PlantingTeam()/Kinoro.Server.Model.PlantingTeam.PlantingTeam()9
+
+TeamId.get+Kinoro.Server.Model.PlantingTeam.TeamId.get9
+
+TeamId.set+Kinoro.Server.Model.PlantingTeam.TeamId.set7
+	OrgId.get*Kinoro.Server.Model.PlantingTeam.OrgId.get7
+	OrgId.set*Kinoro.Server.Model.PlantingTeam.OrgId.set=
+TeamName.get-Kinoro.Server.Model.PlantingTeam.TeamName.get=
+TeamName.set-Kinoro.Server.Model.PlantingTeam.TeamName.set=
+TeamDesc.get-Kinoro.Server.Model.PlantingTeam.TeamDesc.get=
+TeamDesc.set-Kinoro.Server.Model.PlantingTeam.TeamDesc.setI
+PlantingMember.get3Kinoro.Server.Model.PlantingTeam.PlantingMember.getI
+PlantingMember.set3Kinoro.Server.Model.PlantingTeam.PlantingMember.set
