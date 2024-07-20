@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "7fluSIaag5z0HgoXG5ZMLXQ/rQ7noiog3vpjmPIhiNAgplzVh11AYufCiXwKUZXC1OOlE+sjDySAvrq6suxycg==",
+  "dgSpecHash": "a8YnG28CvdZaZutfeblFaIYHCZ8HQvksUL+9K4oaC+DrVSep9ZXwwQc9giC7RoN8S4H6DGlAG4fV7DYuBqqzDQ==",
   "success": true,
   "projectFilePath": "C:\\Users\\Acer\\source\\repos\\kinoro\\Kinoro\\Kinoro.Server\\Kinoro.Server.csproj",
   "expectedPackageFiles": [
@@ -30,6 +30,7 @@
     "C:\\Users\\Acer\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\8.0.0\\microsoft.extensions.options.configurationextensions.8.0.0.nupkg.sha512",
     "C:\\Users\\Acer\\.nuget\\packages\\microsoft.extensions.primitives\\8.0.0\\microsoft.extensions.primitives.8.0.0.nupkg.sha512",
     "C:\\Users\\Acer\\.nuget\\packages\\microsoft.openapi\\1.2.3\\microsoft.openapi.1.2.3.nupkg.sha512",
+    "C:\\Users\\Acer\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.19.6\\microsoft.visualstudio.azure.containers.tools.targets.1.19.6.nupkg.sha512",
     "C:\\Users\\Acer\\.nuget\\packages\\microsoft.win32.registry\\5.0.0\\microsoft.win32.registry.5.0.0.nupkg.sha512",
     "C:\\Users\\Acer\\.nuget\\packages\\microsoft.win32.systemevents\\6.0.0\\microsoft.win32.systemevents.6.0.0.nupkg.sha512",
     "C:\\Users\\Acer\\.nuget\\packages\\mimekit\\4.7.1\\mimekit.4.7.1.nupkg.sha512",

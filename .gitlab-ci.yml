@@ -6,15 +6,14 @@ stages:          # List of stages for jobs, and their order of execution
 build-job:       # This job runs in the build stage, which runs first.
   stage: build
   script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
+  - dotnet build
 
 unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
     - echo "Code coverage is 90%"
 
-#code quality
+#code quality - only works if manually run on local then push to gitlab
 sonarcloud-check:
   stage: test
   script:
