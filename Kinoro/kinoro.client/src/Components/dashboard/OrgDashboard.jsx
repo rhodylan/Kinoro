@@ -17,7 +17,7 @@ const OrgDashboard = ({user}) => {
     //fetch org info based on the userId
     const fetchOrgInfo = async () => {
       try {
-        const response = await fetch(`https://localhost:7027/api/Organization/${userId}`, {
+        const response = await fetch(`https://localhost:8080/api/Organization/${userId}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -45,7 +45,7 @@ const OrgDashboard = ({user}) => {
 
     const fetchOrders = async () => {
       try {
-        const response = await fetch(`https://localhost:7027/api/Order?orgId=${orgInfo?.orgId}`, {
+        const response = await fetch(`https://localhost:8080/api/Order?orgId=${orgInfo?.orgId}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

@@ -86,7 +86,7 @@ const Referral = ({ isAuthenticated, user }) => {
 
     try {
       const response = await fetch(
-        `https://localhost:7027/api/Organization/${orgInfo.orgId}`,
+        `https://localhost:8080/api/Organization/${orgInfo.orgId}`,
         {
           method: "PUT",
           headers: {
@@ -117,7 +117,7 @@ const Referral = ({ isAuthenticated, user }) => {
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Organization/${userId}`,
+          `https://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: {

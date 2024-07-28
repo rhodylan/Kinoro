@@ -29,7 +29,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
     const fetchOrderInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Order?orgId=${orgInfo.orgId}`,
+          `https://localhost:8080/api/Order?orgId=${orgInfo.orgId}`,
           {
             method: "GET",
             headers: {
@@ -63,7 +63,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
     const fetchPlantingTeam = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/PlantingTeam?orgId=${orgInfo.orgId}`,
+          `https://localhost:8080/api/PlantingTeam?orgId=${orgInfo.orgId}`,
           {
             method: "GET",
             headers: {
@@ -97,7 +97,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
     const fetchRefund = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Refund?orgId=${orgInfo.orgId}`,
+          `https://localhost:8080/api/Refund?orgId=${orgInfo.orgId}`,
           {
             method: "GET",
             headers: {
@@ -138,7 +138,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
 
     if (order.orderImage) {
       try {
-        const response = await fetch(`https://localhost:7027/api/Order/image?orderImage=${order.orderImage}`,
+        const response = await fetch(`https://localhost:8080/api/Order/image?orderImage=${order.orderImage}`,
           {
             method: "GET",
             headers: {
@@ -174,7 +174,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
       setIsSubmitting(true);
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Order/assignOrder?orderId=${selectedOrder.orderId}&teamId=${team.teamId}`,
+          `https://localhost:8080/api/Order/assignOrder?orderId=${selectedOrder.orderId}&teamId=${team.teamId}`,
           {
             method: "PATCH",
             headers: {
@@ -210,7 +210,7 @@ const ReviewOrderContent = ({ orgInfo }) => {
         refundReasons: refundReason,
       };
 
-      const response = await fetch(`https://localhost:7027/api/Refund`, {
+      const response = await fetch(`https://localhost:8080/api/Refund`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -542,7 +542,7 @@ const ReviewOrder = ({ isAuthenticated, user }) => {
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Organization/${userId}`,
+          `https://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: {

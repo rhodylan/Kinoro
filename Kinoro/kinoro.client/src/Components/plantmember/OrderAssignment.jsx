@@ -18,7 +18,7 @@ const OrderAssignment = ({ user }) => {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://localhost:7027/api/PlantingMember/${userId}`,
+          `https://localhost:8080/api/PlantingMember/${userId}`,
           {
             method: "GET",
             headers: {
@@ -52,7 +52,7 @@ const OrderAssignment = ({ user }) => {
     const fetchOrderInfoByTeamId = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Order/plantingTeam?teamId=${plantInfo.teamId}`,
+          `https://localhost:8080/api/Order/plantingTeam?teamId=${plantInfo.teamId}`,
           {
             method: "GET",
             headers: {

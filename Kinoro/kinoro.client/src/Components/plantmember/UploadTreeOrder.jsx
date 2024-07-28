@@ -21,7 +21,7 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
     const fetchOrderInfoByTeamId = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Order/plantingTeam?teamId=${plantInfo.teamId}`,
+          `https://localhost:8080/api/Order/plantingTeam?teamId=${plantInfo.teamId}`,
           {
             method: "GET",
             headers: {
@@ -112,7 +112,7 @@ const UploadTreeOrderContent = ({ plantInfo, loading }) => {
 
     try {
       const response = await axios.patch(
-        `https://localhost:7027/api/Order/completeOrder`,
+        `https://localhost:8080/api/Order/completeOrder`,
         formData,
         {
           headers: {
@@ -273,7 +273,7 @@ const UploadTreeOrder = ({ user }) => {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://localhost:7027/api/PlantingMember/${userId}`,
+          `https://localhost:8080/api/PlantingMember/${userId}`,
           {
             method: "GET",
             headers: {

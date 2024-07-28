@@ -13,7 +13,7 @@ const OrgRegisterContent = ({userId}) => {
     const orgRegister = (e) => {
         e.preventDefault();
 
-        fetch(`https://localhost:7027/api/Organization?userId=${userId}`, {
+        fetch(`https://localhost:8080/api/Organization?userId=${userId}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -17,7 +17,7 @@ const Login = ({setIsAuthenticated}) => {
 
     if (validateAuth()) {
       try {
-        const response = await fetch("https://localhost:7027/api/Auth/login", {
+        const response = await fetch("https://localhost:8080/api/Auth/login", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

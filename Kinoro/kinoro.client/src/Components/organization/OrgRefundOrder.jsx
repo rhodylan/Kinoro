@@ -19,7 +19,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Organization/${userId}`,
+          `https://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: { "Content-Type": "application/json" },
@@ -46,7 +46,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
     const fetchRefund = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Refund?orgId=${orgInfo.orgId}`,
+          `https://localhost:8080/api/Refund?orgId=${orgInfo.orgId}`,
           {
             method: "GET",
             headers: { "Content-Type": "application/json" },
@@ -83,7 +83,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
     const cancelRefundData = { refundId, refundStatus: "cancelled" };
     try {
       const response = await fetch(
-        `https://localhost:7027/api/Refund/${refundId}`,
+        `https://localhost:8080/api/Refund/${refundId}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -131,7 +131,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
 
       while ((billInfo == null)) {
         const billResponse = await fetch(
-          `https://localhost:7027/api/Billing/${proceedRefundData.order.orderId}`
+          `https://localhost:8080/api/Billing/${proceedRefundData.order.orderId}`
         );
 
         billInfo = await billResponse.json();
@@ -143,7 +143,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
       };
 
       const stripeResponse = await fetch(
-        `https://localhost:7027/api/StripePayment/refund-payment`,
+        `https://localhost:8080/api/StripePayment/refund-payment`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -159,7 +159,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
       alert("Successfully refunded on Stripe.");
 
       const response = await fetch(
-        `https://localhost:7027/api/Refund/${refundId}`,
+        `https://localhost:8080/api/Refund/${refundId}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -193,7 +193,7 @@ const OrgRefundOrder = ({ isAuthenticated, user }) => {
     updateLoadingState(refundId, "isDeleteSubmitting", true);
     try {
       const response = await fetch(
-        `https://localhost:7027/api/Refund/${refundId}`,
+        `https://localhost:8080/api/Refund/${refundId}`,
         {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },

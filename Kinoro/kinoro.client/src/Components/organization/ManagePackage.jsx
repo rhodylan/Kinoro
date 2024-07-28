@@ -31,7 +31,7 @@ const ManagePackage = ({ isAuthenticated, user }) => {
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Organization/${userId}`,
+          `https://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: {
@@ -64,7 +64,7 @@ const ManagePackage = ({ isAuthenticated, user }) => {
     const fetchPackages = async () => {
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Package?orgId=${orgInfo?.orgId}`,
+          `https://localhost:8080/api/Package?orgId=${orgInfo?.orgId}`,
           {
             method: "GET",
             headers: {
@@ -93,7 +93,7 @@ const ManagePackage = ({ isAuthenticated, user }) => {
     e.preventDefault();
 
     try {
-      const response = await fetch(`https://localhost:7027/api/Package`, {
+      const response = await fetch(`https://localhost:8080/api/Package`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -125,7 +125,7 @@ const ManagePackage = ({ isAuthenticated, user }) => {
 
     try {
       const response = await fetch(
-        `https://localhost:7027/api/Package/${selectedPackage.packId}`,
+        `https://localhost:8080/api/Package/${selectedPackage.packId}`,
         {
           method: "PUT",
           headers: {
@@ -189,7 +189,7 @@ const ManagePackage = ({ isAuthenticated, user }) => {
 
   const handleDeletePackage = async (pack) => {
     try{
-      const response = await fetch(`https://localhost:7027/api/Package/${pack.packId}`, {
+      const response = await fetch(`https://localhost:8080/api/Package/${pack.packId}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",

@@ -31,7 +31,7 @@ const RefundOrder = () => {
       //fetch the order response in loop until orderResponse is available
       while ((orderData == null)) {
         const orderResponse = await fetch(
-          `https://localhost:7027/api/Order/${orderId}`
+          `https://localhost:8080/api/Order/${orderId}`
         );
         orderData = await orderResponse.json();
         }
@@ -52,7 +52,7 @@ const RefundOrder = () => {
         refundReasons: refundReasons,
       };
 
-      const response = await fetch(`https://localhost:7027/api/Refund`, {
+      const response = await fetch(`https://localhost:8080/api/Refund`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -82,7 +82,7 @@ const RefundOrder = () => {
 
     try {
       const response = await fetch(
-        `https://localhost:7027/api/Order/verifyOrder?orderId=${orderId}`,
+        `https://localhost:8080/api/Order/verifyOrder?orderId=${orderId}`,
         {
           method: "GET",
           headers: {

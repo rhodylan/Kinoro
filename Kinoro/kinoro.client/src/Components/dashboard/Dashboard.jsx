@@ -57,7 +57,7 @@ const Dashboard = ({isAuthenticated, setIsAuthenticated, user}) => {
     //fetch user info based on the userId
     const fetchUserInfo = async () => {
       try {
-        const response = await fetch(`https://localhost:7027/api/Auth/${userId}`, {
+        const response = await fetch(`https://localhost:8080/api/Auth/${userId}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

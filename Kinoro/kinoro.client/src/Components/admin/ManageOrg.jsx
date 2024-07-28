@@ -20,7 +20,7 @@ const ManageOrg = () => {
       setLoading(true)
       try {
         const response = await fetch(
-          `https://localhost:7027/api/Organization`,
+          `https://localhost:8080/api/Organization`,
           {
             method: "GET",
             headers: {
@@ -75,7 +75,7 @@ const ManageOrg = () => {
   const DeleteOrganization = (e) => {
     e.preventDefault();
 
-    fetch(`https://localhost:7027/api/Organization/${selectedOrg.orgId}`, {
+    fetch(`https://localhost:8080/api/Organization/${selectedOrg.orgId}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -100,7 +100,7 @@ const ManageOrg = () => {
   const EditOrganization = (e) => {
     e.preventDefault();
 
-    fetch(`https://localhost:7027/api/Organization/${selectedOrg.orgId}`, {
+    fetch(`https://localhost:8080/api/Organization/${selectedOrg.orgId}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
