@@ -25,7 +25,7 @@ const PlaceOrder = ({cart, setCart}) => {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://localhost:8080/api/Organization`,
+          `http://localhost:8080/api/Organization`,
           {
             method: "GET",
             headers: {
@@ -68,7 +68,7 @@ const PlaceOrder = ({cart, setCart}) => {
   //view offer
   const handleViewOffer = async (orgId) => {
     try {
-      const response = await fetch(`https://localhost:8080/api/Package?orgId=${orgId}`, {
+      const response = await fetch(`http://localhost:8080/api/Package?orgId=${orgId}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json'

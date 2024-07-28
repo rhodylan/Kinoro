@@ -20,7 +20,7 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
   const assignTeam = () => {
     setIsSubmitting(true);
     fetch(
-      `https://localhost:8080/api/PlantingMember/${selectedVolunteer.memberId}`,
+      `http://localhost:8080/api/PlantingMember/${selectedVolunteer.memberId}`,
       {
         method: "PUT",
         headers: {
@@ -54,7 +54,7 @@ const UnassignedVolunteerContent = ({ unassignedList, listPlantingTeam }) => {
   const rejectMember = (e) => {
     e.preventDefault();
     
-    fetch(`https://localhost:8080/api/PlantingMember?memberId=${selectedVolunteer.memberId}`, {
+    fetch(`http://localhost:8080/api/PlantingMember?memberId=${selectedVolunteer.memberId}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -173,7 +173,7 @@ const UnassignedVolunteer = ({ isAuthenticated, user }) => {
     const fetchOrganization = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/Organization/${userId}`,
+          `http://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: {
@@ -205,7 +205,7 @@ const UnassignedVolunteer = ({ isAuthenticated, user }) => {
       const fetchPendingVolunteer = async () => {
         try {
           const response = await fetch(
-            `https://localhost:8080/api/PlantingMember/unassigned?orgId=${orgId}`,
+            `http://localhost:8080/api/PlantingMember/unassigned?orgId=${orgId}`,
             {
               method: "GET",
               headers: {
@@ -236,7 +236,7 @@ const UnassignedVolunteer = ({ isAuthenticated, user }) => {
     const fetchPlantingTeam = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/PlantingTeam?orgId=${orgId}`,
+          `http://localhost:8080/api/PlantingTeam?orgId=${orgId}`,
           {
             method: "GET",
             headers: {

@@ -29,7 +29,7 @@ const TrackOrder = () => {
 
     try {
       const orderResponse = await fetch(
-        `https://localhost:8080/api/Order/${orderId}`,
+        `http://localhost:8080/api/Order/${orderId}`,
         {
           method: "GET",
           headers: {
@@ -45,7 +45,7 @@ const TrackOrder = () => {
 
         if (orderData.orderStatus === "completed") {
           const certResponse = await fetch(
-            `https://localhost:8080/api/Certificate/${orderId}`,
+            `http://localhost:8080/api/Certificate/${orderId}`,
             {
               method: "GET",
               headers: {
@@ -77,7 +77,7 @@ const TrackOrder = () => {
 
     try {
       const response = await fetch(
-        `https://localhost:8080/api/Order/verifyOrder?orderId=${orderId}`,
+        `http://localhost:8080/api/Order/verifyOrder?orderId=${orderId}`,
         {
           method: "GET",
           headers: {

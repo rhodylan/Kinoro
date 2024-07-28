@@ -15,7 +15,7 @@ const ViewPlantMember = ({ user }) => {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://localhost:8080/api/PlantingMember/${userId}`,
+          `http://localhost:8080/api/PlantingMember/${userId}`,
           {
             method: "GET",
             headers: {
@@ -56,7 +56,7 @@ const ViewPlantMember = ({ user }) => {
     const fetchPlantingMemberInPlantingTeam = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/PlantingMember/team/${plantInfo.teamId}`,
+          `http://localhost:8080/api/PlantingMember/team/${plantInfo.teamId}`,
           {
             method: "GET",
             headers: {

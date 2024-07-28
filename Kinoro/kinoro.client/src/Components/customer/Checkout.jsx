@@ -60,7 +60,7 @@ const Checkout = ({ cart, setCart }) => {
     setPaymentIntent(totalPrice * 100); // convert to cents (stripe requirement
 
     try {
-      const response = await fetch(`https://localhost:8080/api/Order`, {
+      const response = await fetch(`http://localhost:8080/api/Order`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -102,7 +102,7 @@ const Checkout = ({ cart, setCart }) => {
     }
 
     try {
-      const response = await fetch(`https://localhost:8080/api/Billing`, {
+      const response = await fetch(`http://localhost:8080/api/Billing`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -114,7 +114,7 @@ const Checkout = ({ cart, setCart }) => {
         alert("Order is paid successfully!");
 
         // call to send invoice to customer
-        const invoiceResponse = await fetch(`https://localhost:8080/api/StripePayment/send-invoice`, {
+        const invoiceResponse = await fetch(`http://localhost:8080/api/StripePayment/send-invoice`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

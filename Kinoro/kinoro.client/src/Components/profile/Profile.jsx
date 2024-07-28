@@ -21,7 +21,7 @@ const OrgProfile = ({ userId, userRole }) => {
     const fetchOrgData = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/Organization/${userId}`,
+          `http://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: {
@@ -49,7 +49,7 @@ const OrgProfile = ({ userId, userRole }) => {
   const handleUpdateProfile = (e) => {
     e.preventDefault();
 
-    fetch(`https://localhost:8080/api/Organization/${orgInfo.orgId}`, {
+    fetch(`http://localhost:8080/api/Organization/${orgInfo.orgId}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -325,7 +325,7 @@ const PlantProfile = ({ userId }) => {
     const fetchPlantData = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/PlantingMember/${userId}`,
+          `http://localhost:8080/api/PlantingMember/${userId}`,
           {
             method: "GET",
             headers: {
@@ -354,7 +354,7 @@ const PlantProfile = ({ userId }) => {
     e.preventDefault();
 
     fetch(
-      `https://localhost:8080/api/Auth/${userId}?memberId=${plantInfo.memberId}&teamId=${plantInfo.teamId}`,
+      `http://localhost:8080/api/Auth/${userId}?memberId=${plantInfo.memberId}&teamId=${plantInfo.teamId}`,
       {
         method: "PATCH",
         headers: {

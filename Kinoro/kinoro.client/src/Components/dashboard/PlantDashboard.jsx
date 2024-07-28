@@ -17,7 +17,7 @@ const PlantDashboard = ({user}) => {
     if(!userData) return;
     const fetchPlantInfo = async () => {
       try {
-        const response = await fetch(`https://localhost:8080/api/PlantingMember/${userId}`, {
+        const response = await fetch(`http://localhost:8080/api/PlantingMember/${userId}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -44,7 +44,7 @@ const PlantDashboard = ({user}) => {
     if(!plantInfo) return;
     const fetchOrders = async () => {
       try {
-        const response = await fetch(`https://localhost:8080/api/Order/plantingTeam?teamId=${plantInfo?.teamId}`, {
+        const response = await fetch(`http://localhost:8080/api/Order/plantingTeam?teamId=${plantInfo?.teamId}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

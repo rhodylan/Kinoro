@@ -10,7 +10,7 @@ const PlantRegisterContent = ({ userId }) => {
   const plantRegister = (e) => {
     e.preventDefault();
 
-    fetch(`https://localhost:8080/api/PlantingMember?userId=${userId}`, {
+    fetch(`http://localhost:8080/api/PlantingMember?userId=${userId}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

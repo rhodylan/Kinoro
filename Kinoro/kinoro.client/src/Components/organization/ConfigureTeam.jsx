@@ -27,7 +27,7 @@ const ConfigureTeamContent = ({listPlantingTeam, orgInfo}) => {
   }
 
   const handleDeleteTeam = (plantingteam) => {
-    fetch(`https://localhost:8080/api/PlantingTeam?teamId=${plantingteam.teamId}`, {
+    fetch(`http://localhost:8080/api/PlantingTeam?teamId=${plantingteam.teamId}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -66,7 +66,7 @@ const ConfigureTeamContent = ({listPlantingTeam, orgInfo}) => {
   const AddPlantingTeam = (e) => {
     e.preventDefault();
 
-    fetch(`https://localhost:8080/api/PlantingTeam?orgId=${orgInfo.orgId}`, {
+    fetch(`http://localhost:8080/api/PlantingTeam?orgId=${orgInfo.orgId}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -96,7 +96,7 @@ const ConfigureTeamContent = ({listPlantingTeam, orgInfo}) => {
   const EditPlantingTeam = (e) => {
     e.preventDefault();
 
-    fetch(`https://localhost:8080/api/PlantingTeam/${selectedTeam.teamId}`, {
+    fetch(`http://localhost:8080/api/PlantingTeam/${selectedTeam.teamId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -254,7 +254,7 @@ const ConfigureTeam = ({ isAuthenticated, user}) => {
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/Organization/${userId}`,
+          `http://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: {
@@ -285,7 +285,7 @@ const ConfigureTeam = ({ isAuthenticated, user}) => {
     const fetchListPlantingTeam = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/PlantingTeam?orgId=${orgInfo.orgId}`,
+          `http://localhost:8080/api/PlantingTeam?orgId=${orgInfo.orgId}`,
           {
             method: "GET",
             headers: {

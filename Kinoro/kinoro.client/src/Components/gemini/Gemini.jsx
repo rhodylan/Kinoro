@@ -38,7 +38,7 @@ const Gemini = () => {
         body: JSON.stringify({ history, message: value }),
       };
       const response = await fetch(
-        "https://localhost:8080/api/GeminiAI",
+        "http://localhost:8080/api/GeminiAI",
         options
       );
       

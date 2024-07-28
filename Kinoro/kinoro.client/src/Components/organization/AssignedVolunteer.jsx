@@ -17,7 +17,7 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
     const fetchTeamInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/PlantingTeam?orgId=${orgInfo.orgId}`,
+          `http://localhost:8080/api/PlantingTeam?orgId=${orgInfo.orgId}`,
           {
             method: "GET",
             headers: {
@@ -75,7 +75,7 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
     setIsSubmitting(true);
   
     fetch(
-      `https://localhost:8080/api/PlantingMember/leader/${volunteer.memberId}`,
+      `http://localhost:8080/api/PlantingMember/leader/${volunteer.memberId}`,
       {
         method: "PATCH",
         headers: {
@@ -114,7 +114,7 @@ const AssignedVolunteerContent = ({ orgInfo }) => {
 
     setIsRemove(true);
 
-    fetch(`https://localhost:8080/api/PlantingMember/remove/${volunteer.memberId}`, {
+    fetch(`http://localhost:8080/api/PlantingMember/remove/${volunteer.memberId}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -314,7 +314,7 @@ const AssignedVolunteer = ({ isAuthenticated, user }) => {
     const fetchOrgInfo = async () => {
       try {
         const response = await fetch(
-          `https://localhost:8080/api/Organization/${userId}`,
+          `http://localhost:8080/api/Organization/${userId}`,
           {
             method: "GET",
             headers: {

@@ -19,7 +19,7 @@ const PaymentForm = ({ amount, custName, custEmail, onSuccess }) => {
     setError(null);
 
     try {
-      const { data } = await axios.post("https://localhost:8080/api/StripePayment/create-payment-intent", {
+      const { data } = await axios.post("http://localhost:8080/api/StripePayment/create-payment-intent", {
         amount,
       });
 
